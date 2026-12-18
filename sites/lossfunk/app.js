@@ -108,6 +108,14 @@
     const LABELS = ["cousin Kabir", "the new job", "his mother", "Sunday cricket", "Diwali lunch", "rewrote his CV", "the wedding", "felt small"];
     const readCol = () => { col = { ink: css("--ink"), ink3: css("--ink3"), line: css("--line2"), acc: css("--acc"), bg: css("--bg") }; };
     const rnd = (a, b) => a + Math.random() * (b - a);
+    // where a label sits: right of its dot, else left, else centred below. The side is chosen once.
+    const labelAt = (n, x, y, l, r, side) => {
+      ctx.font = `${n.core ? 600 : 500} ${n.core ? 13 : 12}px "Geist Mono", ui-monospace, monospace`;
+      const tw = ctx.measureText(l).width;
+      if (!side) side = x + r + 8 + tw <= W - 10 ? "r" : x - r - 8 - tw >= 10 ? "l" : "b";
+      const lx = side === "r" ? x + r + 8 : side === "l" ? x - r - 8 - tw : Math.max(10, Math.min(W - 10 - tw, x - tw / 2));
+      return { lx, ly: side === "b" ? y + r + 16 : y + 4, tw, side };
+    };
 
     function build() {
       const r = cv.getBoundingClientRect();
@@ -133,18 +141,28 @@
       const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;
       let core = nodes[0], best = 1e9;
       nodes.forEach(n => { const d = (n.bx - cx) ** 2 + (n.by - cy) ** 2; if (d < best) { best = d; core = n; } });
-      core.core = true; core.r = 7; core.label = "measures himself against Kabir";
-      // labelled facts: spread around the core
+      core.core = true; core.r = 7; core.label = narrow ? "against Kabir" : "measures himself against Kabir";
+      // labelled facts: spread around the core. A fact is placed only where its dot and its text
+      // stay clear of every label already placed, measured the way frame() will draw it, with room
+      // for the drift and the pointer push.
       const others = nodes.filter(n => !n.core).sort((a, b) => Math.atan2(a.by - cy, a.bx - cx) - Math.atan2(b.by - cy, b.bx - cx));
       const labels = narrow ? ["cousin Kabir", "the new job", "the wedding", "felt small", "Sunday cricket"] : LABELS;
-      const stp = others.length / labels.length, gapX = narrow ? 130 : 170, gapY = 26;
-      const clear = n => [core, ...others.filter(m => m.label)].every(m => Math.abs(m.bx - n.bx) > gapX || Math.abs(m.by - n.by) > gapY);
+      const stp = others.length / labels.length, pad = 11;
+      const rect = (n, l, r) => {
+        const p = labelAt(n, n.bx, n.by, l, r);
+        return { side: p.side, x0: Math.min(p.lx, n.bx - r) - pad, x1: Math.max(p.lx + p.tw, n.bx + r) + pad, y0: Math.min(p.ly - 12, n.by - r) - pad, y1: Math.max(p.ly + 4, n.by + r) + pad };
+      };
+      const cr = rect(core, core.label, core.r); core.side = cr.side;
+      const placed = [cr];
+      const hits = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
       labels.forEach((l, i) => {
+        const ok = m => !m.label && !placed.some(b => hits(b, rect(m, l, 4)));
         const slice = others.slice(Math.floor(i * stp), Math.floor((i + 1) * stp));
-        const n = slice.find(m => !m.label && clear(m)) || others.find(m => !m.label && clear(m));
-        if (n) { n.label = l; n.r = 4; n.fact = true; }
+        const n = slice.find(ok) || others.find(ok);
+        if (n) { const q = rect(n, l, 4); n.label = l; n.r = 4; n.fact = true; n.side = q.side; placed.push(q); }
       });
-      if (narrow) core.label = "against Kabir";
+      // no stray dot sits on a label's text
+      nodes = nodes.filter(n => n.label || !placed.some(b => n.bx > b.x0 && n.bx < b.x1 && n.by > b.y0 && n.by < b.y1));
       // edges: nearest neighbours, plus every labelled fact to the core (except cricket, which links to nothing)
       edges = []; const seen = new Set();
       const add = (a, b, k) => { const key = a < b ? a + "-" + b : b + "-" + a; if (a !== b && !seen.has(key)) { seen.add(key); edges.push({ a, b, k }); } };
@@ -227,13 +245,13 @@
         if (n.label) {
           let a = n.core ? 1 : .62;
           if (pointer.on) { const d = Math.hypot(n.x - pointer.x, n.y - pointer.y); if (d < 120) a = 1; }
+          // placement side is fixed at build time, so drift can never flip a label onto a neighbour
+          const p = labelAt(n, n.x, n.y, n.label, n.r, n.side);
+          // a halo in the page colour, so edges pass behind the words instead of through them
+          ctx.globalAlpha = .92; ctx.strokeStyle = col.bg; ctx.lineWidth = 5; ctx.lineJoin = "round";
+          ctx.strokeText(n.label, p.lx, p.ly);
           ctx.globalAlpha = a; ctx.fillStyle = n.core ? col.acc : col.ink;
-          ctx.font = `${n.core ? 600 : 500} ${n.core ? 13 : 12}px "Geist Mono", ui-monospace, monospace`;
-          const tw = ctx.measureText(n.label).width;
-          let lx = n.x + n.r + 8, ly = n.y + 4;
-          if (lx + tw > W - 10) lx = n.x - n.r - 8 - tw;
-          if (lx < 10) { lx = Math.max(10, Math.min(W - 10 - tw, n.x - tw / 2)); ly = n.y + n.r + 16; }
-          ctx.fillText(n.label, lx, ly); ctx.globalAlpha = 1;
+          ctx.fillText(n.label, p.lx, p.ly); ctx.globalAlpha = 1;
         }
       });
       if (running && !reduce) raf = requestAnimationFrame(frame);
