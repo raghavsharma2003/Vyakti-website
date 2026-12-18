@@ -3,7 +3,7 @@
 // someone shares it. Never blocks or alters the response; a failure here is swallowed.
 import { neon } from "@neondatabase/serverless";
 
-export const config = { matcher: ["/", "/index.html", "/index"] };
+export const config = { matcher: ["/", "/index.html", "/index", "/october", "/october/"] };
 
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|twitter|embedly|preview|headless|lighthouse|curl|wget|python|axios|node-fetch|go-http|skype|teams|outlook|iframely|vkshare|pinterest|redditbot|applebot|google/i;
 const hdr = (h, k) => { const v = h.get(k); try { return v ? decodeURIComponent(v) : null; } catch { return v; } };

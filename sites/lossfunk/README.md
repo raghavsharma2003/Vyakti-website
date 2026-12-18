@@ -1,20 +1,22 @@
 # lossfunk.vyakti.ai
 
-The Vyakti research proposal for the Lossfunk residency: a static, 14-slide
-deck (desktop) that becomes a scrolling page on phones and tablets.
+"Understanding a person, made checkable": the Vyakti proposal to Lossfunk, as one scrolling page
+(rebuilt 18 Dec 2026 to match the submitted fellowship application). The October 2026 deck it replaced
+lives at `/october` (noindex) and is linked from the footer.
 
-- Deployed by the Vercel project `vyakti-lossfunk` with this folder as its
-  root directory. No build step: the files here are served as they are.
-- `face.js` loads the ink head model and its rig from
-  `https://www.vyakti.ai/models/ink-lab/`, so those files must stay published
-  by the main site. It retries twice before falling back to the face-less hero.
-- three.js r128 comes from cdnjs; fonts from Google Fonts.
-- Desktop deck mode is
-  `(min-width: 1000px) and (min-height: 540px) and (min-aspect-ratio: 5/4)`.
-  Every slide must fit one screen there. The root size,
-  `clamp(10.5px, min(1.19vw, 2.12vh), 30px)`, was raised from
-  `min(1.04vw, 1.86vh)` on 2026-10-14 after the owner found the deck too small.
-  At that size every slide fit at 12 tested sizes from 1024x768 to 2560x1300.
+- Deployed by the Vercel project `vyakti-lossfunk` with this folder as its root directory. No build step:
+  the files here are served as they are. Fonts from Google Fonts, icons from Phosphor 2.1.1 on unpkg.
+- `index.html` + `style.css` + `app.js`. No libraries. Sections are `main.deck > section.slide` with an id and
+  `data-name`, which is what the visit recorder (`v/s.js`) reads to log which section was being read.
+- `app.js` holds five independent pieces, each wrapped so a fault in one never stops the others:
+  the hero web (canvas), reveals and counters, theme/nav/magnetic buttons, the person-file demo (an SVG
+  state machine: Share, Picture, Predict, Check, Change, Carry, with a trust dial; Aarav and Kabir are
+  invented and the page says so), and "this page is predicting you" (three predictions about the reader,
+  written at load and checked against what they do on the page, resolved in the footer).
+- Every number on the page comes from the submitted application; simulated results are labelled simulated.
+  Light and dark follow the system, with a toggle (`vy_theme` in localStorage). Motion honours
+  `prefers-reduced-motion`; scroll-driven effects fall back to IntersectionObserver.
+- Verify with headless screenshots at 1440x900, 1280x720, 820x1180 and 390x844, in both themes, before shipping.
 
 ## Visit recording (added 2026-10-14)
 

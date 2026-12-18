@@ -88,7 +88,7 @@
         <td>${s.ref ? `<span class="tag ref">${esc(s.ref)}</span> ` : ""}${s.internal ? '<span class="tag me">you</span> ' : ""}${s.is_bot ? '<span class="tag bot">bot</span> ' : ""}<span class="muted">${esc(s.visitor_id.slice(0, 6))}</span></td>
         <td>${esc([s.city, s.region, s.country].filter(Boolean).join(", "))}<br><span class="muted">${esc(s.ip)}</span></td>
         <td>${esc(dev(s.user_agent))}<br><span class="muted">${esc((s.viewport || []).join("×"))}${s.deck === true ? " · deck" : ""}</span></td>
-        <td>${dur(s.active_ms)}</td><td>${esc(s.max_slide || 0)} / 14</td><td>${Math.round(s.max_scroll || 0)}%</td><td>${esc(s.clicks)}</td><td>${esc(s.copies)}</td><td>${esc(s.visitor_sessions)}</td>
+        <td>${dur(s.active_ms)}</td><td>${esc(s.max_slide || 0)}</td><td>${Math.round(s.max_scroll || 0)}%</td><td>${esc(s.clicks)}</td><td>${esc(s.copies)}</td><td>${esc(s.visitor_sessions)}</td>
         <td class="muted">${esc((s.referrer || "").replace(/^https?:\/\//, "").slice(0, 40))}</td></tr>`).join("");
     $("#sessions").querySelectorAll("tr.row").forEach(tr => tr.onclick = () => open(tr.dataset.id));
     const max = Math.max(1, ...data.slides.map(r => +r.sessions));
