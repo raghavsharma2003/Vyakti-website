@@ -182,7 +182,7 @@
     box.style.setProperty("--self", x(A.self.r));
     box.innerHTML = `<ul class="key"><li><i class="o"></i>Label only</li><li><i class="k-me"></i>Label and three of their answers</li><li><i class="dm"></i>Label and a stranger’s three</li></ul>` + rows.map(([k, name, co]) => {
       const l = A[k + " label"], r = A[k + " rand"], s = A[k + " swap"];
-      return `<div class="d-row"><span>${name}<small>${co}, ${r.n} people</small></span><div class="d-plot" role="img" aria-label="${name}: label only ${f(l.r)}, three answers ${f(r.r)}${s ? ", a stranger’s three " + f(s.r) : ""}">` + (s ? `<i class="d-m str" style="left:${x(s.r)}" title="A stranger’s three: ${f(s.r)}"></i>` : "") +
+      return `<div class="d-row"><span>${name}<small>${co}, ${r.n} people</small></span><div class="d-plot" role="img" aria-label="${name}: label only ${f(l.r)}, three answers ${f(r.r)}${s ? ", a stranger’s three " + f(s.r) : ""}">` + (s ? `<i class="d-m str" style="left:${x(s.r)}" title="A stranger’s three: ${f(s.r)}, range ${f(s.lo)} to ${f(s.hi)}"></i><b class="d-v s" style="left:${x(s.r)}">${f(s.r)}</b>` : "") +
         `<i class="d-line" style="left:${x(l.r)};width:${x(r.r - l.r)}"></i><i class="d-m" style="left:${x(l.r)}" title="Label only: ${f(l.r)}, range ${f(l.lo)} to ${f(l.hi)}"></i><i class="d-m own" style="left:${x(r.r)}" title="Three answers: ${f(r.r)}, range ${f(r.lo)} to ${f(r.hi)}"></i><b class="d-v" style="left:${x(r.r)}">${f(r.r)}</b></div></div>`;
     }).join("") + `<div class="d-axis"><span>Match with the person</span><div><em style="left:0;transform:none">0, no better than chance</em><em class="s" style="left:${x(A.self.r)}">${f(A.self.r)}, themselves<br>two weeks later</em></div></div>`;
   });

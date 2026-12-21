@@ -86,6 +86,29 @@ cat = {c["QuestionID"]: c for c in json.load(open(os.path.join(DIR, "catalog.jso
 view = next("QID%d" % q for q in range(11, 25) if "political views" in cat["QID%d" % q]["QuestionText"].lower())
 vc = (allq[view] == 1 + [o.strip().lower() for o in cat[view]["Options"]].index("very conservative")).values; say("Medicare for All, very conservative people: they say", "%.1f" % ((H1 + H2) / 2)[vc, 3].mean(), "2.7"); say("  Gemini says", "%.1f" % F[vc, 3].mean(), "1.0")
 
+# ---------------------------------------------------------------- does a correction cross to a rival?
+def line(X, Y, T, lam=20.0):
+    A, B = np.c_[np.ones(len(X)), X], np.c_[np.ones(len(T)), T]; P = lam * np.eye(A.shape[1]); P[0, 0] = 0
+    return B @ np.linalg.solve(A.T @ A + P, A.T @ Y)
+def calibrated(M):      # once per model, on other people: shrink its exaggeration, question by question
+    c = np.zeros_like(M)
+    for k in range(10):
+        for h in range(10): c[fold == k, h] = np.polyval(np.polyfit(M[fold != k, h], H1[fold != k, h], 1), M[fold == k, h])
+    return c
+CAL = {"gpt": calibrated(G), "gem": calibrated(F)}; ERR = {k: H1 - v for k, v in CAL.items()}; g = np.random.default_rng(1); none, own, rival = [], [], []
+for h in range(10):
+    for _ in range(12):
+        K = g.choice([i for i in range(10) if i != h], 3, replace=False)      # three questions where we learn how wrong a model was
+        for to, frm in (("gem", "gpt"), ("gpt", "gem")):
+            for src, box_ in ((to, own), (frm, rival)):
+                fix = np.zeros(n)
+                for k in range(10): fix[fold == k] = line(ERR[src][fold != k][:, K], ERR[src][fold != k, h], ERR[src][fold == k][:, K])
+                box_.append(np.corrcoef(CAL[to][:, h] + fix, H2[:, h])[0, 1])
+            none.append(np.corrcoef(CAL[to][:, h], H2[:, h])[0, 1])
+none, own, rival = np.mean(none), np.mean(own), np.mean(rival)
+print("\nDoes a correction cross to a rival? Three known answers, statistics rather than text")
+say("match with the person: no correction, own, the rival's", "%.3f, %.3f, %.3f" % (none, own, rival)); say("share of the gain that crosses over", "%.0f%%" % (100 * (rival - none) / (own - none)), "91%")
+
 # ---------------------------------------------------------------- the control
 seen = [c for q in cat.values() if q["source"] == "wave1_3_persona_json" for c in q["csv_columns"] if c in allq]      # only what the AIs were shown
 num = allq[seen].apply(pd.to_numeric, errors="coerce"); num = num.loc[:, (num.notna().mean() > .9) & (num.std() > 0)]; assert not any("QID287" in c for c in num)
@@ -131,12 +154,14 @@ def arm(m, k): d = R["answers"][m].get(k, {}); w = [i for i in who if str(i) in 
 def rr(x, y, m): return np.average([np.corrcoef(x[m[:, j], j], y[m[:, j], j])[0, 1] for j in range(10)], weights=m.sum(0))
 print("\nToday's models (my runs). Match with the person's later answers, on the seven they were not told")
 for m in R["answers"]:
-    for k in ("label", "three_answers", "strangers_three"):
-        w, x = arm(m, k)
-        if len(w) < 60: continue
-        w, x = (w[:120], x[:120]) if len(w) >= 120 else (w[:60], x[:60]); y = again.loc[w].values.astype(float); told = np.ones((len(w), 10), bool)
-        for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
-        say("%s, %s, %d people" % (m, k.replace("_", " "), len(w)), "%.3f" % rr(x, y, told))
+    got = {k: v for k, v in R["answers"][m].items() if k in ("label", "three_answers", "strangers_three")}; w = [i for i in who if all(str(i) in v for v in got.values())]
+    y = again.loc[w].values.astype(float); told = np.ones((len(w), 10), bool)
+    for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
+    say("%s, %d people: %s" % (m, len(w), ", ".join(k.replace("_", " ") for k in got)), ", ".join("%.3f" % rr(np.array([v[str(i)] for i in w], float), y, told) for v in got.values()))
+for m in ("Claude Opus 5.6", "Claude Sonnet 5.6"):      # three answers against eighty, same 60 people, same untold questions
+    w, x = arm(m, "eighty_answers"); y = again.loc[w].values.astype(float); told = np.ones((len(w), 10), bool); d = R["answers"][m]["three_answers"]; z = np.array([d[str(i)] for i in w], float)
+    for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
+    say("%s, %d people: three answers, eighty answers" % (m, len(w)), "%.2f, %.2f" % (rr(z, y, told), rr(x, y, told)), ".52, .42" if "Opus" in m else ".48, .38")
 w = who[:120]; told = np.ones((120, 10), bool)
 for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
 say("the person with themselves", "%.3f" % rr(first.loc[w].values.astype(float), again.loc[w].values.astype(float), told), ".68")

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="/style.css?v=21dec">
+<link rel="stylesheet" href="/style.css?v=21dec2">
 <meta property="og:title" content="When two AIs agree about you, how much of that is you?">
 <meta property="og:description" content="On politics, about half. The rest is your label, exaggerated, and rival models share it.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://vyakti.ai/icon" type="image/png">
 <script>document.documentElement.classList.add("js");window.__vyBlock="[data-private]";</script>
-<script src="/v/s.js?v=21dec" defer></script>
+<script src="/v/s.js?v=21dec2" defer></script>
 </head>
 <body>
 <a class="skip" href="#guess">Skip to the evidence</a>
@@ -120,7 +120,7 @@
     </div>
     <div>
       <h3>Take the checkboxes away and 4% is left.</h3>
-      <p class="body">Remove what the checkboxes predict from both AIs, and 4% of their agreement remains. That small part holds up: 91% of it is really the person (range 72 to 113%). So the AIs do see you a little. The label drowns it out.</p>
+      <p class="body">Remove what the checkboxes predict from both AIs, and 4% of their agreement remains. That small part holds up: about nine tenths of it is really the person. So the AIs do see you a little. The label drowns it out.</p>
     </div>
   </div>
 </section>
@@ -145,7 +145,7 @@
   <div class="wrap words">
     <div class="w-copy">
       <h2>Three plain answers beat eighty.</h2>
-      <p class="body">Tell the AI three of the person’s other policy answers, in one line. Its remaining seven guesses move toward the real person. They end up closer than when it reads 80 answers on other topics plus the person’s own self-description.</p>
+      <p class="body">Tell Claude three of the person’s other policy answers, in one line. Its remaining seven guesses move toward the real person. They end up closer than when it reads 80 answers on other topics plus the person’s own self-description.</p>
       <div class="demo-told" id="told"></div>
       <button class="btn solid" id="tellBtn" type="button" aria-pressed="false">Tell it three things</button>
       <p class="note">A real case and the model’s real output, picked because the change is large. Across 120 people the line helped 52% and hurt 20%.</p>
@@ -156,9 +156,16 @@
     </figure>
   </div>
   <div class="wrap">
-    <h3>The same line, on both new Claude models</h3>
+    <div class="cross">
+      <b class="num">91%</b>
+      <div>
+        <h3>A correction crosses to a rival.</h3>
+        <p class="body">Find out where GPT-4.1 was wrong about someone on three questions. The same correction then helps Gemini 91% as much as Gemini’s own would, and the other way round. That’s across 2,050 people, done with statistics rather than text.</p>
+      </div>
+    </div>
+    <h3>In plain words, it depends who’s reading.</h3>
     <div class="dots" id="dots"></div>
-    <p class="body wide">So the thing worth carrying from one AI to the next is not a file of conclusions about you. It’s a few things you actually said. A stranger’s three answers do harm, so it isn’t just extra text. It has to be you.</p>
+    <p class="body wide">Both new Claude models got closer with the person’s answers and further away with a stranger’s. <span id="smallM">Gemma, a small open model from Google, did about as well with a stranger’s.</span> So the thing worth carrying between AIs is a few things you actually said, but not every AI can use them yet.</p>
   </div>
 </section>
 
@@ -166,7 +173,7 @@
   <div class="wrap">
     <h2 class="q">What is the least you can say for any AI to see you?</h2>
     <div class="two">
-      <p class="body">You already have a clone in every model. It’s the same clone everyone with your label gets. What makes it yours seems to be small, and it seems to travel.</p>
+      <p class="body">You already have a clone in every model. It’s the same clone everyone with your label gets. What would make it yours seems to be small. The correction carries over to a rival model. The words don’t always.</p>
       <p class="body">Claude and Gemini now import what another assistant remembers about you. I found no public measurement of how much of the person arrives. Six months at Lossfunk would go into measuring that, then shrinking it.</p>
     </div>
     <ol class="tests">
@@ -182,7 +189,7 @@
       </li>
       <li>
         <h3>Does it work on taste?</h3>
-        <p>Take researchers who agree to it. From a few of their past choices, predict the next ones, sealed before they choose. Beat their field’s average and their co-authors’ choices.</p>
+        <p>Take researchers who agree to it. From a few of their past choices, predict the next ones, sealed before they choose. Beat their field’s average and their <span class="nb">co-authors’</span> choices.</p>
         <p class="kill"><b>I’m wrong if</b> it beats neither. Then there was a field to model, and no person.</p>
       </li>
     </ol>
@@ -208,13 +215,13 @@
     <ul class="wrongs">
       <li><b>That agreement means understanding.</b> I began by expecting that if rival AIs describe you the same way, they must have understood you. Two honest readers agree as well, so I changed the measure.</li>
       <li><b>That you are where you surprise the AI.</b> I tested notes made of the three answers a model got most wrong. They didn’t clearly help. Three ordinary answers did.</li>
-      <li><b>That corrections backfire.</b> An early run said so, with 60 people and a leading prompt. With 120 people and a neutral prompt it went away.</li>
+      <li><b>That your words work on any model.</b> The same line helped both Claude models, so I expected a rival’s to gain too. It did, until I tried a stranger’s answers and Gemma gained nearly as much.</li>
       <li><b>That today’s Opus aces your taste benchmark.</b> It scored 99% because I showed it all 80 questions at once, and the wrong options gave themselves away. I threw the run out.</li>
     </ul>
     <h3>What this can’t say yet</h3>
     <div class="two">
       <p class="body">It’s one American survey, and the 19 other studies reuse many of the same people. Politics is the strongest case. On questions that test judgement and bias, the models barely match the person at all (about .05). Today’s models were tested on 60 to 120 people, so the ranges are wide. Nothing was registered in advance.</p>
-      <p class="body">Part of it isn’t new. <a href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen and colleagues</a> showed in October that models agree with each other more than with matched people, using four facts per person. <a href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">Kim and colleagues</a> showed that models err together. I haven’t found the share, or the line that travels, measured before.</p>
+      <p class="body">Part of it isn’t new. <a href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen and colleagues</a> showed in October that models agree with each other more than with matched people, using four facts per person. <a href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">Kim and colleagues</a> showed that models err together. I haven’t found the share, or how much of a correction crosses over, measured before.</p>
     </div>
   </div>
 </section>
@@ -248,7 +255,7 @@ python check.py</code></pre>
       <div class="more-in">
         <p><b>People.</b> Toubia et al. (2025), <a href="https://arxiv.org/abs/2505.17479" target="_blank" rel="noopener">Twin-2K-500</a>: 2,058 people, about 500 questions, with GPT-4.1 and Gemini 2.5 Flash predictions, CC BY 4.0. I use the 2,050 with complete answers. The 19 other studies are Peng et al. (2026), <a href="https://arxiv.org/abs/2509.19088" target="_blank" rel="noopener">the mega-study</a> of digital twins, with GPT-4.1, GPT-5, Gemini 2.5 Flash, Gemini 3 Pro and DeepSeek-R1.</p>
         <p><b>Taste.</b> Lossfunk (2026), <a href="https://arxiv.org/abs/2611.19794" target="_blank" rel="noopener">Eliciting Research Taste in LLMs</a>, and its <a href="https://github.com/Lossfunk/research-taste-eval-v1" target="_blank" rel="noopener">released answers</a>, MIT licence. My parsing reproduces your Figure 3. “Firm” means the same pick in both orderings.</p>
-        <p><b>My runs.</b> 21 December 2026. Claude models answered in batches of 20 or 60 people per context; open models ran one person at a time on a four-core CPU. “Match” is the correlation with the person’s answers two weeks later, averaged over the questions they hadn’t been told.</p>
+        <p><b>My runs.</b> 21 December 2026. Claude models answered in batches of 20 or 60 people per context; open models ran one person at a time on a four-core CPU. “Match” is the correlation with the person’s answers two weeks later, averaged over the questions they hadn’t been told. Three answers against eighty was tested on the same 60 people with both Claude models: .52 against .42 for Opus, .48 against .38 for Sonnet. Open models: 60 people each. For Gemma 4 E4B, own answers beat a stranger’s by .013 (range -.023 to .048); for Opus, on the same people, by .30 (.14 to .47). The 91% comes after shrinking each model’s exaggeration once, using other people.</p>
         <p><b>Close relatives.</b> <a href="https://arxiv.org/abs/2310.11501" target="_blank" rel="noopener">CoMPosT</a> on caricature; <a href="https://arxiv.org/abs/2610.23702" target="_blank" rel="noopener">VISTA</a> on how few questions are enough for one model; <a href="https://arxiv.org/abs/2609.05339" target="_blank" rel="noopener">Goyal and Ray</a> on swapping models under a synthetic memory. Memory import: <a href="https://support.claude.com/en/articles/12123587" target="_blank" rel="noopener">Claude</a>, <a href="https://support.google.com/gemini/answer/16868299" target="_blank" rel="noopener">Gemini</a>.</p>
       </div>
     </details>
@@ -258,7 +265,7 @@ python check.py</code></pre>
 
 </main>
 
-<script src="/data/site.js?v=21dec" defer></script>
-<script src="/app.js?v=21dec" defer></script>
+<script src="/data/site.js?v=21dec2" defer></script>
+<script src="/app.js?v=21dec2" defer></script>
 </body>
 </html>
