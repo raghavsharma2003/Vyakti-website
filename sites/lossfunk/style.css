@@ -1,11 +1,11 @@
 /* lossfunk.vyakti.ai, 21 December 2026: "Understanding a person, made checkable".
    A proposal told as a talk: five acts, one idea per screen, a source on every screen.
-   Paper, ink and one vermilion accent (the vyakti.ai brand), light and dark.
+   Paper, ink and one vermilion accent (the vyakti.ai brand), light only, by design.
    Radius rule: interactive controls are full pills, containers are 14px.
    Motion is gated behind prefers-reduced-motion; reveals use IntersectionObserver, never scroll listeners. */
 
 :root {
-  color-scheme: light;
+  color-scheme: light only; /* "only" also opts out of browsers' forced dark modes */
   --bg: #f6f6f1;
   --bg2: #eeeee7;
   --card: #fbfbf8;
@@ -30,25 +30,6 @@
   --max: 1360px;
   --sec: clamp(72px, 12vh, 140px);
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0d0e0d; --bg2: #151715; --card: #121412;
-  --ink: #ecece5; --ink2: #babbb3; --ink3: #8b8d85;
-  --line: rgba(236, 236, 229, .1); --line2: rgba(236, 236, 229, .22);
-  --acc: #f0583d; --acc-ink: #ff7b61; --acc-soft: rgba(240, 88, 61, .14); --acc-wash: #2a1612; --on-acc: #0d0e0d;
-  --shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 30px 70px -40px rgba(0, 0, 0, .8);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0d0e0d; --bg2: #151715; --card: #121412;
-    --ink: #ecece5; --ink2: #babbb3; --ink3: #8b8d85;
-    --line: rgba(236, 236, 229, .1); --line2: rgba(236, 236, 229, .22);
-    --acc: #f0583d; --acc-ink: #ff7b61; --acc-soft: rgba(240, 88, 61, .14); --acc-wash: #2a1612; --on-acc: #0d0e0d;
-    --shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 30px 70px -40px rgba(0, 0, 0, .8);
-  }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 0; }
 body {
@@ -133,15 +114,6 @@ q { quotes: "“" "”" "‘" "’"; }
 .nav-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .acts + .nav-end { margin-left: 0; }
 .slide-no { font-family: var(--m); font-size: .74rem; color: var(--ink3); min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
-.theme { width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; font-size: 1.12rem; color: var(--ink2); transition: background-color .2s, color .2s; }
-.theme:hover { background: var(--line); color: var(--ink); }
-.theme .ph-sun { display: none; }
-:root[data-theme="dark"] .theme .ph-sun { display: block; }
-:root[data-theme="dark"] .theme .ph-moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme .ph-sun { display: block; }
-  :root:not([data-theme="light"]) .theme .ph-moon { display: none; }
-}
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
 .progress b { display: block; height: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); }
 @supports (animation-timeline: scroll()) {

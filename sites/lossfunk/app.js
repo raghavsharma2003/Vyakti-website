@@ -1,6 +1,6 @@
 /* lossfunk.vyakti.ai, December 2026. No libraries, no build step.
    The page is a deck: one claim per screen, five acts. Pieces, in order:
-   reveals and deck, nav and theme, the warm-up quiz, the two ledgers (yours and the page's),
+   reveals and deck, nav, the warm-up quiz, the two ledgers (yours and the page's),
    the corner map and the agreement matrix, the hero web, the person-file demo.
    Every piece is guarded: a fault in one never stops the others. */
 (() => {
@@ -60,17 +60,7 @@
     paint();
   });
 
-  /* ======================= nav: the act you're in, theme, buttons ======================= */
-  guard("theme", () => {
-    const btn = $("#theme");
-    const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    btn.addEventListener("click", () => {
-      const next = isDark() ? "light" : "dark";
-      root.dataset.theme = next; store("vy_theme", next); emit("theme", next);
-    });
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => emit("theme"));
-  });
-
+  /* ======================= nav: the act you're in, buttons ======================= */
   guard("nav", () => {
     const nav = $("#nav"), hero = $("#top");
     io(hero, e => nav.classList.toggle("scrolled", e.intersectionRatio < .97), { threshold: [0, .97, 1] });
@@ -546,7 +536,6 @@
     io(cv, e => { if (e.isIntersecting && !document.hidden) start(); else stop(); }, { threshold: 0 });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (cv.getBoundingClientRect().bottom > 0) start(); });
     let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (!running) requestAnimationFrame(frame); }, 160); });
-    bus.addEventListener("theme", () => setTimeout(() => { readCol(); if (!running) requestAnimationFrame(frame); }, 30));
     const hero = $("#top");
     hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = e.pointerType === "mouse"; if (reduce) requestAnimationFrame(frame); });
     hero.addEventListener("pointerleave", () => { pointer.on = false; });
