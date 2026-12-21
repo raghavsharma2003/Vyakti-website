@@ -1,7 +1,7 @@
 /* lossfunk.vyakti.ai, December 2026. No libraries, no build step.
-   1. the hero web (canvas)          4. the person-file demo (SVG state machine)
-   2. small reveals and counters      5. the page predicting its reader
-   3. theme, nav, magnetic buttons
+   The page is a deck: one claim per screen, five acts. Pieces, in order:
+   reveals and deck, nav and theme, the warm-up quiz, the two ledgers (yours and the page's),
+   the corner map and the agreement matrix, the hero web, the person-file demo.
    Every piece is guarded: a fault in one never stops the others. */
 (() => {
   "use strict";
@@ -18,8 +18,49 @@
   const bus = new EventTarget();
   const emit = (t, d) => bus.dispatchEvent(new CustomEvent(t, { detail: d }));
   const FIT_MQ = "(min-width: 1081px) and (min-height: 560px)"; // keep in step with the desktop block in style.css
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const two = x => x.toFixed(2).replace(/^0(?=\.)/, ""); // .14, not 0.14: how Brier scores are written on this page
+  const slides = $$(".deck > .slide");
 
-  /* ======================= 3. theme, nav, buttons ======================= */
+  /* ======================= reveals: a screen's parts arrive when it does ======================= */
+  guard("reveals-in", () => {
+    if (!("IntersectionObserver" in window)) { slides.forEach(s => s.classList.add("in")); return; }
+    io(slides, (e, o) => { if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }, { rootMargin: "0px 0px -14% 0px" });
+  });
+
+  /* ======================= the deck: one screen at a time ======================= */
+  guard("deck", () => {
+    let cur = 0;
+    const counter = $("#slideNo");
+    const bar = $(".progress b");
+    const timeline = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
+    const paint = () => {
+      if (counter) counter.textContent = `${cur + 1} / ${slides.length}`;
+      if (bar && !timeline) bar.style.transform = `scaleX(${(cur + 1) / slides.length})`;
+      emit("slide", { i: cur, id: slides[cur].id });
+    };
+    io(slides, e => { if (e.isIntersecting) { cur = slides.indexOf(e.target); paint(); } }, { rootMargin: "-48% 0px -48% 0px" });
+    window.VyaktiDeck = { current: () => cur, count: () => slides.length };
+    if (bar && !timeline && !reduce) bar.style.transition = "transform .5s cubic-bezier(.16, 1, .3, 1)";
+    const go = i => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      slides[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    };
+    addEventListener("keydown", e => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      if (!matchMedia(FIT_MQ).matches) return;
+      const k = e.key;
+      if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey && tag !== "BUTTON" && tag !== "SUMMARY" && tag !== "A")) { e.preventDefault(); go(cur + 1); }
+      else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey && tag !== "BUTTON" && tag !== "A")) { e.preventDefault(); go(cur - 1); }
+      else if (k === "Home") { e.preventDefault(); go(0); }
+      else if (k === "End") { e.preventDefault(); go(slides.length - 1); }
+    });
+    paint();
+  });
+
+  /* ======================= nav: the act you're in, theme, buttons ======================= */
   guard("theme", () => {
     const btn = $("#theme");
     const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -33,14 +74,15 @@
   guard("nav", () => {
     const nav = $("#nav"), hero = $("#top");
     io(hero, e => nav.classList.toggle("scrolled", e.intersectionRatio < .97), { threshold: [0, .97, 1] });
-    const links = new Map($$(".links a").map(a => [a.getAttribute("href").slice(1), a]));
-    io($$(".deck > .slide"), e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.remove("on"));
-      const a = links.get(e.target.id) || (e.target.id === "rivals" ? links.get("claims") : e.target.id === "taxila" ? links.get("claims") : null);
-      if (a) a.classList.add("on");
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))) $(".progress").style.display = "none";
+    // each screen belongs to the act card before it
+    const links = new Map($$("#acts a").map(a => [a.getAttribute("href").slice(1), a]));
+    const actOf = {};
+    let act = null;
+    slides.forEach(s => { if (s.classList.contains("act")) act = s.id; actOf[s.id] = act; });
+    bus.addEventListener("slide", e => {
+      const a = links.get(actOf[e.detail.id]);
+      links.forEach(x => { x.classList.toggle("on", x === a); if (x === a) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+    });
   });
 
   guard("magnetic", () => {
@@ -55,18 +97,9 @@
     });
   });
 
-  /* ======================= 2. reveals and counters ======================= */
   guard("ready", () => {
     const go = () => requestAnimationFrame(() => root.classList.add("ready"));
     if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(go); else go();
-  });
-
-  guard("kinetic", () => {
-    $$("[data-kinetic]").forEach(p => {
-      const words = p.textContent.trim().split(/\s+/);
-      p.innerHTML = words.map((w, i) => `<span class="w" style="--w:${i}">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
-      once(p, el => el.classList.add("lit"), { threshold: .4 });
-    });
   });
 
   guard("counters", () => {
@@ -95,7 +128,6 @@
   });
 
   guard("reveals", () => {
-    once($(".guess"), el => setTimeout(() => el.classList.add("seen"), 1400), { threshold: .8 });
     once($("#txViz"), el => el.classList.add("play"), { threshold: .45 });
     once($("#track"), el => el.classList.add("drawn"), { threshold: .3 });
     const f3 = $("#file3d");
@@ -108,27 +140,12 @@
     });
   });
 
-  // the eight claims: a card turns over to show what would prove it wrong
-  guard("claims", () => {
-    const cards = $$(".claim"), all = $("#flipAll");
-    if (!cards.length || !all) return;
-    const set = (c, on) => { c.classList.remove("peek"); c.classList.toggle("on", on); $(".flip", c).setAttribute("aria-pressed", String(on)); };
-    const sync = () => all.setAttribute("aria-pressed", String(cards.every(c => c.classList.contains("on"))));
-    cards.forEach(c => c.addEventListener("click", e => { if (e.target.closest("a")) return; set(c, !c.classList.contains("on")); sync(); }));
-    all.addEventListener("click", () => { const on = all.getAttribute("aria-pressed") !== "true"; cards.forEach(c => set(c, on)); sync(); });
-    // once, the first time the cards are seen: the first one turns over and back, so turning is discoverable
-    if (!reduce) once($("#stack"), () => {
-      const c = cards[0];
-      setTimeout(() => { if (c.classList.contains("on")) return; c.classList.add("peek"); setTimeout(() => c.classList.remove("peek"), 1500); }, 450);
-    }, { threshold: .55 });
-  });
-
-  // desktop: each section is one screen. CSS does the work; this only zooms a section down if it still overflows
+  // desktop: each screen is one screen. CSS does the work; this only zooms a screen down if it still overflows
   guard("fit", () => {
     const mq = matchMedia(FIT_MQ);
     if (!(window.CSS && CSS.supports && CSS.supports("zoom", "0.9"))) return;
     const boxes = $$(".deck > .slide:not(.hero):not(.demo):not(.who) > .wrap, .who-main > .wrap");
-    // zoom scales max-width too; dividing it back out keeps the section as wide as before, so text rewraps into fewer lines
+    // zoom scales max-width too; dividing it back out keeps the screen as wide as before, so text rewraps into fewer lines
     const setZ = (box, z) => { box.style.zoom = z.toFixed(3); box.style.maxWidth = `calc(var(--max) / ${z.toFixed(3)})`; };
     const fitOne = box => {
       box.style.zoom = ""; box.style.maxWidth = "";
@@ -144,6 +161,7 @@
       for (let i = 0; i < 12 && h() > avail && z > .72; i++) { z = Math.max(.72, z - .02); setZ(box, z); }
     };
     const fitAll = () => boxes.forEach(fitOne);
+    window.VyaktiFit = box => { if (box) fitOne(box); else fitAll(); };
     let t = 0;
     const later = () => { clearTimeout(t); t = setTimeout(fitAll, 150); };
     addEventListener("resize", later);
@@ -154,7 +172,216 @@
     addEventListener("load", fitAll);
   });
 
-  /* ======================= 1. the hero web ======================= */
+  /* ======================= the warm-up: five claims, scored like weather forecasts ======================= */
+  // truth is what the cited study found. Brier score per claim = (p - outcome)^2; a coin flip scores .25
+  const QUIZ = [
+    { id: "predict", short: "The brain predicts unasked", claim: "Your brain predicts a person's next mental state even when nobody asks it to.", truth: true,
+      fact: "Thinking of someone in one state evoked the states likely to come next, though participants “were never instructed to make social predictions.”", cite: "Thornton, Weaverdyck & Tamir 2019, J Neurosci, n = 28" },
+    { id: "feel", short: "AI replies felt more heard", claim: "Replies written by an AI made people feel more heard than replies written by people.", truth: true,
+      fact: "5.74 against 5.17 on a 7-point scale. Told the reply came from an AI, people felt less heard.", cite: "Yin, Jia & Wakslak 2024, PNAS, n = 455" },
+    { id: "loved", short: "Family right 9 times in 10", claim: "When a patient can't speak, their closest family get the patient's treatment wishes right about 9 times in 10.", truth: false,
+      fact: "68%, about two times in three, across 16 studies and 2,595 pairs. Talking it over in advance didn't help.", cite: "Shalowitz, Garrett-Mayer & Wendler 2006, Arch Intern Med" },
+    { id: "ask", short: "Imagining helps", claim: "Imagining yourself in someone's shoes makes you better at reading them.", truth: false,
+      fact: "Across 25 experiments it never reliably helped, and sometimes hurt. Asking them did.", cite: "Eyal, Steffel & Epley 2018, JPSP" },
+    { id: "change", short: "Expect as much change", claim: "People expect to change as much over the next ten years as they did over the last ten.", truth: false,
+      fact: "They expect far less. People would pay $129 to see their favourite band in ten years, but $80 to see the band they loved ten years ago, today.", cite: "Quoidbach, Gilbert & Wilson 2013, Science" },
+  ];
+  const answers = {}; // id -> p in [0, 1]
+  const brierOf = id => { const q = QUIZ.find(x => x.id === id); return Math.pow(answers[id] - (q.truth ? 1 : 0), 2); };
+  const quizMean = () => { const ids = Object.keys(answers); return ids.length ? ids.reduce((s, id) => s + brierOf(id), 0) / ids.length : null; };
+
+  guard("quiz", () => {
+    const box = $("#quiz");
+    if (!box) return;
+    let i = 0, locked = false, touched = false;
+    const dots = () => `<span class="gq-dots" aria-hidden="true">${QUIZ.map((q, k) => `<i class="${k < i || (k === i && locked) ? (answers[q.id] !== undefined && brierOf(q.id) < .25 ? "on hit" : "on") : k === i ? "on" : ""}"></i>`).join("")}</span>`;
+    const pct = p => `${Math.round(p * 100)}%`;
+
+    function ask() {
+      const q = QUIZ[i];
+      const v = 50;
+      box.innerHTML = `
+        <div class="gq-top"><span>Claim ${i + 1} of ${QUIZ.length}</span>${dots()}</div>
+        <p class="gq-claim enter">${esc(q.claim)}</p>
+        <div class="gq-range">
+          <label for="gqIn"><span>Chance it's true</span><output id="gqOut" for="gqIn">${v}%</output></label>
+          <input type="range" id="gqIn" min="0" max="100" step="5" value="${v}" style="--v:${v}%" aria-describedby="gqScale">
+          <div class="gq-scale" id="gqScale"><span>Surely false</span><span>Coin flip</span><span>Surely true</span></div>
+        </div>
+        <div class="gq-row"><button type="button" class="pill solid" id="gqLock">Lock it in <i class="ph ph-lock-simple" aria-hidden="true"></i></button></div>`;
+      locked = false;
+      const inp = $("#gqIn", box), out = $("#gqOut", box);
+      inp.addEventListener("input", () => { out.textContent = `${inp.value}%`; inp.style.setProperty("--v", `${inp.value}%`); });
+      $("#gqLock", box).addEventListener("click", () => lock(+inp.value / 100));
+      if (touched) inp.focus({ preventScroll: true });
+    }
+
+    function lock(p) {
+      const q = QUIZ[i];
+      touched = true; locked = true;
+      answers[q.id] = p;
+      const b = brierOf(q.id);
+      const inp = $("#gqIn", box); inp.disabled = true;
+      $(".gq-dots", box).outerHTML = dots();
+      const last = i === QUIZ.length - 1;
+      $(".gq-row", box).outerHTML = `
+        <div class="gq-out">
+          <p class="gq-verdict"><i class="ph ${q.truth ? "ph-check-circle" : "ph-x-circle"}" aria-hidden="true"></i>${q.truth ? "True." : "False."}</p>
+          <p class="gq-fact">${esc(q.fact)}<cite>${esc(q.cite)}</cite></p>
+          <p class="gq-score">You said ${pct(p)}. Your score: <b>${two(b)}</b>. A coin flip scores .25, and lower is better.</p>
+        </div>
+        <div class="gq-row"><button type="button" class="pill solid" id="gqNext">${last ? "See your score" : "Next claim"} <i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>`;
+      $("#gqNext", box).addEventListener("click", () => { if (last) final(); else { i++; ask(); } });
+      $("#gqNext", box).focus({ preventScroll: true });
+      emit("quiz", { id: q.id, p, n: Object.keys(answers).length, done: Object.keys(answers).length === QUIZ.length });
+    }
+
+    function final() {
+      const m = quizMean();
+      const verdict = m < .1 ? "Well calibrated: you were sure when you were right."
+        : m < .25 ? "Better than a coin flip."
+        : m === .25 ? "Exactly a coin flip."
+        : "Worse than a coin flip: confidence ran ahead of accuracy. The next screens show why that happens with people.";
+      box.innerHTML = `
+        <div class="gq-top"><span>Your five forecasts</span>${dots()}</div>
+        <div class="gq-final">
+          <p class="readout">${two(m)}</p>
+          <p class="ro-l">Your Brier score, averaged over five claims. A perfect forecaster scores 0, a coin flip .25. ${verdict}</p>
+          <ul class="gq-cal">${QUIZ.map(q => `<li><span>${esc(q.short)}</span><span class="p">${pct(answers[q.id])}</span><span class="o ${q.truth ? "t" : ""}">${q.truth ? "true" : "false"}</span></li>`).join("")}</ul>
+          <div class="gq-row"><a class="pill solid" href="#act1">Continue <i class="ph ph-arrow-down" aria-hidden="true"></i></a><button type="button" class="pill ghost" id="gqAgain">Start over</button></div>
+        </div>`;
+      $("#gqAgain", box).addEventListener("click", () => { QUIZ.forEach(q => delete answers[q.id]); i = 0; ask(); emit("quiz", { n: 0, done: false, reset: true }); });
+      if (window.VyaktiFit) window.VyaktiFit(box.closest(".wrap"));
+    }
+
+    // callbacks: a screen in act one reminds you what you said about its claim
+    bus.addEventListener("quiz", () => {
+      $$(".cb[data-cb]").forEach(el => {
+        const q = QUIZ.find(x => x.id === el.dataset.cb);
+        if (!q || answers[q.id] === undefined) { el.hidden = true; return; }
+        el.innerHTML = `<i class="ph ph-arrow-bend-down-right" aria-hidden="true"></i><span>In the warm-up you gave this <b>${pct(answers[q.id])}</b>. It's ${q.truth ? "true" : "false"}.</span>`;
+        el.hidden = false;
+      });
+    });
+    ask();
+  });
+
+  /* ======================= two ledgers: your forecasts, and this page's forecasts about you ======================= */
+  guard("reader", () => {
+    const box = $("#reader"), pill = $("#readerPill"), body = $("#readerBody");
+    const at = new Date();
+    const atText = at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    $("#readerAt").textContent = atText;
+    // sealed when the page loads; each resolves from what the reader does here
+    const R = [
+      { id: "warm", text: "You'll lock in all five warm-up claims.", p: .62, st: "open" },
+      { id: "demo", text: "You'll try the demo before reaching the eight claims.", p: .45, st: "open" },
+      { id: "end", text: "You'll reach the scores near the end.", p: .40, st: "open" },
+    ];
+    const done = () => R.filter(r => r.st !== "open");
+    const pageBrier = () => { const d = done(); return d.length ? d.reduce((s, r) => s + Math.pow((r.st === "hit" ? 1 : 0) - r.p, 2), 0) / d.length : null; };
+    const icon = st => st === "hit" ? "ph-check" : st === "miss" ? "ph-x" : "ph-lock-simple";
+
+    function render() {
+      // yours
+      const ids = QUIZ.filter(q => answers[q.id] !== undefined);
+      const m = quizMean();
+      $("#rpYou").textContent = ids.length === QUIZ.length ? two(m) : `${ids.length} of ${QUIZ.length}`;
+      $("#rbYouSum").textContent = ids.length ? `Brier ${two(m)} after ${ids.length}` : "not scored yet";
+      $("#rbYou").innerHTML = ids.length
+        ? ids.map(q => { const hit = brierOf(q.id) < .25; return `<li class="${hit ? "hit" : "miss"}"><span class="st"><i class="ph ${hit ? "ph-check" : "ph-x"}" aria-hidden="true"></i></span><span>${esc(q.short)}: ${q.truth ? "true" : "false"}</span><span class="p">${Math.round(answers[q.id] * 100)}%</span></li>`; }).join("")
+        : `<li class="rb-empty">The warm-up scores five of your forecasts.</li>`;
+      // the page's
+      const d = done();
+      $("#rpPage").textContent = d.length === R.length ? two(pageBrier()) : d.length ? `${d.length} of ${R.length} scored` : `${R.length} sealed`;
+      $("#rbPageSum").textContent = d.length ? `Brier ${two(pageBrier())} after ${d.length}` : "sealed";
+      $("#rbPage").innerHTML = R.map(r => `<li class="${r.st === "open" ? "" : r.st}"><span class="st"><i class="ph ${icon(r.st)}" aria-hidden="true"></i></span><span>${esc(r.text)}</span><span class="p">p ${two(r.p)}</span></li>`).join("");
+      score();
+    }
+
+    // the scores screen: both ledgers, side by side
+    function score() {
+      const ids = QUIZ.filter(q => answers[q.id] !== undefined), m = quizMean();
+      const yv = $("#scYou"), yt = $("#scYouText"), go = $("#scYouGo");
+      if (ids.length === QUIZ.length) {
+        yv.textContent = two(m);
+        yt.textContent = `Your mean Brier score over five claims about people. A coin flip scores .25; lower is better. ${m < .25 ? "You beat the coin." : "The coin beat you, which is the point of act one."}`;
+        go.hidden = true;
+      } else {
+        yv.textContent = ids.length ? two(m) : "?";
+        yt.textContent = ids.length ? `After ${ids.length} of 5 claims. A coin flip scores .25; lower is better.` : "You haven't done the warm-up. A coin flip scores .25 on the Brier scale; lower is better.";
+        go.hidden = false;
+      }
+      const d = done(), pv = $("#scPage"), pt = $("#scPageText");
+      if (d.length) {
+        const hits = d.filter(r => r.st === "hit").length, open = R.length - d.length;
+        // a forecast on the wrong side of even odds: under 50% for something that happened, or over 50% for something that didn't
+        const wrongSide = d.filter(r => (r.st === "hit") !== (r.p > .5)).length;
+        const why = pageBrier() < .25 ? "It beat a coin flip on you."
+          : wrongSide ? `It gave ${["one", "two", "three"][wrongSide - 1] || wrongSide} of them the wrong side of even odds, so a coin flip would have scored better. Being right isn't enough; the probability has to be right too.`
+          : "A coin flip would have done better on you.";
+        pv.textContent = two(pageBrier());
+        pt.textContent = `Sealed at ${atText}. ${hits} of ${d.length} came true${open ? `, ${open} still open` : ""}. ${why}`;
+      } else {
+        pv.textContent = "?";
+        pt.textContent = `Sealed at ${atText}. They resolve as you go.`;
+      }
+    }
+
+    let flashT = 0;
+    function resolve(id, hit) {
+      const r = R.find(x => x.id === id); if (!r || r.st !== "open") return;
+      r.st = hit ? "hit" : "miss"; render();
+      box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+      clearTimeout(flashT); flashT = setTimeout(() => box.classList.remove("flash"), 2400);
+    }
+
+    const setOpen = open => { body.hidden = !open; pill.setAttribute("aria-expanded", String(open)); };
+    pill.addEventListener("click", () => setOpen(body.hidden));
+    document.addEventListener("click", e => { if (!box.contains(e.target) && !body.hidden) setOpen(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !body.hidden) { setOpen(false); pill.focus(); } });
+
+    let reachedClaims = false;
+    bus.addEventListener("quiz", e => { if (e.detail.done) resolve("warm", true); render(); });
+    once($("#act2"), () => { if (Object.keys(answers).length < QUIZ.length) resolve("warm", false); }, { threshold: .5 });
+    const tried = () => { if (!reachedClaims) resolve("demo", true); };
+    bus.addEventListener("demo", tried);
+    $("#stage").addEventListener("pointerdown", tried);
+    once($("#claims"), () => { reachedClaims = true; resolve("demo", false); }, { threshold: .3 });
+    once($("#scores"), () => { resolve("end", true); }, { threshold: .3 });
+    render();
+  });
+
+  /* ======================= the corner, and the agreement matrix ======================= */
+  guard("corner", () => {
+    const btn = $("#moveIt"), map = $("#map");
+    if (!btn || !map) return;
+    const label = btn.firstChild;
+    btn.addEventListener("click", () => {
+      const on = !map.classList.contains("moved");
+      map.classList.toggle("moved", on);
+      btn.setAttribute("aria-pressed", String(on));
+      label.textContent = on ? "Put it back " : "Move it ";
+    });
+  });
+
+  guard("agree", () => {
+    const m = $("#agree");
+    if (!m) return;
+    // a mouse highlights a row by hovering; a finger highlights it by tapping, and taps it off again
+    const set = r => { if (r) m.dataset.row = r; else delete m.dataset.row; };
+    // a tap focuses the row before its click lands, so the toggle compares against the state at pointerdown
+    let kind = "mouse", before = null;
+    m.addEventListener("pointerdown", e => { kind = e.pointerType || "mouse"; before = m.dataset.row || null; });
+    $$("[data-r]", m).forEach(el => {
+      el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") set(el.dataset.r); });
+      el.addEventListener("focus", () => set(el.dataset.r));
+      el.addEventListener("blur", () => set(null));
+      el.addEventListener("click", () => { if (kind !== "mouse") set(before === el.dataset.r ? null : el.dataset.r); });
+    });
+    m.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") set(null); });
+  });
+
   guard("web", () => {
     const cv = $("#web"), ctx = cv.getContext("2d");
     let W = 0, H = 0, dpr = 1, nodes = [], edges = [], pulses = [], rings = [], running = false, raf = 0, lastSpawn = 0;
@@ -326,6 +553,7 @@
   });
 
   /* ======================= 4. the person-file demo ======================= */
+
   guard("demo", () => {
     const svg = $("#graph"), wrap = $(".graph-wrap"), card = $("#nodeCard");
     const NS = "http://www.w3.org/2000/svg";
@@ -632,6 +860,8 @@
       const run = $("#runMarch"); if (run) run.addEventListener("click", () => { run.disabled = true; resolveAll(false); emit("demo"); });
       $$("[data-ans]", body).forEach(b => b.addEventListener("click", () => { S.answer = b.dataset.ans; paint(); renderBody(); if (S.answer === "yes") ring("b1", true); emit("demo"); }));
       $$("#steps button").forEach(b => { const i = +b.dataset.step; b.toggleAttribute("aria-current", i === S.step); if (i === S.step) b.setAttribute("aria-current", "step"); b.classList.toggle("done", i < S.step); });
+      const sr = $("#steps"), cur = sr && sr.querySelector('[aria-current="step"]');
+      if (sr && cur && sr.scrollWidth > sr.clientWidth + 2) { const a = sr.getBoundingClientRect(), c = cur.getBoundingClientRect(); sr.scrollTo({ left: Math.max(0, sr.scrollLeft + c.left - a.left - (a.width - c.width) / 2), behavior: reduce ? "auto" : "smooth" }); }
       if (body.dataset.step !== String(S.step)) { body.scrollTop = 0; body.dataset.step = S.step; }
       requestAnimationFrame(() => { moreFade(body); keepIn(body, $(".ask", body)); });
       prev.disabled = S.step === 0;
@@ -693,49 +923,4 @@
   });
 
   /* ======================= 5. the page predicting its reader ======================= */
-  guard("reader", () => {
-    const pill = $("#readerPill"), bodyEl = $("#readerBody"), list = $("#readerList"), sum = $("#readerSum"), short = $("#readerShort"), box = $("#reader");
-    const at = new Date();
-    $("#readerAt").textContent = at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    const R = [
-      { id: "demo", text: "You’ll try the demo before you reach the eight claims.", p: .55, st: "open" },
-      { id: "dwell", text: "You’ll spend longer on the claims than on the evidence.", p: .60, st: "open" },
-      { id: "end", text: "You’ll reach the end of the page.", p: .40, st: "open" },
-    ];
-    let demoUsed = false, reachedClaims = false;
-    const dwell = { claims: 0, evidence: 0 }, inView = {};
-    function render() {
-      list.innerHTML = R.map(r => `<li class="${r.st === "open" ? "" : r.st}"><span class="st"><i class="ph ${r.st === "hit" ? "ph-check" : r.st === "miss" ? "ph-x" : "ph-lock-simple"}" aria-hidden="true"></i></span><span>${r.text}</span><span class="p">p ${r.p.toFixed(2).slice(1)}</span></li>`).join("");
-      const done = R.filter(r => r.st !== "open").length;
-      const hits = R.filter(r => r.st === "hit").length;
-      sum.textContent = done ? `This page predicted you: ${hits} of ${done} right` : "This page is predicting you";
-      short.textContent = done ? `${hits} of ${done}` : `${R.length} locked`;
-    }
-    let wideT = 0;
-    const widen = ms => { box.classList.add("wide"); clearTimeout(wideT); wideT = setTimeout(() => box.classList.remove("wide"), ms); };
-    function resolve(id, hit) {
-      const r = R.find(x => x.id === id); if (!r || r.st !== "open") return;
-      r.st = hit ? "hit" : "miss"; render();
-      box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
-      widen(3200);
-    }
-    pill.addEventListener("click", () => { const open = bodyEl.hidden; bodyEl.hidden = !open; pill.setAttribute("aria-expanded", String(open)); });
-    document.addEventListener("click", e => { if (!box.contains(e.target) && !bodyEl.hidden) { bodyEl.hidden = true; pill.setAttribute("aria-expanded", "false"); } });
-    bus.addEventListener("demo", () => { demoUsed = true; if (!reachedClaims) resolve("demo", true); });
-    $("#stage").addEventListener("pointerdown", () => { demoUsed = true; if (!reachedClaims) resolve("demo", true); });
-    once($("#claims"), () => { reachedClaims = true; resolve("demo", demoUsed); }, { threshold: .2 });
-    io([$("#claims"), $("#evidence")], e => { inView[e.target.id] = e.isIntersecting && e.intersectionRatio > .2; }, { threshold: [0, .2, .5] });
-    setInterval(() => { if (document.hidden) return; ["claims", "evidence"].forEach(k => { if (inView[k]) dwell[k] += 1; }); }, 1000);
-    once($("#who .foot") || $("#who"), () => {
-      resolve("end", true);
-      if (dwell.claims + dwell.evidence > 3) resolve("dwell", dwell.claims > dwell.evidence);
-      const done = R.filter(r => r.st !== "open"), hits = done.filter(r => r.st === "hit").length;
-      const brier = done.reduce((s, r) => s + Math.pow((r.st === "hit" ? 1 : 0) - r.p, 2), 0) / Math.max(1, done.length);
-      const v = $("#verdict");
-      $("#verdictText").textContent = `When you arrived, this page wrote ${R.length} predictions about you and locked them. ${done.length} could be checked against what you did here, and it got ${hits} right (Brier ${brier.toFixed(2)}). That is the whole proposal, on one reader in one visit: write it down first, then let what you actually do decide.`;
-      v.hidden = false;
-    }, { threshold: .1 });
-    render();
-    widen(4500);
-  });
 })();

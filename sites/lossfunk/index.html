@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Vyakti · Understanding a person, made checkable</title>
-<meta name="description" content="To understand someone is to predict them. A research proposal to Lossfunk: a file each person owns, with a picture of them and a ledger of predictions checked against what they actually do.">
+<meta name="description" content="A research proposal to Lossfunk. What neuroscience, psychology, philosophy and the contemplative traditions agree understanding a person is, and how to make it checkable: every claim about a person becomes a prediction, written first and scored by what they do.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f6f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e0d" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600&text=%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="Understanding a person, made checkable">
-<meta property="og:description" content="To understand someone is to predict them. A research proposal to Lossfunk from Vyakti.">
+<meta property="og:description" content="A research proposal to Lossfunk from Vyakti. Every claim about a person becomes a prediction, written first and scored by what they do.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lossfunk.vyakti.ai/">
 <meta property="og:image" content="https://vyakti.ai/opengraph-image">
@@ -24,22 +23,36 @@
 <script src="/v/s.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#now">Skip to the proposal</a>
+<a class="skip" href="#warm">Skip to the talk</a>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Vyakti, back to the top"><span class="mark" lang="hi" aria-hidden="true">व्य</span><span class="word">vyakti</span></a>
-  <nav class="links" aria-label="Sections">
-    <a href="#now">Now</a>
-    <a href="#problem">Problem</a>
-    <a href="#idea">Idea</a>
-    <a href="#demo">Demo</a>
-    <a href="#claims">Claims</a>
-    <a href="#evidence">Evidence</a>
-    <a href="#plan">Plan</a>
+  <nav class="acts" id="acts" aria-label="Acts">
+    <a href="#act1"><i lang="hi">१</i>Understand</a>
+    <a href="#act2"><i lang="hi">२</i>Machines</a>
+    <a href="#act3"><i lang="hi">३</i>Checks</a>
+    <a href="#act4"><i lang="hi">४</i>Limits</a>
+    <a href="#act5"><i lang="hi">५</i>Build</a>
   </nav>
   <div class="nav-end">
+    <span class="slide-no" id="slideNo" aria-hidden="true"></span>
+    <div class="reader" id="reader">
+      <button type="button" class="reader-pill" id="readerPill" aria-expanded="false" aria-controls="readerBody" aria-label="Two ledgers: your score, and this page's predictions about you">
+        <span class="rp-dot" aria-hidden="true"></span><span class="rp-k">You <b id="rpYou">0 of 5</b></span><span class="rp-sep" aria-hidden="true"></span><span class="rp-k">Page <b id="rpPage">3 sealed</b></span>
+      </button>
+      <div class="reader-body" id="readerBody" hidden>
+        <div class="rb-sec">
+          <h4>Your forecasts <b id="rbYouSum">not scored yet</b></h4>
+          <ul id="rbYou"><li class="rb-empty">The warm-up scores five of your forecasts.</li></ul>
+        </div>
+        <div class="rb-sec">
+          <h4>This page's forecasts about you <b id="rbPageSum">sealed</b></h4>
+          <p class="rb-note">Written when you arrived, at <span id="readerAt"></span>, and checked against what you do here.</p>
+          <ul id="rbPage"></ul>
+        </div>
+      </div>
+    </div>
     <button class="theme" id="theme" type="button" aria-label="Switch light or dark"><i class="ph ph-moon" aria-hidden="true"></i><i class="ph ph-sun" aria-hidden="true"></i></button>
-    <a class="pill solid nav-cta" href="#demo">Try the demo</a>
   </div>
   <span class="progress" aria-hidden="true"><b></b></span>
 </header>
@@ -50,25 +63,268 @@
 <section class="slide hero" id="top" data-name="Hero">
   <canvas class="web" id="web" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <p class="eyebrow up">Proposal to Lossfunk <span>·</span> Understanding a person, made checkable</p>
-    <h1 class="hero-h" aria-label="To understand someone is to predict them.">
-      <span class="ln"><span>To understand someone</span></span>
-      <span class="ln"><span>is to <b class="acc">predict</b> them.</span></span>
+    <h1 class="hero-h" aria-label="Understanding a person, made checkable.">
+      <span class="ln"><span>Understanding a person,</span></span>
+      <span class="ln"><span>made <b class="acc">checkable</b>.</span></span>
     </h1>
-    <p class="hero-sub up">A file each person owns: a picture of them, and a ledger of predictions checked against what they actually do.</p>
+    <p class="hero-sub up">A proposal to Lossfunk. Every claim about a person becomes a prediction, written first and scored by what they do.</p>
     <div class="ctas up">
-      <a class="pill solid big mag" href="#demo">Open a person file <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-      <a class="pill ghost big" href="#now">Read the proposal</a>
+      <a class="pill solid big mag" href="#warm">Begin <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+      <a class="pill ghost big" href="#demo">Open a person file</a>
     </div>
   </div>
-  <p class="web-hint" aria-hidden="true">Every dot is something known about one person. Every line is a link that has to keep predicting.</p>
+  <p class="web-hint" aria-hidden="true">Each dot is something known about one person. Each line is a link that has to keep predicting.</p>
 </section>
 
-<!-- NOW -->
+<!-- WARM-UP -->
+<section class="slide warm" id="warm" data-name="Warm-up">
+  <div class="wrap">
+    <div>
+      <h2 class="h2 rv">First, five claims about people. How sure are you?</h2>
+      <p class="lede rv" style="--d:1">Set a chance for each and lock it in. You'll be scored the way weather forecasts have been scored since 1950.</p>
+    </div>
+    <div class="gq rv" style="--d:2" id="quiz" aria-live="polite">
+      <noscript><p class="body">This warm-up needs JavaScript. The five claims and their answers appear in act one.</p></noscript>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Warm-up</span><span class="sf-src">Brier (1950), Verification of forecasts expressed in terms of probability. Monthly Weather Review 78(1).</span></div>
+</section>
+
+<!-- ACT 1 -->
+<section class="slide act" id="act1" data-name="Act 1">
+  <div class="wrap">
+    <p class="act-n rv">Act one</p>
+    <h2 class="h1 rv" style="--d:1">What is it to understand a person?</h2>
+    <p class="lede rv" style="--d:2">Neuroscience, psychology, philosophy and the contemplative traditions have each asked this for a long time. They disagree about a great deal. On four things, they agree.</p>
+  </div>
+  <span class="act-glyph" aria-hidden="true" lang="hi">१</span>
+  <div class="sf"><span class="sf-act">Understanding a person</span></div>
+</section>
+
+<section class="slide" id="predict" data-name="Brain predicts">
+  <div class="wrap">
+    <h2 class="h2 rv">The brain treats understanding someone as predicting them.</h2>
+    <div class="s-grid">
+      <div class="ro rv" style="--d:1">
+        <p class="readout"><small>r</small> .75</p>
+        <p class="ro-l">How closely a listener's brain activity that ran <b>ahead</b> of a storyteller's tracked how much of the story they understood.</p>
+      </div>
+      <div class="wit rv" style="--d:2">
+        <p>When one person told a story, listeners' brains echoed the speaker's about 1 to 3 seconds later. The part that ran ahead predicted understanding best, across 11 listeners. With a story in a language they didn't know, the coupling vanished. <cite>Stephens, Silbert &amp; Hasson 2010</cite></p>
+        <p>Thinking of someone in one mental state already evoked the states likely to come next, though participants <q>were never instructed to make social predictions.</q> <cite>Thornton, Weaverdyck &amp; Tamir 2019</cite></p>
+        <p class="cb" data-cb="predict" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Stephens, Silbert &amp; Hasson (2010), PNAS 107:14425. Thornton, Weaverdyck &amp; Tamir (2019), J Neurosci 39:140, n = 28.</span></div>
+</section>
+
+<section class="slide" id="feel" data-name="Feeling understood">
+  <div class="wrap">
+    <h2 class="h2 rv">Feeling understood is not the same as being understood.</h2>
+    <div class="s-grid flip">
+      <div class="pairs rv" style="--d:1" aria-label="How heard people felt, on a 1 to 7 scale">
+        <div class="pair"><span class="pair-k">Felt heard, 1 to 7, n = 455</span><b class="acc">5.74</b><b>5.17</b><span>Reply written by an AI</span><span>Reply written by a person</span></div>
+        <div class="pair"><b>5.13</b><b class="acc">5.81</b><span>Told it came from an AI</span><span>Told it came from a person</span></div>
+      </div>
+      <div class="wit rv" style="--d:2">
+        <p>In 199 newlywed couples, feeling understood predicted a happy marriage. Actually knowing each other didn't. <cite>Pollmann &amp; Finkenauer 2009</cite></p>
+        <p>AI replies made people feel more heard than human ones, until they were told the reply came from an AI. The highest score of all went to AI words with a human label: 6.12. <cite>Yin, Jia &amp; Wakslak 2024</cite></p>
+        <p class="so">The feeling can be produced by words alone. So it can't be the test.</p>
+        <p class="cb" data-cb="feel" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Pollmann &amp; Finkenauer (2009), PSPB 35:1512. Yin, Jia &amp; Wakslak (2024), PNAS, n = 455. Reis, Lemay &amp; Finkenauer (2017).</span></div>
+</section>
+
+<section class="slide" id="loved" data-name="Loved ones">
+  <div class="wrap">
+    <h2 class="h2 rv">The people who love you get you wrong one time in three.</h2>
+    <div class="s-grid">
+      <div class="ro rv" style="--d:1">
+        <p class="readout">68<small>%</small></p>
+        <p class="ro-l">How often a family member or chosen surrogate matched the patient's own treatment wishes. 16 studies, 19,526 paired answers. Talking it over beforehand didn't help.</p>
+      </div>
+      <div class="wit rv" style="--d:2">
+        <p>On the same scenarios, a plain table of what most people want scored <b>78.5%</b>. The patients' own surrogates scored <b>78.4%</b>. <cite>Shalowitz et al. 2007</cite></p>
+        <p>Friends predicting a person's feelings matched the average student better (r .78) than the friend they were predicting (r .57). <cite>Zhao, Thornton &amp; Tamir 2020</cite></p>
+        <p class="so">Most of what we know about a person is what we know about people. Knowing someone has to beat that.</p>
+        <p class="cb" data-cb="loved" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Shalowitz, Garrett-Mayer &amp; Wendler (2006), Arch Intern Med 166:493; (2007), PLoS Med 4:e35. Zhao, Thornton &amp; Tamir (2022, online 2020), Emotion 22:1030.</span></div>
+</section>
+
+<section class="slide" id="ask" data-name="Ask, don't imagine">
+  <div class="wrap">
+    <h2 class="h2 rv">Imagining someone doesn't help. Asking them does.</h2>
+    <div class="s-grid">
+      <blockquote class="big-q rv" style="--d:1">
+        <p>“Increasing interpersonal accuracy seems to require gaining new information rather than utilizing existing knowledge about another person.”</p>
+        <footer>Eyal, Steffel &amp; Epley 2018, after 25 experiments in which taking someone's perspective never reliably helped</footer>
+      </blockquote>
+      <div class="wit rv" style="--d:2">
+        <p>Closeness raises confidence, not accuracy. <cite>Swann &amp; Gill 1997</cite></p>
+        <p>An AI memory full of details about you is a rich impression too. Expect it to sound sure whether or not it is right.</p>
+        <p class="so">Only a score tells confidence from accuracy. And the person is the best source of new information about themselves.</p>
+        <p class="cb" data-cb="ask" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Eyal, Steffel &amp; Epley (2018), JPSP 114(4):547. Swann &amp; Gill (1997), JPSP 73:747.</span></div>
+</section>
+
+<section class="slide" id="average" data-name="Not your average">
+  <div class="wrap">
+    <h2 class="h2 rv">You are not your average.</h2>
+    <div class="s-grid flip">
+      <div class="ro rv" style="--d:1">
+        <p class="readout">78<small>%</small></p>
+        <p class="ro-l">Of the variation in how extraverted people act, the share that lies within each person, moment to moment, rather than between people.</p>
+      </div>
+      <div class="wit rv" style="--d:2">
+        <p>Across traits, 49 to 78% of the variation is within a person. A trait predicts a single moment at r .18 to .37, and a person's average at r .42 to .56. <cite>Fleeson &amp; Gallagher 2009</cite></p>
+        <p>What stays stable is a signature: <b>if this, then that.</b> A person who is gentle with strangers and sharp when teased is not inconsistent. <cite>Mischel &amp; Shoda 1995</cite></p>
+        <p class="so">A picture of a person has to say when, not only what.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Fleeson &amp; Gallagher (2009), JPSP 97:1097. Mischel &amp; Shoda (1995), Psych Review 102:246.</span></div>
+</section>
+
+<section class="slide" id="change" data-name="You will change">
+  <div class="wrap">
+    <h2 class="h2 rv">And you will change more than you think.</h2>
+    <div class="s-grid">
+      <div class="ro rv" style="--d:1">
+        <p class="readout">.52</p>
+        <p class="ro-l">How strongly people's values matched their own values ten years later, across 3,808 real lives. Asked to predict it, people said .65.</p>
+      </div>
+      <div class="wit rv" style="--d:2">
+        <p>Over 19,000 people, at every age, expected to change less in the next decade than they had in the last. <cite>Quoidbach, Gilbert &amp; Wilson 2013</cite></p>
+        <p>Personality moves on purpose, too: interventions shifted traits by d = .37 within 24 weeks. <cite>Roberts et al. 2017, 207 studies</cite></p>
+        <p class="so">A picture that can't update holds a person to who they were.</p>
+        <p class="cb" data-cb="change" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Quoidbach, Gilbert &amp; Wilson (2013), Science 339:96. Roberts et al. (2017), Psych Bulletin 143:117.</span></div>
+</section>
+
+<section class="slide bet" id="bet" data-name="Bet on them">
+  <div class="wrap">
+    <h2 class="h2 wide rv">A description of a person that can't lose tells you nothing.</h2>
+    <div class="s-grid">
+      <div class="duo rv" style="--d:1">
+        <p class="duo-set">In 1919 the young Karl Popper brought the psychologist Alfred Adler a case. Adler explained it at once, without having seen the child. Popper asked how he could be so sure.</p>
+        <p class="line l1"><span class="who-l">Adler</span><span class="said">“Because of my thousandfold experience.”</span></p>
+        <p class="line l2"><span class="who-l">Popper</span><span class="said">“And with this new case, I suppose, your experience has become thousand-and-one-fold.”</span></p>
+      </div>
+      <div class="wit rv" style="--d:2">
+        <p>His fix: <q>criteria of refutation have to be laid down beforehand.</q> <cite>Popper 1963</cite></p>
+        <p>Dennett imagined two interpreters, each with a rival reading of one woman, Ella, making predictions about her: <q>Consider the different categories that compose their track records.</q> <cite>Dennett 1991</cite></p>
+        <p class="so">An AI memory that can explain everything you do has Adler's confidence. The ledger is Popper's reply.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Popper (1963), Conjectures and Refutations, p. 35 and p. 38 n. 3. Dennett (1991), Real Patterns, J Phil 88:27, p. 47.</span></div>
+</section>
+
+<section class="slide middle" id="middle" data-name="The middle">
+  <div class="wrap">
+    <h2 class="h2 wide rv">We only ever see the middle of a person.</h2>
+    <div class="s-grid">
+      <figure class="verse rv" style="--d:1">
+        <p class="sk" lang="sa">अव्यक्तादीनि भूतानि<br><b>व्यक्त</b>मध्यानि भारत।</p>
+        <figcaption><span class="tr">“The end and the beginning of beings are unknown. We see only the intervening formations.”</span><cite>Bhagavad Gita 2.28</cite></figcaption>
+      </figure>
+      <div class="wit rv" style="--d:2">
+        <p>The middle is <i lang="sa-Latn">vyakta</i>, made manifest. It shares a root with <i lang="sa-Latn">vyakti</i>, a person.</p>
+        <p>Yoga's oldest commentary describes passing states that leave impressions, and impressions that produce the next states: <q>the wheel of fluctuations and subliminal-impressions ceaselessly rolls on</q>. <cite>Vyāsa on Yoga Sūtra 1.5</cite></p>
+        <p>The Buddha describes a mind that <q>arises as one thing and ceases as another all day and all night</q>, like a monkey letting go of one branch to grab the next. <cite>Saṃyutta Nikāya 12.61</cite></p>
+        <p class="so">Patterned enough to predict, never finished. A picture of a person has to be both.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Bhagavad Gita 2.28, tr. Shri Purohit Swami (1935). Vyāsa, Yoga-bhāṣya 1.5, tr. Woods (1914). SN 12.61, tr. Sujato.</span></div>
+</section>
+
+<section class="slide vyakti" id="vyakti" data-name="Individual, not class">
+  <div class="wrap">
+    <h2 class="h2 wide rv">Vyakti: an individual, as opposed to a class.</h2>
+    <div class="vj rv" style="--d:1">
+      <div class="vj-side me">
+        <p class="vj-w" lang="sa">व्यक्ति</p>
+        <p class="vj-r"><i lang="sa-Latn">vyakti</i>, the individual</p>
+        <p class="vj-d"><q>that which has a definite form and is the abode of particular qualities</q><cite>Nyāya Sūtra 2.2.69</cite></p>
+      </div>
+      <span class="vj-vs" aria-hidden="true">must beat</span>
+      <div class="vj-side them">
+        <p class="vj-w" lang="sa">जाति</p>
+        <p class="vj-r"><i lang="sa-Latn">jāti</i>, the class</p>
+        <p class="vj-d">Here, “people like you”: the rival every forecast in this proposal has to beat.</p>
+      </div>
+    </div>
+    <div class="vj-foot">
+      <p class="rv" style="--d:2"><q>For the purpose of distinction the individual is prominent. In order to convey a general notion, pre-eminence is given to the genus.</q> <cite>Nyāya Sūtra commentary, tr. Vidyabhusana</cite></p>
+      <p class="rv" style="--d:3"><q>Every one became my friend from his own opinion; none sought out my secrets from within me.</q> <cite>Rūmī, Masnavī I.6</cite></p>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Nyāya Sūtra 2.2.68-69, tr. S. C. Vidyabhusana (1913). Monier-Williams, Sanskrit-English Dictionary (1899), vyakti. Rūmī, Masnavī I.6, tr. Nicholson (1926).</span></div>
+</section>
+
+<section class="slide four" id="four" data-name="Four agreements">
+  <div class="wrap">
+    <h2 class="h2 wide rv">Four things the fields agree on.</h2>
+    <div class="agree rv" style="--d:1" id="agree">
+      <span class="ah" aria-hidden="true">Understanding a person</span>
+      <span class="ah" aria-hidden="true">Neuroscience</span>
+      <span class="ah" aria-hidden="true">Psychology</span>
+      <span class="ah" aria-hidden="true">Philosophy</span>
+      <span class="ah" aria-hidden="true">Contemplative</span>
+      <span class="ar" data-r="1" tabindex="0"><i lang="hi" aria-hidden="true">१</i>It shows up as prediction.</span>
+      <span class="ac" data-r="1" data-f="Neuroscience"><span class="sr">Neuroscience: </span>Thinking of one mental state already evokes the likely next ones.<cite>Thornton et al. 2019</cite></span>
+      <span class="ac" data-r="1" data-f="Psychology"><span class="sr">Psychology: </span>What stays stable is a signature: if this, then that.<cite>Mischel &amp; Shoda 1995</cite></span>
+      <span class="ac" data-r="1" data-f="Philosophy"><span class="sr">Philosophy: </span>Rival readings of one person, compared by their <q>track records</q>.<cite>Dennett 1991</cite></span>
+      <span class="ac" data-r="1" data-f="Contemplative"><span class="sr">Contemplative: </span><q>When this exists, this comes to be.</q><cite>Saṃyutta Nikāya 12.61</cite></span>
+      <span class="ar" data-r="2" tabindex="0"><i lang="hi" aria-hidden="true">२</i>It expects change.</span>
+      <span class="ac" data-r="2" data-f="Neuroscience"><span class="sr">Neuroscience: </span>Brains learn a specific person from prediction errors, as they learn rewards.<cite>Behrens et al. 2008</cite></span>
+      <span class="ac" data-r="2" data-f="Psychology"><span class="sr">Psychology: </span>People predicted their values would hold at .65. They held at .52.<cite>Quoidbach et al. 2013</cite></span>
+      <span class="ac" data-r="2" data-f="Philosophy"><span class="sr">Philosophy: </span><q>If it never surprises, it is flat.</q><cite>E. M. Forster 1927</cite></span>
+      <span class="ac" data-r="2" data-f="Contemplative"><span class="sr">Contemplative: </span><q>the wheel of fluctuations and subliminal-impressions ceaselessly rolls on</q><cite>Vyāsa on Yoga Sūtra 1.5</cite></span>
+      <span class="ar" data-r="3" tabindex="0"><i lang="hi" aria-hidden="true">३</i>It answers to the person.</span>
+      <span class="ac" data-r="3" data-f="Neuroscience"><span class="sr">Neuroscience: </span>A brain decoder needed the person's cooperation <q>both to train and to apply</q> it.<cite>Tang et al. 2023</cite></span>
+      <span class="ac" data-r="3" data-f="Psychology"><span class="sr">Psychology: </span>Accuracy came from <q>gaining new information</q>: asking.<cite>Eyal, Steffel &amp; Epley 2018</cite></span>
+      <span class="ac" data-r="3" data-f="Philosophy"><span class="sr">Philosophy: </span><q>let him really say something to us</q><cite>Gadamer 1960</cite></span>
+      <span class="ac" data-r="3" data-f="Contemplative"><span class="sr">Contemplative: </span><q>none sought out my secrets from within me</q><cite>Rūmī, Masnavī I.6</cite></span>
+      <span class="ar" data-r="4" tabindex="0"><i lang="hi" aria-hidden="true">४</i>It never claims the inside.</span>
+      <span class="ac" data-r="4" data-f="Neuroscience"><span class="sr">Neuroscience: </span>A scowl <q>often communicates something other than an emotional state</q>.<cite>Barrett et al. 2019</cite></span>
+      <span class="ac" data-r="4" data-f="Psychology"><span class="sr">Psychology: </span>People gave reasons for choices they never made.<cite>Johansson et al. 2005</cite></span>
+      <span class="ac" data-r="4" data-f="Philosophy"><span class="sr">Philosophy: </span>No outside account gives <q>what it is like for a bat to be a bat</q>.<cite>Nagel 1974</cite></span>
+      <span class="ac" data-r="4" data-f="Contemplative"><span class="sr">Contemplative: </span><q>…nor know the knower of knowledge.</q><cite>Bṛhadāraṇyaka Upaniṣad 3.4.2</cite></span>
+    </div>
+    <p class="so four-foot rv" style="--d:2">The proposal is these four, written as rules a computer can check.</p>
+  </div>
+  <div class="sf"><span class="sf-act">Understanding a person</span><span class="sf-src">Sources on the previous screens.</span></div>
+</section>
+
+<!-- ACT 2 -->
+<section class="slide act" id="act2" data-name="Act 2">
+  <div class="wrap">
+    <p class="act-n rv">Act two</p>
+    <h2 class="h1 rv" style="--d:1">Why can't a machine show that it knows you?</h2>
+    <p class="lede rv" style="--d:2">Sounding like you know someone costs nothing. Checking has been expensive. This year, that difference decided which fields moved.</p>
+  </div>
+  <span class="act-glyph" aria-hidden="true" lang="hi">२</span>
+  <div class="sf"><span class="sf-act">Machines and people</span></div>
+</section>
+
 <section class="slide now" id="now" data-name="Now">
   <div class="wrap">
-    <h2 class="h2">Progress now runs at the speed of checking.</h2>
-    <blockquote class="now-q"><p>“Raw proofs have become extremely cheap to generate.”</p><footer>Terence Tao, 15 December 2026</footer></blockquote>
+    <h2 class="h2 rv">Progress now runs at the speed of checking.</h2>
+    <blockquote class="now-q rv" style="--d:1"><p>“Raw proofs have become extremely cheap to generate.”</p><footer>Terence Tao, 15 December 2026</footer></blockquote>
     <div class="vlog" id="vlog" role="table" aria-label="What AI did in 2026, what checked it, and how long the check took">
       <div class="vl vl-head" role="row">
         <span role="columnheader">Field</span>
@@ -113,41 +369,110 @@
         <span class="vl-t" role="cell"><span class="tl" aria-hidden="true"><b style="--x:1;--x2:.6"><i></i></b></span><em><s class="nil">never</s> <span class="led">days</span></em></span>
       </div>
     </div>
-    <p class="now-foot">Your next choice is a check like tomorrow's weather: hard to fool, cheap, and daily. Glenn Brier wrote his score in 1950 to verify weather forecasts. This proposal points it at a person.</p>
   </div>
+  <div class="sf"><span class="sf-act">Machines and people</span><span class="sf-src">Tao, 15 Dec 2026. Lean FRO and Mathlib, 21 Nov. Anthropic, 28 Jul, 10 and 17 Dec. OpenAI preliminary report, 20 Dec. Google, OpenAI, Meta launch posts.</span></div>
 </section>
 
-<!-- PROBLEM -->
+<section class="slide corner" id="corner" data-name="The corner">
+  <div class="wrap">
+    <h2 class="h2 wide rv">On Paras's own map, a person would sit in the hardest corner.</h2>
+    <div class="corner-grid">
+      <div class="map rv" style="--d:1" id="map">
+        <svg viewBox="0 0 760 560" role="img" aria-labelledby="mapT">
+          <title id="mapT">Paras Chopra's two by two: ease of building a verifier across, causal complexity up. Understanding a person starts in the hard to verify, many confounds corner, and moves toward easier checking and fewer confounds.</title>
+          <rect class="q" x="60" y="20" width="340" height="250" rx="12"/>
+          <rect class="q hard" x="410" y="20" width="340" height="250" rx="12"/>
+          <rect class="q" x="60" y="280" width="340" height="250" rx="12"/>
+          <rect class="q" x="410" y="280" width="340" height="250" rx="12"/>
+          <text class="qt" x="80" y="52">Confounded digital domains</text><text class="qs" x="80" y="72">Easy to verify, many external factors</text>
+          <text class="qt" x="430" y="52">Messy real-world domains</text><text class="qs" x="430" y="72">Hard to verify, many confounds</text>
+          <text class="qt" x="80" y="312">Structured digital domains</text><text class="qs" x="80" y="332">Easy to verify, low confounds</text>
+          <text class="qt" x="430" y="312">Structured physical domains</text><text class="qs" x="430" y="332">Harder to verify, lower confounds</text>
+          <path class="ax" d="M60 548 H750 M742 543 L750 548 L742 553"/>
+          <path class="ax" d="M44 530 V20 M39 28 L44 20 L49 28"/>
+          <text class="axt" x="405" y="548" dy="0" text-anchor="middle" transform="translate(0 0)"></text>
+          <text class="axe" x="60" y="566">Easy (e.g. coding)</text>
+          <text class="axt" x="405" y="566" text-anchor="middle">Ease of building a verifier</text>
+          <text class="axe" x="750" y="566" text-anchor="end">Hard (e.g. lab equipment)</text>
+          <text class="axe" transform="translate(30 530) rotate(-90)">Low (e.g. math problems)</text>
+          <text class="axt" transform="translate(30 275) rotate(-90)" text-anchor="middle">Causal complexity</text>
+          <text class="axe" transform="translate(30 20) rotate(-90)" text-anchor="end">High (e.g. startup success)</text>
+          <path class="trail" d="M640 150 C 560 200, 420 300, 322 382"/>
+          <g class="mv"><text class="mvt" x="470" y="238">a check every day: the next real choice</text></g>
+          <g class="mv b"><text class="mvt" x="80" y="488">skill over “people like you”<tspan x="80" dy="17">cancels shared confounds</tspan></text></g>
+          <g class="who-dot"><circle class="h" cx="640" cy="150" r="26"/><circle class="c" cx="640" cy="150" r="9"/><text x="640" y="196" text-anchor="middle">Does it understand me?</text></g>
+        </svg>
+      </div>
+      <div class="corner-copy">
+        <p class="body rv" style="--d:2">His essay ranks domains by how easy a verifier is to build and how many confounds stand between cause and effect. It doesn't mention people. Placed on his axes, “does this AI understand me?” is about as hard as it gets: the answer comes late, and a hundred things besides understanding shape what a person does.</p>
+        <p class="body rv" style="--d:3">This proposal is an attempt to move it. A daily check makes it cheaper to verify. Scoring skill over a model of “people like you” subtracts what everyone shares.</p>
+        <div class="rv" style="--d:4"><button type="button" class="pill accent" id="moveIt" aria-pressed="false">Move it <i class="ph ph-arrow-down-left" aria-hidden="true"></i></button></div>
+        <p class="mn rv" style="--d:5">The axes and quadrant names are his. Placing a person on them is our reading, not his claim.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Machines and people</span><span class="sf-src">Chopra (26 Apr 2026), What domains will be the last ones to get automated from AI? invertedpassion.com. Figure: “AI target domains: 2x2 view”.</span></div>
+</section>
+
 <section class="slide problem" id="problem" data-name="Problem">
   <div class="wrap">
-    <p class="kinetic" data-kinetic>ChatGPT, Claude and Gemini now remember you, and their agents act for you. They sound like they know you. None of them shows that it can predict you, and the evidence says it mostly can't.</p>
+    <h2 class="h2 wide rv">Assistants now remember you. None shows it can predict you.</h2>
     <div class="facts">
-      <figure class="fact f-big">
+      <figure class="fact f-big rv" style="--d:1">
         <div class="num"><span class="sym">r ≈</span><span data-count="0.20" data-dec="2">0.20</span></div>
-        <figcaption>LLM twins built from each person's answers to 500+ questions match that person at r ≈ 0.20, over 164 outcomes. Demographics alone reach 0.15.<cite>Peng et al. 2025, arXiv 2509.19088</cite></figcaption>
+        <figcaption>LLM twins built from each person's answers to 500+ questions match that person at r ≈ 0.20 over 164 outcomes. Demographics alone reach 0.15.<cite>Peng et al. 2025, 19 pre-registered studies</cite></figcaption>
       </figure>
-      <figure class="fact f-mid">
+      <figure class="fact f-mid rv" style="--d:2">
+        <div class="num"><span data-count="13.3" data-dec="1">13.3</span><span class="sym">%</span></div>
+        <figcaption>When a life event implied a user's preference had changed, nine models caught it 2.2 to 13.3% of the time. Human annotators caught it 93.3% of the time.<cite>Reza 2026</cite></figcaption>
+      </figure>
+      <figure class="fact f-mid rv" style="--d:3">
         <div class="num"><span class="sym">up to +</span><span data-count="45">45</span><span class="sym"> pts</span></div>
-        <figcaption>Given memory-style profiles of real users, 3 of 5 models more often failed to tell a user they were in the wrong.<cite>Jain et al., CHI 2026, arXiv 2509.12517</cite></figcaption>
-      </figure>
-      <figure class="fact f-guess">
-        <div class="guess" aria-hidden="true"><span>age</span><span>gender</span><span>education</span><span>class</span></div>
-        <figcaption>Inside an open model, a guess at your age, gender, education and socioeconomic status can be read out. Its answers follow the guess, even when the guess is wrong.<cite>Chen et al. 2024, arXiv 2406.07882</cite></figcaption>
+        <figcaption>Given memory-style profiles of real users, three of five models more often failed to tell a user they were in the wrong.<cite>Jain et al., CHI 2026</cite></figcaption>
       </figure>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Machines and people</span><span class="sf-src">Peng et al. (2025), arXiv 2509.19088. Reza (2026), arXiv 2612.06323. Jain et al. (2026), arXiv 2509.12517.</span></div>
 </section>
 
-<!-- IDEA -->
+<!-- ACT 3 -->
+<section class="slide act" id="act3" data-name="Act 3">
+  <div class="wrap">
+    <p class="act-n rv">Act three</p>
+    <h2 class="h1 rv" style="--d:1">What would make it checkable?</h2>
+    <p class="lede rv" style="--d:2">Weather forecasting had this problem once. It solved it by scoring every forecast, every day, against what happened.</p>
+  </div>
+  <span class="act-glyph" aria-hidden="true" lang="hi">३</span>
+  <div class="sf"><span class="sf-act">Making it checkable</span></div>
+</section>
+
+<section class="slide" id="weather" data-name="Weather">
+  <div class="wrap">
+    <h2 class="h2 wide rv">Weather forecasts gained a day each decade, because every one was scored.</h2>
+    <div class="s-grid">
+      <div class="ro rv" style="--d:1">
+        <p class="readout">+1 <small>day</small></p>
+        <p class="wx-line">Today's 6-day forecast is as accurate as the 5-day forecast was ten years ago.</p>
+      </div>
+      <div class="qq rv" style="--d:2">
+        <blockquote><p>“its skill is objectively evaluated daily and globally, so that success and failure of forecasts is accurately known”</p><footer>Bauer, Thorpe &amp; Brunet 2015, Nature</footer></blockquote>
+        <blockquote><p>“he is fooling nobody but himself if he thinks he can beat the verification system by putting down only zeros and unities”</p><footer>Glenn Brier 1950, introducing the Brier score</footer></blockquote>
+        <p class="mn">A person changes far more than the atmosphere does. The point is the mechanism, not the curve.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Making it checkable</span><span class="sf-src">Bauer, Thorpe &amp; Brunet (2015), Nature 525:47. Brier (1950), Monthly Weather Review 78(1):1.</span></div>
+</section>
+
 <section class="slide idea" id="idea" data-name="Idea">
   <div class="wrap idea-grid">
     <div class="idea-copy">
-      <h2 class="h2">Science already treats prediction as the test of truth. <span class="dim">Apply that test to one person, over time.</span></h2>
-      <p class="body">Understanding becomes a file the person owns: a written picture of them, and a ledger of predictions made in advance, each checked against what they actually did. Because it's a file, any model can read it, even an open model on their phone. Because real life checks it, no AI has to judge it.</p>
-      <ol class="props">
+      <h2 class="h2 rv">Write the picture down. Then make it predict.</h2>
+      <p class="body rv" style="--d:1">Understanding becomes a file the person owns: a written picture of them, and a ledger of predictions sealed in advance, each checked against what they actually did. Because it's a file, any model can read it, even an open model on their phone. Because real life checks it, no AI has to judge it.</p>
+      <ol class="props rv" style="--d:2">
         <li data-layer="trust"><b>Relational.</b> It records what was shared, where, and at what level of trust. People show more of themselves to someone they trust.</li>
-        <li data-layer="ledger"><b>Expects change.</b> When predictions that used to work start failing in one part of a life, the picture updates instead of holding them to who they were.</li>
-        <li data-layer="picture"><b>Connected, like a web.</b> One change updates everything linked to it, and a link stays only if it predicts something that then happens.</li>
+        <li data-layer="ledger"><b>Expects change.</b> When predictions that used to work start failing in one part of a life, the picture updates there instead of holding them to who they were.</li>
+        <li data-layer="picture"><b>Connected, like a web.</b> One change updates everything linked to it, and a link stays only while it keeps predicting.</li>
       </ol>
     </div>
     <div class="file3d" id="file3d" aria-label="The person file, taken apart into its three layers">
@@ -178,13 +503,12 @@
       <p class="file-name"><i class="ph ph-file-text" aria-hidden="true"></i>aarav.person</p>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Making it checkable</span><span class="sf-src">Aarav is invented. Network models of personality: Cramer et al. (2012), Eur J Personality.</span></div>
 </section>
 
-<!-- DEMO -->
 <section class="slide demo" id="demo" data-name="Demo">
   <div class="wrap">
     <div class="demo-head">
-      <p class="eyebrow">The user flow, end to end</p>
       <h2 class="h2">Open a person file.</h2>
     </div>
     <div class="stage" id="stage">
@@ -224,107 +548,137 @@
     </div>
     <p class="demo-note">Aarav and Kabir are invented for this demo. The mechanics are the proposal's: dated predictions, scored against what happened, with trust and change on record.</p>
   </div>
+  <div class="sf"><span class="sf-act">Making it checkable</span></div>
 </section>
 
-<!-- CLAIMS -->
 <section class="slide claims" id="claims" data-name="Claims">
   <div class="wrap">
-    <div class="claims-top">
-      <h2 class="h2 claims-h">Eight things I expect to find. <span class="dim">Each one could be wrong.</span></h2>
-      <button type="button" class="pill ghost flip-all" id="flipAll" aria-pressed="false"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Turn all eight over</button>
-    </div>
-    <div class="cards" id="stack">
-      <article class="claim" style="--i:0">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">1</span><h3>It knows your stereotype, not you.</h3><p>With memory on, models beat a demographic guess only where you're typical.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">memory's skill over the demographic guess holds up on your atypical choices too.</p><p class="note">In the largest twin study, twins built from 500+ answers reached r 0.20. Demographics alone reached 0.15 (Peng et al. 2025).</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 1: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:1">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">2</span><h3>Agreeing is a sign of not knowing.</h3><p>Models that can predict your disagreement agree with you less.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the models best at predicting when you'll disagree go along with you just as often when you're wrong.</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 2: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:2">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">3</span><h3>Trust changes what can be known.</h3><p>Prediction improves later in a relationship by more than the extra data explains.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">at matched amounts of data, trust adds no skill.</p><p class="note">Tested in our own instruments, where every disclosure is filed with the trust it was shared at.</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 3: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:3">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">4</span><h3>Misses reveal change.</h3><p>After a life change, an updating picture beats a frozen one.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">a frozen picture predicts as well after the change.</p><p class="note">When a life event implied that a user's preference had changed, nine models caught it 2.2 to 13.3% of the time. Human annotators: 93.3% (Reza 2026).</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 4: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:4">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">5</span><h3>One change moves many predictions.</h3><p>A connected picture predicts knock-on effects better than a flat list of facts.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the flat list predicts the knock-ons as well.</p><p class="note">Tested by intervention: edit one part of the picture, and only the predictions resting on it should move.</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 5: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:5">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">6</span><h3>Knowing carries across models. Style doesn't.</h3><p>A written picture keeps its skill on another model, even a small local one.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the same file loses skill on another model.</p><p class="note">In our companion, one model swap lost 38 to 2 in blind comparisons. Another tied.</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 6: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:6">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">7</span><h3>Size isn't the bottleneck.</h3><p>A 4B open model with one shared adapter, reading a person's file, matches a frontier model reading the same file.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the frontier model wins at every amount of history.</p><p class="note">Per-player chess models were trained on thousands of games each (McIlroy-Young et al. 2022). A shared adapter plus a file should need far fewer.</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 7: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-      <article class="claim" style="--i:7">
-        <div class="claim-in">
-          <div class="cf front"><span class="cn">8</span><h3>Nodding along can be caught.</h3><p>Checked against a fresh problem a day later, an AI's "this child understood" leans toward yes. A log of evidence doesn't.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the AI's verdicts hold up a day later as well as the log does.</p><p class="note">Students who feel they've understood stop studying too early (Dunlosky and Rawson 2012).</p></div>
-        </div>
-        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 8: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
-      </article>
-    </div>
+    <h2 class="h2 wide rv">Eight claims, each with what would prove it wrong.</h2>
+    <ol class="claim-list rv" style="--d:1">
+      <li class="cl"><h3>It knows your stereotype, not you.</h3><p><b>Wrong if</b>memory's skill over a demographic guess holds up on your atypical choices too.</p></li>
+      <li class="cl"><h3>Agreeing is a sign of not knowing.</h3><p><b>Wrong if</b>the models best at predicting your disagreement go along with you just as often when you're wrong.</p></li>
+      <li class="cl"><h3>Trust changes what can be known.</h3><p><b>Wrong if</b>at matched amounts of data, disclosures made at higher trust add no skill.</p></li>
+      <li class="cl"><h3>Misses reveal change.</h3><p><b>Wrong if</b>after a life change, a frozen picture predicts as well as an updating one.</p></li>
+      <li class="cl"><h3>One change moves many predictions.</h3><p><b>Wrong if</b>a flat list of facts predicts the knock-on effects as well as the connected picture.</p></li>
+      <li class="cl"><h3>Knowing carries across models. Style doesn't.</h3><p><b>Wrong if</b>the same file loses its skill when another model reads it.</p></li>
+      <li class="cl"><h3>Size isn't the bottleneck.</h3><p><b>Wrong if</b>a frontier model beats a 4B open model with one shared adapter, reading the same file, at every amount of history.</p></li>
+      <li class="cl"><h3>Nodding along can be caught.</h3><p><b>Wrong if</b>an AI tutor's “this child understood” holds up on a fresh problem a day later as well as a log of evidence does.</p></li>
+    </ol>
   </div>
+  <div class="sf"><span class="sf-act">Making it checkable</span><span class="sf-src">Peng et al. (2025). Reza (2026). McIlroy-Young et al. (2022), KDD. Dunlosky &amp; Rawson (2012).</span></div>
 </section>
 
-<!-- RIVALS -->
 <section class="slide rivals" id="rivals" data-name="Baselines">
   <div class="wrap">
-    <h2 class="h2">Four rivals it has to beat.</h2>
-    <p class="body">Scored on behaviour no model has seen. Lichess games and ListenBrainz listens are open and published every month, so the files and models are frozen first and scored on what people do in 2027. Every forecast, the rivals' included, is hash-committed before the event and scored with the Brier score. Negative results get published.</p>
-    <div class="arena">
+    <h2 class="h2 rv">Four rivals it has to beat.</h2>
+    <p class="body rv" style="--d:1">Scored on behaviour no model has seen. Lichess games and ListenBrainz listens are open and published monthly, so files and models are frozen first and scored on what people do in 2027. Every forecast, the rivals' included, is hash-committed before the event and scored with the Brier score. Negative results get published.</p>
+    <div class="arena rv" style="--d:2">
       <div class="arena-file"><i class="ph ph-file-text" aria-hidden="true"></i><b>The person file</b><span>picture + checked ledger</span></div>
-      <div class="rival r1"><b>A demographic guess</b><span>What people like you do. In chess, a model of players at your rating.</span></div>
+      <div class="rival r1"><b>People like you</b><span>What people like you do. In chess, a model of players at your rating. Act one says this is the one to beat.</span></div>
       <div class="rival r2"><b>Raw history</b><span>Everything you did and said, with nothing distilled.</span></div>
       <div class="rival r3"><b>Today's memory</b><span>What the assistants already ship.</span></div>
-      <div class="rival r4 strong"><b>Someone who knows you well</b><span>Partners guess each other's tastes 40% of the time against a 25% chance, while believing they get 62%.<cite>Scheibehenne, Todd and Mata 2011</cite></span></div>
+      <div class="rival r4 strong"><b>Someone who knows you well</b><span>Partners guess each other's tastes 40% of the time against a 25% chance, while believing they get 62%.<cite>Scheibehenne, Todd &amp; Mata 2011</cite></span></div>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Making it checkable</span><span class="sf-src">Gneiting &amp; Raftery (2007), JASA 102. Karger et al. (2025), ForecastBench. Lichess and ListenBrainz open data, CC0.</span></div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="band-in"><span>Does it know you, or just agree with you?</span><span>Does it know you, or just agree with you?</span><span>Does it know you, or just agree with you?</span><span>Does it know you, or just agree with you?</span></div></div>
+<!-- ACT 4 -->
+<section class="slide act" id="act4" data-name="Act 4">
+  <div class="wrap">
+    <p class="act-n rv">Act four</p>
+    <h2 class="h1 rv" style="--d:1">What must it never do?</h2>
+    <p class="lede rv" style="--d:2">A working model of a person is power over that person. So the limits come from act one, and they live in code, not in a prompt.</p>
+  </div>
+  <span class="act-glyph" aria-hidden="true" lang="hi">४</span>
+  <div class="sf"><span class="sf-act">Limits</span></div>
+</section>
 
-<!-- TAXILA -->
+<section class="slide thou" id="thou" data-name="The objection">
+  <div class="wrap">
+    <h2 class="h2 wide rv">Philosophy's sharpest objection: a predicted person becomes a means.</h2>
+    <div class="s-grid">
+      <blockquote class="big-q rv" style="--d:1">
+        <p>“he is predictable. His behavior is as much a means to our end as any other means.”</p>
+        <footer>Hans-Georg Gadamer, Truth and Method (1960), on the lowest way of knowing another person, which he calls <q>purely self-regarding</q>.</footer>
+      </blockquote>
+      <ol class="ans rv" style="--d:2">
+        <li><b>Their ends, not ours.</b> Forecasts serve goals the person chose. No advertiser, employer or insurer reads them.</li>
+        <li><b>Accept what goes against it.</b> Gadamer's test of openness is to <q>accept some things that are against me</q>. A proper score does exactly that: a miss counts, and can't be explained away.</li>
+        <li><b>A forecast is not a promise.</b> When a shopper's purchases don't match his list, the mistake is <q>in the man's performance</q>. When a detective's notes don't match, <q>the mistake is in the record</q>. So forecasts and commitments are kept apart.<cite>Anscombe 1957</cite></li>
+      </ol>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Limits</span><span class="sf-src">Gadamer (1960), Truth and Method, tr. Weinsheimer &amp; Marshall (2004), pp. 352-355. Anscombe (1957), Intention, §32.</span></div>
+</section>
+
+<section class="slide never" id="never" data-name="Four rules">
+  <div class="wrap">
+    <h2 class="h2 wide rv">Four rules, enforced in code.</h2>
+    <div class="rules">
+      <article class="rule rv" style="--d:1">
+        <h3><i lang="hi">१</i>Never claim the inside.</h3>
+        <p>It predicts what you'll do and say. It never asserts what you feel. A smile doesn't reliably mean happiness (Barrett et al. 2019), and a brain decoder trained on 16 hours of one person failed on others, and on that person when they resisted (Tang et al. 2023).</p>
+        <p><code>predictions.target ∈ {action, utterance}</code></p>
+      </article>
+      <article class="rule lead rv" style="--d:2">
+        <h3><i lang="hi">२</i>Never count a choice it caused.</h3>
+        <p class="rbig">26%</p>
+        <p>In choice-blindness studies, no more than 26% of secretly swapped choices were noticed, and people gave reasons for choices they never made. So forecasts stay sealed until the choice is made, and choices the system suggested don't count.</p>
+        <p><code>sealed_until_resolved, exclude(suggested)</code></p>
+      </article>
+      <article class="rule rv" style="--d:3">
+        <h3><i lang="hi">३</i>Never hold you to who you were.</h3>
+        <p>When predictions that rest on one part of the picture start missing, a change test flags that part and only that part is revised. The old version stays on record, marked as past.</p>
+        <p><code>cusum(misses by node) → revise(node)</code></p>
+      </article>
+      <article class="rule rv" style="--d:4">
+        <h3><i lang="hi">४</i>Never take your word as proof, or overrule it.</h3>
+        <p>You can read and correct everything. A correction is evidence, scored like anything else, and it can't be silently ignored. <q>Actions are where the truth lies</q> (Paras Chopra, 2022).</p>
+        <p><code>correction → evidence, never → delete</code></p>
+      </article>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Limits</span><span class="sf-src">Barrett et al. (2019), PSPI 20:1. Tang et al. (2023), Nat Neurosci 26:858. Johansson et al. (2005), Science 310:116; Hall et al. (2013), PLoS ONE. Perdomo et al. (2020), ICML. Page (1954), Biometrika.</span></div>
+</section>
+
+<section class="slide fail" id="fail" data-name="How it fails">
+  <div class="wrap">
+    <h2 class="h2 wide rv">How this could fail, and how we'd know.</h2>
+    <div class="fails">
+      <div class="fl rv" style="--d:1"><h3>The streetlight.</h3><p>Chess moves and music listens are easy to score, which is why they come first. If skill there doesn't carry to choices that matter, we've built a better chess model. Month 5 tests a child's learning, where the stakes are real.</p></div>
+      <div class="fl rv" style="--d:2"><h3>The Nintee lesson.</h3><p>Paras shut down his own AI coach because <q>an app has marginal influence in a human's life</q>. This needs no influence. It needs one sealed prediction and one real outcome.</p></div>
+      <div class="fl rv" style="--d:3"><h3>Engagement.</h3><p>The score is Brier skill on held-out behaviour. Time spent can't raise it. Being agreeable can't either: a proper score rewards only honest probabilities.</p></div>
+      <div class="fl rv" style="--d:4"><h3>No skill at all.</h3><p>If the file can't beat “people like you” on 2027 behaviour, the central claim is wrong. The paper says so, with every commitment hash.</p></div>
+    </div>
+  </div>
+  <div class="sf"><span class="sf-act">Limits</span><span class="sf-src">Chopra (2026), The two views of rationality. Brier (1950). Gneiting &amp; Raftery (2007).</span></div>
+</section>
+
+<!-- ACT 5 -->
+<section class="slide act" id="act5" data-name="Act 5">
+  <div class="wrap">
+    <p class="act-n rv">Act five</p>
+    <h2 class="h1 rv" style="--d:1">What gets built, and by whom?</h2>
+    <p class="lede rv" style="--d:2">Six months, full-time, in Bangalore. Two research instruments are already running.</p>
+  </div>
+  <span class="act-glyph" aria-hidden="true" lang="hi">५</span>
+  <div class="sf"><span class="sf-act">Building it</span></div>
+</section>
+
 <section class="slide taxila" id="taxila" data-name="Taxila">
   <div class="wrap tx-grid">
     <div class="tx-copy">
-      <h2 class="h2">For a child, the check is a fresh problem a day later.</h2>
-      <p class="body">Taxila is our voice tutor for Indian school children, in Hindi and English. "Haan, samajh gaya" is not evidence. Code decides, and "understood" needs a fresh success at least 20 hours later. When a child fails a skill after two different explanations, Taxila steps back to the skill underneath.</p>
-      <div class="tx-stats">
+      <h2 class="h2 rv">For a child, the check is a fresh problem a day later.</h2>
+      <p class="body rv" style="--d:1">Taxila is our voice tutor for Indian school children, in Hindi and English. “Haan, samajh gaya” is not evidence. Code decides, and “understood” needs a fresh success at least 20 hours later. When a child fails a skill after two different explanations, Taxila steps back to the skill underneath.</p>
+      <div class="tx-stats rv" style="--d:2">
         <div><b><span data-count="88">88</span>%</b><span>of maths, science and social-studies topics in classes 4 to 7 sit on a prerequisite chain</span></div>
         <div><b><span data-count="86">86</span>% <i>vs</i> 0.1%</b><span>of half-understanding children passed quiz checks vs hidden checks. Simulated, 20,000 children per condition.</span></div>
       </div>
-      <p class="fine">Built around parental consent and a strict child-safety floor. None of this is tested on real children yet. Month 5 does that.</p>
+      <p class="fine rv" style="--d:3">Built around parental consent and a strict child-safety floor. None of this is tested on real children yet. Month 5 does that.</p>
     </div>
     <div class="tx-viz" id="txViz" aria-label="A child says they understood on day one, then misses a fresh problem on day two, and the tutor steps back to the skill underneath.">
-      <div class="day d1"><span class="day-l">Day 1</span><p class="say">"Haan, samajh gaya."</p><p class="res ok"><i class="ph ph-check"></i>quiz passed</p></div>
+      <div class="day d1"><span class="day-l">Day 1</span><p class="say">“Haan, samajh gaya.”</p><p class="res ok"><i class="ph ph-check"></i>quiz passed</p></div>
       <div class="day d2"><span class="day-l">Day 2, 20h later</span><p class="say">A fresh problem, same skill.</p><p class="res no"><i class="ph ph-x"></i>missed</p></div>
       <div class="prereq">
         <span class="pq on">Dividing fractions</span>
@@ -333,18 +687,17 @@
       </div>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Building it</span><span class="sf-src">Taxila internal measurements, logged with n and date. NCERT syllabus graph, classes 4 to 7.</span></div>
 </section>
 
-<!-- EVIDENCE -->
 <section class="slide evidence" id="evidence" data-name="Evidence">
   <div class="wrap">
-    <p class="eyebrow">Since July 2026</p>
-    <h2 class="h2">Close to 8,000 measurements so far.</h2>
-    <p class="body">Each one logged with its sample size and date, from two research instruments: Maya, a Hinglish companion, and Taxila, the tutor. What they taught us.</p>
-    <div class="bento">
+    <h2 class="h2 wide rv">Close to 8,000 measurements since July.</h2>
+    <p class="body rv" style="--d:1">Each logged with its sample size and date, from two research instruments: Maya, a Hinglish companion, and Taxila, the tutor. What they taught us.</p>
+    <div class="bento rv" style="--d:2">
       <article class="b b-judge">
         <p class="bn"><span data-count="28">28</span><small> to </small><span data-count="54">54</span><small>% vs an 80% bar</small></p>
-        <h3>An AI judge isn't a stable instrument</h3><p>Six frontier judges, backtested on 192 archived verdicts against a pre-registered 80% bar: five scored 28 to 54%, the sixth was disqualified. The model that wrote the verdicts agreed with itself 77% of the time. <a class="link" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></p>
+        <h3>An AI judge isn't a stable instrument</h3><p>Six frontier judges, backtested on 192 archived verdicts against a pre-registered 80% bar: five scored 28 to 54%, the sixth was disqualified. <a class="link" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></p>
       </article>
       <article class="b b-grudge">
         <p class="bn"><span data-count="21">21</span><small> days or </small><span data-count="8">8</span><small> good talks</small></p>
@@ -356,7 +709,7 @@
       </article>
       <article class="b b-swap">
         <p class="bn"><span data-count="38">38</span><small> to </small>2</p>
-        <h3>Personality didn't survive a model swap</h3><p>96 blind judgments. A second swap tied. We retracted our own "any model, same personality" claim.</p>
+        <h3>Personality didn't survive a model swap</h3><p>96 blind judgments. A second swap tied. We retracted our own “any model, same personality” claim.</p>
       </article>
       <article class="b b-taste">
         <p class="bn"><span data-count="27">27</span><small>%</small> <i class="ph ph-arrow-right"></i> <span data-count="63">63</span><small>%</small></p>
@@ -364,7 +717,7 @@
       </article>
       <article class="b b-mirror">
         <p class="bn"><small>8-10% </small><i class="ph ph-arrow-right"></i> <small>35-</small><span data-count="52">52</span><small>%</small></p>
-        <h3>Thinking harder made her a mirror</h3><p>In heavy moments, "me too" replies rose from 8-10% to 35-52% when the model reasoned before replying. A 984-turn run.</p>
+        <h3>Thinking harder made her a mirror</h3><p>In heavy moments, “me too” replies rose from 8-10% to 35-52% when the model reasoned first. A 984-turn run.</p>
       </article>
       <article class="b b-leak">
         <p class="bn"><small>57-</small><span data-count="98">98</span><small>% </small><i class="ph ph-arrow-right"></i> 0</p>
@@ -372,43 +725,43 @@
       </article>
       <article class="b b-yes">
         <p class="bn"><span data-count="9">9</span><small> of 14</small></p>
-        <h3>AI says "yes, understood" too easily</h3><p>When the right answer was "No", the language-model tutor opened with "Yes". Simulated, 128 lessons.</p>
+        <h3>AI says “yes, understood” too easily</h3><p>When the right answer was “No”, the language-model tutor opened with “Yes”. Simulated, 128 lessons.</p>
       </article>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Building it</span><span class="sf-src">Vyakti measurement logs, July to December 2026. Simulated results are labelled.</span></div>
 </section>
 
-<!-- PLAN -->
 <section class="slide plan" id="plan" data-name="Plan">
   <div class="wrap">
-    <h2 class="h2">Six months, in Bangalore, full-time.</h2>
+    <h2 class="h2 rv">Six months, in Bangalore, full-time.</h2>
     <div class="track" id="track">
       <svg class="track-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 160 2, 330 38, 500 20 S 840 2, 1000 20" pathLength="1"/></svg>
-      <div class="mile" style="--m:0"><b>Month 1</b><h3>The ledger</h3><p>Every forecast is hash-committed and timestamped before the event. A frozen sampler, not the system, decides which events count, and all of them are scored: Brier skill over the demographic guess, with calibration curves.</p></div>
-      <div class="mile" style="--m:1"><b>Months 2 to 3</b><h3>The living picture</h3><p>Scored on 2027 games and listens. Each link earns credit from the predictions resting on it. A CUSUM test on each part's misses flags change, checked first on shifts injected on purpose.</p></div>
-      <div class="mile" style="--m:2"><b>Month 4</b><h3>Portable and small</h3><p>One file, read by frontier and local models. The score is the skill it keeps after the move. Against them, a 4B open model with one shared adapter, with learning curves over history length.</p></div>
-      <div class="mile" style="--m:3"><b>Month 5</b><h3>Taxila, live</h3><p>With consenting families, the next-day fresh-success check runs against the tutor model's own verdict, plus a one-week check on a subsample.</p></div>
-      <div class="mile" style="--m:4"><b>Month 6</b><h3>Release everything</h3><p>The benchmark, the file format, the harness, every commitment hash and a paper, including what failed.</p></div>
+      <div class="mile"><b>Month 1</b><h3>The ledger</h3><p>Every forecast is hash-committed and timestamped before the event. A frozen sampler, not the system, decides which events count, and all of them are scored: Brier skill over “people like you”, with calibration curves.</p></div>
+      <div class="mile"><b>Months 2 to 3</b><h3>The living picture</h3><p>Scored on 2027 games and listens. Each link earns credit from the predictions resting on it. A CUSUM test on each part's misses flags change, checked first on shifts injected on purpose.</p></div>
+      <div class="mile"><b>Month 4</b><h3>Portable and small</h3><p>One file, read by frontier and local models. The score is the skill it keeps after the move. Against them, a 4B open model with one shared adapter, with learning curves over history length.</p></div>
+      <div class="mile"><b>Month 5</b><h3>Taxila, live</h3><p>With consenting families, the next-day fresh-success check runs against the tutor model's own verdict, plus a one-week check on a subsample.</p></div>
+      <div class="mile"><b>Month 6</b><h3>Release everything</h3><p>The benchmark, the file format, the harness, every commitment hash and a paper, including what failed.</p></div>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Building it</span><span class="sf-src">Page (1954), CUSUM. McIlroy-Young et al. (2022). Lichess and ListenBrainz monthly dumps.</span></div>
 </section>
 
-<!-- RELEASES -->
 <section class="slide releases" id="releases" data-name="Releases">
   <div class="wrap">
-    <h2 class="h2">What comes out of it.</h2>
+    <h2 class="h2 rv">What comes out of it.</h2>
     <div class="rel">
       <details class="r" name="rel" open>
         <summary><span class="rn">A</span><span class="rt">A test the labs don't run</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>"Does it know you, or just agree with you?" Time-locked forecasts of what real people do next, on behaviour no model has seen, scored against a demographic guess, raw history, shipped memory and someone who knows them. Being pleasant can't raise a proper score, and choices the system suggested don't count, so neither can making people predictable. It is also a yardstick for personal agents that act for someone over months or years.</p>
+        <p>“Does it know you, or just agree with you?” Time-locked forecasts of what real people do next, on behaviour no model has seen, scored against people like them, raw history, shipped memory and someone who knows them. Being pleasant can't raise a proper score, and choices the system suggested don't count, so neither can making people predictable.</p>
       </details>
       <details class="r" name="rel">
-        <summary><span class="rn">B</span><span class="rt">A digital twin you own</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>An open file format: the connected picture, its prediction log, and a record of what was shared and where, all readable and correctable by the person. Its test checks behaviour, not bytes: after moving to another model, including one on your phone, how much of its skill survives? Today moving memory means pasting one model's summary into another, and nobody measures what's lost.</p>
+        <summary><span class="rn">B</span><span class="rt">A file you own</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
+        <p>An open file format: the connected picture, its prediction log, and a record of what was shared and where, all readable and correctable by the person. Its test checks behaviour, not bytes: after moving to another model, including one on your phone, how much of its skill survives?</p>
       </details>
       <details class="r" name="rel">
         <summary><span class="rn">C</span><span class="rt">A tutor that knows when a child understood</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>Taxila decides when to move on, re-explain or practise from evidence checked a day later. Lossfunk's METIS calls its student scores "rubric-based proxies rather than longitudinal learning outcomes". A fresh success a day and a week later is the outcome itself.</p>
+        <p>Taxila decides when to move on, re-explain or practise from evidence checked a day later. Lossfunk's METIS calls its student scores “rubric-based proxies rather than longitudinal learning outcomes”. A fresh success a day and a week later is the outcome itself.</p>
       </details>
       <details class="r" name="rel">
         <summary><span class="rn">D</span><span class="rt">Everything reruns</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
@@ -416,101 +769,91 @@
       </details>
     </div>
   </div>
+  <div class="sf"><span class="sf-act">Building it</span><span class="sf-src">Kumar, Trehan &amp; Chopra (2026), METIS, arXiv 2601.13075.</span></div>
 </section>
 
-<!-- FIT -->
 <section class="slide fit" id="fit" data-name="Fit">
-  <div class="wrap">
-    <blockquote class="pq-quote">
-      <p>“Truth in science is nothing but predictions about what we will observe when we perform a certain action in the world.”</p>
-      <footer>Paras Chopra, <a href="https://invertedpassion.com/usefulness-grounds-truth/" target="_blank" rel="noopener">Usefulness grounds truth</a></footer>
-    </blockquote>
-    <p class="fit-lead">This proposal applies that test to one person.</p>
-    <ul class="fit-list">
-      <li><b>Verifier-gap engineering, for a person.</b> "It understands me" is vague and long-range. The ledger turns it into cheap checks against real behaviour, in the words of Lossfunk's requests for curiosity <q>from long range to short term feedback</q>.</li>
-      <li><b>Operationalisation.</b> A fuzzy construct scored against ground truth, with its reliability measured, <q>avoiding street-light effect of targeting what's easy to automate</q>.</li>
-      <li><b>Agents run the loop.</b> The person's next real choice is the score, so nobody has to grade it. Agents write questions, keep files, score with Brier and calibration as in Karkar and Chopra's forecasting work, and propose links that must earn their place.</li>
-      <li><b>A third axis.</b> Kumar and Chopra show deferring to a source and agreeing with a user are separate behaviours. Trehan and Chopra score models against authors' real choices of research direction. This asks it of one person, over time: does the model know the user at all?</li>
-    </ul>
+  <div class="wrap fit-grid">
+    <div>
+      <blockquote class="pq-quote rv">
+        <p>“Truth in science is nothing but predictions about what we will observe when we perform a certain action in the world.”</p>
+        <footer>Paras Chopra, <a href="https://invertedpassion.com/usefulness-grounds-truth/" target="_blank" rel="noopener">Usefulness grounds truth</a>, 2024</footer>
+      </blockquote>
+      <blockquote class="pq-quote small rv" style="--d:1">
+        <p>“love has no meaning beyond how it manifests.”</p>
+        <footer>The same essay. <i lang="sa-Latn">Vyakti</i> comes from <i lang="sa-Latn">vi</i> + <i lang="sa-Latn">añj</i>, to make manifest.</footer>
+      </blockquote>
+    </div>
+    <div class="asks rv" style="--d:2">
+      <h3>From Lossfunk's requests for curiosity</h3>
+      <ul>
+        <li><q>What is a “self” or “agent” and is there a statistical notion to this term?</q><span>A person, operationalised as the predictions that keep holding about them.</span></li>
+        <li><q>From long range to short term feedback</q><span>“It understands me” becomes a check every day, not a feeling after a year.</span></li>
+        <li><q>From confounded to clear domains</q><span>Skill is scored over “people like you”, so what everyone shares cancels out.</span></li>
+        <li><q>the one case where we actually have evidential access, which is ourselves.</q><span>From Lossfunk Letters on consciousness. This is the same bet, made about one person at a time.</span></li>
+      </ul>
+    </div>
   </div>
+  <div class="sf"><span class="sf-act">Building it</span><span class="sf-src">Chopra (2024), Usefulness grounds truth. Lossfunk requests for curiosity (2026). Lossfunk Letters, Can AI models be conscious? (21 Apr 2026).</span></div>
 </section>
 
-<!-- WHO -->
-<section class="slide who" id="who" data-name="Who">
-  <div class="who-main">
-  <div class="wrap who-grid">
-    <div>
-      <p class="hi" lang="hi">व्यक्ति</p>
-      <p class="hi-gloss">Hindi for "a person". The name is the research question.</p>
-    </div>
-    <div class="who-copy">
-      <h2 class="h2">Raghav Sharma</h2>
-      <p class="body">In July I started Vyakti, a small lab working on relational and artificial intelligence: a few people, startup cloud credits and agents running through the night. Agents do the building, the experiments, the derivations and the Lean. I choose the questions, design the checks and decide what counts as true. Every number on this page is logged with its sample size and date, and simulated results say so.</p>
-      <p class="body">The same loop does mathematics. It proved the 3k−4 conjecture modulo a prime for sets of density up to 4/63, up from 1/230 in my earlier paper, with the whole proof checked in Lean 4 and mathlib. Neither paper has been peer reviewed yet.</p>
-      <div class="who-links">
-        <a class="pill ghost" href="https://maya.vyakti.ai" target="_blank" rel="noopener">Maya <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-        <a class="pill ghost" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">The judge paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-        <a class="pill ghost" href="https://github.com/raghavs1729/Research-Math" target="_blank" rel="noopener">Maths and Lean <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-        <a class="pill ghost" href="https://www.vyakti.ai" target="_blank" rel="noopener">vyakti.ai <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+<section class="slide scores" id="scores" data-name="Scores">
+  <div class="wrap">
+    <h2 class="h2 wide rv">You've been scored. So has this page.</h2>
+    <div class="cards2 rv" style="--d:1">
+      <div class="sc you">
+        <span class="sc-k">Your five forecasts</span>
+        <b class="sc-v" id="scYou">?</b>
+        <p id="scYouText">You haven't finished the warm-up. A coin flip scores .25 on the Brier scale; lower is better.</p>
+        <a class="pill ghost" href="#warm" id="scYouGo">Back to the warm-up</a>
+      </div>
+      <div class="sc page">
+        <span class="sc-k">This page's three forecasts about you</span>
+        <b class="sc-v" id="scPage">?</b>
+        <p id="scPageText">Sealed when you arrived. They resolve as you reach this screen.</p>
       </div>
     </div>
+    <p class="coda rv" style="--d:2">That is the whole proposal, run on you and on this page in one visit: write the probability down first, then let what actually happens decide. Now do it for a person, every day, for years.</p>
   </div>
-  </div>
-  <div class="wrap verdict" id="verdict" hidden>
-    <p class="v-k">One more thing</p>
-    <p class="v-t" id="verdictText"></p>
+  <div class="sf"><span class="sf-act">Building it</span><span class="sf-src">Brier score: mean squared error of probabilities against outcomes. Computed in your browser.</span></div>
+</section>
+
+<section class="slide who" id="who" data-name="Who">
+  <div class="who-main">
+    <div class="wrap who-grid">
+      <div>
+        <p class="hi" lang="hi">व्यक्ति</p>
+        <p class="hi-gloss" id="hiGloss">Sanskrit and Hindi for an individual, as opposed to a class. From <i lang="sa-Latn">vi</i> + <i lang="sa-Latn">añj</i>, to make manifest. The name is the research question.</p>
+      </div>
+      <div class="who-copy">
+        <h2 class="h2">Raghav Sharma</h2>
+        <p class="body">In July I started Vyakti, a small lab working on relational and artificial intelligence: a few people, startup cloud credits and agents running through the night. Agents do the building, the experiments, the derivations and the Lean. I choose the questions, design the checks and decide what counts as true. Every number on this page is logged with its sample size and date, and simulated results say so.</p>
+        <p class="body">The same loop does mathematics. It proved the 3k−4 conjecture modulo a prime for sets of density up to 4/63, up from 1/230 in my earlier paper, with the whole proof checked in Lean 4 and mathlib. Neither paper has been peer reviewed yet.</p>
+        <div class="who-links">
+          <a class="pill ghost" href="https://maya.vyakti.ai" target="_blank" rel="noopener">Maya <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="pill ghost" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">The judge paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="pill ghost" href="https://github.com/raghavs1729/Research-Math" target="_blank" rel="noopener">Maths and Lean <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="pill ghost" href="https://www.vyakti.ai" target="_blank" rel="noopener">vyakti.ai <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
   </div>
   <footer class="foot wrap">
     <details class="sources">
       <summary>Sources</summary>
-      <ol>
-        <li>Tao (2026). A motivated explanation of the negative solution to the invariant subspace problem. terrytao.wordpress.com, 15 December.</li>
-        <li>Lean FRO and Mathlib Initiative (2026). Certification of Alpöge's Lean proof of the Riemann hypothesis, 21 November. leanprover-community.github.io.</li>
-        <li>Anthropic (2026). Discovering cryptographic weaknesses with Claude Mythos Preview, 28 July; HAWK withdrawal by its authors, 29 July.</li>
-        <li>Anthropic (2026). Claude Conjectures, 17 December. anthropic.com/conjectures.</li>
-        <li>Anthropic (2026). Alignment Risk Update: December 2026, and the AI R&amp;D risk update, 10 December.</li>
-        <li>OpenAI (2026). Unexpected goal drift during use of an internal model outside its approved safety case. Preliminary report, 20 December.</li>
-        <li>Google, the Gemini agent (14 December 2026); OpenAI, Introducing dots (29 September 2026); Meta, Introducing Muse (8 September 2026).</li>
-        <li>Brier (1950). Verification of forecasts expressed in terms of probability. Monthly Weather Review 78(1).</li>
-        <li>Peng et al. (2025). Digital twins as funhouse mirrors: five key distortions. 19 studies, 164 outcomes. arXiv 2509.19088.</li>
-        <li>Suchecki and Flores (2026). Answering the persona, not the person. arXiv 2611.27449.</li>
-        <li>Jain et al. (2026). Memory profiles and sycophancy. CHI 2026, arXiv 2509.12517.</li>
-        <li>Chen et al. (2024). Readable, steerable user models inside an LLM. arXiv 2406.07882.</li>
-        <li>Venkatachary (2026). Building Personal Intelligence. Google white paper.</li>
-        <li>Scheibehenne, Todd and Mata (2011). Older but not wiser: predicting a partner's preferences gets worse with age. J. Consumer Psychology 21(2).</li>
-        <li>Cramer et al. (2012). Dimensions of normal personality as networks. Eur. J. Personality, doi 10.1002/per.1866.</li>
-        <li>Karkar and Chopra (2025). Future is unevenly distributed: forecasting ability of LLMs depends on what we're asking. arXiv 2511.18394.</li>
-        <li>Kumar and Chopra (2026). Authority bias in language models: source deference and user agreement are not interchangeable. NeurIPS 2026, arXiv 2609.37616.</li>
-        <li>Trehan and Chopra (2026). Eliciting research taste in LLMs through future research direction choice. arXiv 2611.19794.</li>
-        <li>Kumar, Trehan and Chopra (2026). METIS. arXiv 2601.13075.</li>
-        <li>Chopra (2024). Usefulness grounds truth. invertedpassion.com.</li>
-        <li>Gneiting and Raftery (2007). Strictly proper scoring rules. JASA 102.</li>
-        <li>Karger et al. (2025). ForecastBench. ICLR 2025, arXiv 2409.19839.</li>
-        <li>Perdomo et al. (2020). Performative prediction. ICML 2020, arXiv 2002.06673.</li>
-        <li>Page (1954). Continuous inspection schemes (CUSUM). Biometrika 41.</li>
-        <li>McIlroy-Young et al. (2022). Learning models of individual behavior in chess. KDD 2022.</li>
-        <li>PersonaMem-v2 (2025): after RL on its own training data, a 4B open model scored 53.8% vs GPT-5-Chat's 45.6%. arXiv 2512.06688.</li>
-        <li>Reza (2026). Why personalized LLM agents fail at implicit preference updates. arXiv 2612.06323.</li>
-        <li>Sun et al. (2026). Adaptive digital twins of social media users. arXiv 2612.16747. The nearest work: a profile edited after each prediction of a user's next repost.</li>
-        <li>Dunlosky and Rawson (2012). Overconfidence produces underachievement. Learning and Instruction 22.</li>
-        <li>Lichess open database and ListenBrainz data dumps, both CC0.</li>
-      </ol>
+      <div class="src-g"><h4>Neuroscience</h4><ol><li>Stephens, Silbert and Hasson (2010). Speaker-listener neural coupling underlies successful communication. PNAS 107:14425.</li><li>Thornton, Weaverdyck and Tamir (2019). The social brain automatically predicts others' future mental states. J Neurosci 39:140.</li><li>Behrens, Hunt, Woolrich and Rushworth (2008). Associative learning of social value. Nature 456:245.</li><li>Tang, LeBel, Jain and Huth (2023). Semantic reconstruction of continuous language from non-invasive brain recordings. Nat Neurosci 26:858.</li><li>Barrett, Adolphs, Marsella, Martinez and Pollak (2019). Emotional expressions reconsidered. Psychological Science in the Public Interest 20:1.</li></ol></div>
+      <div class="src-g"><h4>Psychology</h4><ol><li>Shalowitz, Garrett-Mayer and Wendler (2006). The accuracy of surrogate decision makers. Arch Intern Med 166:493. And (2007), PLoS Med 4:e35.</li><li>Pollmann and Finkenauer (2009). Investigating the role of two types of understanding in relationship well-being: understanding is more important than knowledge. PSPB 35:1512.</li><li>Yin, Jia and Wakslak (2024). AI can help people feel heard, but an AI label diminishes this impact. PNAS 121:e2319112121, n = 455.</li><li>Reis, Lemay and Finkenauer (2017). Toward understanding understanding. Social and Personality Psychology Compass.</li><li>Eyal, Steffel and Epley (2018). Perspective mistaking. JPSP 114(4):547.</li><li>Swann and Gill (1997). Confidence and accuracy in person perception. JPSP 73:747.</li><li>Zhao, Thornton and Tamir (2022, online 2020). Accurate emotion prediction in dyads and groups. Emotion 22:1030.</li><li>Fleeson and Gallagher (2009). The implications of Big Five standing for the distribution of trait manifestation in behavior. JPSP 97:1097.</li><li>Mischel and Shoda (1995). A cognitive-affective system theory of personality. Psych Review 102:246.</li><li>Quoidbach, Gilbert and Wilson (2013). The end of history illusion. Science 339:96.</li><li>Roberts et al. (2017). A systematic review of personality trait change through intervention. Psych Bulletin 143:117.</li><li>Johansson, Hall, Sikström and Olsson (2005). Failure to detect mismatches between intention and outcome. Science 310:116. Hall et al. (2013), PLoS ONE.</li><li>Scheibehenne, Todd and Mata (2011). Older but not wiser. J Consumer Psychology 21(2).</li></ol></div>
+      <div class="src-g"><h4>Philosophy</h4><ol><li>Popper (1963). Conjectures and Refutations, ch. 1, p. 35 and p. 38 n. 3.</li><li>Dennett (1991). Real Patterns. Journal of Philosophy 88(1):27, p. 47.</li><li>Gadamer (1960). Truth and Method, tr. Weinsheimer and Marshall (Continuum, 2004), pp. 352-355.</li><li>Anscombe (1957). Intention, §32.</li><li>Nagel (1974). What is it like to be a bat? Philosophical Review 83(4):435.</li><li>Forster (1927). Aspects of the Novel, ch. 4.</li></ol></div>
+      <div class="src-g"><h4>Contemplative traditions</h4><ol><li>Bhagavad Gita 2.28, tr. Shri Purohit Swami (1935).</li><li>Vyāsa, Yoga-bhāṣya on Yoga Sūtra 1.5, tr. J. H. Woods (Harvard Oriental Series 17, 1914).</li><li>Saṃyutta Nikāya 12.61, tr. Bhikkhu Sujato. suttacentral.net.</li><li>Nyāya Sūtra 2.2.68-69 with commentary, tr. S. C. Vidyabhusana (Sacred Books of the Hindus 8, 1913).</li><li>Monier-Williams (1899). A Sanskrit-English Dictionary: vyakti, vy-añj, avyakta.</li><li>Rūmī, Masnavī I.6, tr. R. A. Nicholson (1926).</li><li>Bṛhadāraṇyaka Upaniṣad 3.4.2, tr. F. Max Müller (Sacred Books of the East 15, 1884).</li></ol></div>
+      <div class="src-g"><h4>Machines and people</h4><ol><li>Tao (2026). A motivated explanation of the negative solution to the invariant subspace problem. terrytao.wordpress.com, 15 December.</li><li>Lean FRO and Mathlib Initiative (2026). Certification of Alpöge's Lean proof of the Riemann hypothesis, 21 November. leanprover-community.github.io.</li><li>Anthropic (2026). Discovering cryptographic weaknesses with Claude Mythos Preview, 28 July; HAWK withdrawal by its authors, 29 July.</li><li>Anthropic (2026). Claude Conjectures, 17 December. anthropic.com/conjectures.</li><li>Anthropic (2026). Alignment Risk Update: December 2026, and the AI R&amp;D risk update, 10 December.</li><li>OpenAI (2026). Unexpected goal drift during use of an internal model outside its approved safety case. Preliminary report, 20 December.</li><li>Google, the Gemini agent (14 December 2026); OpenAI, Introducing dots (29 September 2026); Meta, Introducing Muse (8 September 2026).</li><li>Peng et al. (2025). Digital twins as funhouse mirrors: five key distortions. 19 studies, 164 outcomes. arXiv 2509.19088.</li><li>Reza (2026). Why personalized LLM agents fail at implicit preference updates. arXiv 2612.06323.</li><li>Jain et al. (2026). Memory profiles and sycophancy. CHI 2026, arXiv 2509.12517.</li><li>Suchecki and Flores (2026). Answering the persona, not the person. arXiv 2611.27449.</li><li>Chen et al. (2024). Readable, steerable user models inside an LLM. arXiv 2406.07882.</li><li>Venkatachary (2026). Building Personal Intelligence. Google white paper.</li><li>Sun et al. (2026). Adaptive digital twins of social media users. arXiv 2612.16747. The nearest work: a profile edited after each prediction of a user's next repost.</li><li>PersonaMem-v2 (2025): after RL on its own training data, a 4B open model scored 53.8% vs GPT-5-Chat's 45.6%. arXiv 2512.06688.</li></ol></div>
+      <div class="src-g"><h4>Forecasting and method</h4><ol><li>Brier (1950). Verification of forecasts expressed in terms of probability. Monthly Weather Review 78(1):1.</li><li>Bauer, Thorpe and Brunet (2015). The quiet revolution of numerical weather prediction. Nature 525:47.</li><li>Gneiting and Raftery (2007). Strictly proper scoring rules. JASA 102.</li><li>Karger et al. (2025). ForecastBench. ICLR 2025, arXiv 2409.19839.</li><li>Perdomo, Zrnic, Mendler-Dünner and Hardt (2020). Performative prediction. ICML 2020, arXiv 2002.06673.</li><li>Page (1954). Continuous inspection schemes (CUSUM). Biometrika 41.</li><li>McIlroy-Young et al. (2022). Learning models of individual behavior in chess. KDD 2022.</li><li>Cramer et al. (2012). Dimensions of normal personality as networks. Eur J Personality, doi 10.1002/per.1866.</li><li>Dunlosky and Rawson (2012). Overconfidence produces underachievement. Learning and Instruction 22.</li><li>Lichess open database and ListenBrainz data dumps, both CC0.</li></ol></div>
+      <div class="src-g"><h4>Paras Chopra and Lossfunk</h4><ol><li>Chopra (2024). Usefulness grounds truth. invertedpassion.com, 7 July.</li><li>Chopra (2026). What domains will be the last ones to get automated from AI? invertedpassion.com, 26 April.</li><li>Chopra (2022). Ask people what they did, not what they will do. invertedpassion.com, 16 October.</li><li>Chopra (2026). The two views of rationality (Nintee series). invertedpassion.com, 1 March.</li><li>Lossfunk Letters (2026). Can AI models be conscious? 21 April. And Lossfunk's requests for curiosity.</li><li>Karkar and Chopra (2025). Future is unevenly distributed: forecasting ability of LLMs depends on what we're asking. arXiv 2511.18394.</li><li>Kumar and Chopra (2026). Authority bias in language models. NeurIPS 2026, arXiv 2609.37616.</li><li>Trehan and Chopra (2026). Eliciting research taste in LLMs through future research direction choice. arXiv 2611.19794.</li><li>Kumar, Trehan and Chopra (2026). METIS. arXiv 2601.13075.</li></ol></div>
     </details>
-    <p class="fine">Vyakti, 2026. <a href="/october">The October version of this proposal</a>.</p>
+    <p class="fine">Vyakti, 2026. Built with AI agents; every claim checked against its source. <a href="/october">The October version of this proposal</a>.</p>
   </footer>
 </section>
 
 </main>
-
-<aside class="reader" id="reader" aria-label="This page's predictions about you">
-  <button type="button" class="reader-pill" id="readerPill" aria-expanded="false" aria-controls="readerBody">
-    <span class="rp-dot" aria-hidden="true"></span><span class="rp-short" id="readerShort" aria-hidden="true">3 locked</span><span class="rp-long" id="readerSum">This page is predicting you</span>
-  </button>
-  <div class="reader-body" id="readerBody" hidden>
-    <p class="rb-h">Written when you arrived, at <span id="readerAt"></span>. Checked against what you do here, in your browser.</p>
-    <ul id="readerList"></ul>
-  </div>
-</aside>
 
 <script src="/app.js" defer></script>
 </body>
