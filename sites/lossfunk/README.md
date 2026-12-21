@@ -1,22 +1,26 @@
 # lossfunk.vyakti.ai
 
-"Understanding a person, made checkable": the Vyakti proposal to Lossfunk, as one scrolling page
-(rebuilt 18 Dec 2026 to match the submitted fellowship application). The October 2026 deck it replaced
-lives at `/october` (noindex) and is linked from the footer.
+"When two AIs agree about you, how much of that is you?": a measured result and a six-month proposal to
+Lossfunk, as one page (rebuilt from scratch 21 Dec 2026). The October 2026 deck lives at `/october`
+(noindex) and is linked from the footer. The 18 December version is in git history (a66b7d3).
 
 - Deployed by the Vercel project `vyakti-lossfunk` with this folder as its root directory. No build step:
   the files here are served as they are. Fonts from Google Fonts, icons from Phosphor 2.1.1 on unpkg.
-- `index.html` + `style.css` + `app.js`. No libraries. Sections are `main.deck > section.slide` with an id and
+- `index.html` + `style.css` + `app.js`, no libraries. Sections are `main.deck > section.slide` with an id and
   `data-name`, which is what the visit recorder (`v/s.js`) reads to log which section was being read.
-- `app.js` holds five independent pieces, each wrapped so a fault in one never stops the others:
-  the hero web (canvas), reveals and counters, theme/nav/magnetic buttons, the person-file demo (an SVG
-  state machine: Share, Picture, Predict, Check, Change, Carry, with a trust dial; Aarav and Kabir are
-  invented and the page says so), and "this page is predicting you" (three predictions about the reader,
-  written at load and checked against what they do on the page, resolved in the footer).
-- Every number on the page comes from the submitted application; simulated results are labelled simulated.
-  Light and dark follow the system, with a toggle (`vy_theme` in localStorage). Motion honours
-  `prefers-reduced-motion`; scroll-driven effects fall back to IntersectionObserver.
-- Verify with headless screenshots at 1440x900, 1280x720, 820x1180 and 390x844, in both themes, before shipping.
+- One rule for colour: red is the person, black is the machine. Light only, whatever the system theme.
+- Every shape is ten answers on a 1 to 5 scale, one per spoke. `app.js` draws them (SVG for the portraits, one
+  canvas for the 2,050). Each part is wrapped so a fault in one never stops the others.
+- `data/site.js` holds the numbers and answers the page draws: the 2,050 people and GPT-4.1's guesses, seven
+  example people, the eight-model taste matrix, and the results by model.
+- `data/check.py` downloads the public data and recomputes the page's numbers in about 15 seconds. If a number
+  on the page changes, change the "page:" note there too. The 19-study number needs a 1.6 GB download and is
+  not in the script; it was computed separately with the same formula.
+- `data/runs.json` holds the prompts and model answers from our own runs, including the discarded ones.
+- `og.png` is the share image, rendered from the opening section.
+- "Run it on yourself" sits inside `[data-private]`. The recorder never logs clicks, keys, text or replay from it.
+- Verify with headless screenshots at 1440x900, 1280x720, 820x1180, 390x844 and 360x740, plus reduced motion
+  and a dark-theme browser (the page must stay light), before shipping.
 
 ## Visit recording (added 2026-10-14)
 

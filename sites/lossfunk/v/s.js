@@ -129,8 +129,13 @@
   setTimeout(checkSlide, 800);
 
   /* ---------- every click, described by what it is, not just where ---------- */
+  /* anything inside [data-private] (the "run it on yourself" section) is never described, located or replayed */
+  const priv = el => !!(el && el.closest && el.closest("[data-private]"));
+  let privAt = -1e9;
+  ["pointermove", "pointerdown", "touchstart", "touchmove"].forEach(t => addEventListener(t, safe(e => { if (priv(e.target)) privAt = perfNow(); }), { passive: true, capture: true }));
   const describe = el => {
     if (!el || el.nodeType !== 1) return null;
+    if (priv(el)) return { tag: "private" };
     const hit = el.closest("a,button,[role=button],[role=tab],summary,input,label,[data-go],[data-m],[data-g],[data-d],.dn,.ochip,.seat,.node,.h,.fcard,.qs li,.use,.card") || el;
     const d = { tag: hit.tagName.toLowerCase(), text: txt(hit.getAttribute("aria-label") || hit.textContent, 140) };
     if (hit.id) d.id = hit.id;
@@ -147,6 +152,7 @@
   let clicks = [];
   addEventListener("click", safe(e => {
     if (!e.isTrusted) return;
+    if (priv(e.target)) return;
     const d = describe(e.target) || {};
     d.x = Math.round(e.clientX); d.y = Math.round(e.clientY); d.vw = innerWidth; d.vh = innerHeight; d.pageY = Math.round(e.pageY);
     const now = perfNow(); clicks = clicks.filter(c => now - c.t < 800 && Math.hypot(c.x - e.clientX, c.y - e.clientY) < 40); clicks.push({ t: now, x: e.clientX, y: e.clientY });
@@ -157,13 +163,14 @@
   addEventListener("contextmenu", safe(e => ev("context_menu", describe(e.target))), true);
   addEventListener("auxclick", safe(e => ev("aux_click", { button: e.button, ...(describe(e.target) || {}) })), true);
   addEventListener("keydown", safe(e => {
+    if (priv(e.target)) return;
     const k = e.key, mod = e.ctrlKey || e.metaKey;
     const navKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown", "Home", "End", " ", "Tab", "Enter", "Escape"];
     if (navKeys.includes(k) || (mod && /^[a-z]$/i.test(k))) ev("key", { key: k === " " ? "Space" : k, mod: mod ? (e.metaKey ? "meta" : "ctrl") : undefined, shift: e.shiftKey || undefined, target: describe(e.target) ? describe(e.target).text : undefined });
   }), true);
-  ["copy", "cut"].forEach(t => document.addEventListener(t, safe(() => ev(t, { text: txt(String(getSelection()), 2000) })), true));
+  ["copy", "cut"].forEach(t => document.addEventListener(t, safe(e => { if (!priv(e.target)) ev(t, { text: txt(String(getSelection()), 2000) }); }), true));
   let selT = 0;
-  document.addEventListener("selectionchange", safe(() => { clearTimeout(selT); selT = setTimeout(safe(() => { const s = txt(String(getSelection()), 2000); if (s.length >= 3) ev("select_text", { text: s }); }), 900); }));
+  document.addEventListener("selectionchange", safe(() => { clearTimeout(selT); selT = setTimeout(safe(() => { const s = txt(String(getSelection()), 2000); const a = getSelection().anchorNode; if (s.length >= 3 && !priv(a && (a.nodeType === 1 ? a : a.parentElement))) ev("select_text", { text: s }); }), 900); }));
   document.addEventListener("toggle", safe(e => { if (e.target.tagName === "DETAILS") ev("details_toggle", { open: e.target.open, text: txt(e.target.querySelector("summary") && e.target.querySelector("summary").textContent, 60) }); }), true);
   addEventListener("beforeprint", safe(() => ev("print")));
   let rzT = 0;
@@ -206,7 +213,7 @@
   function startReplay() {
     if (!window.rrweb || !rrweb.record) { ev("replay_unavailable"); return; }
     rrweb.record({
-      emit: safe(e => { rrq.push(e); rrBytes += 200; if (e.type === 2) flush(); }),
+      emit: safe(e => { if (e.type === 3 && [1, 2, 5, 6, 14].includes(e.data && e.data.source) && perfNow() - privAt < 1200) return; rrq.push(e); rrBytes += 200; if (e.type === 2) flush(); }),
       recordCanvas: false, collectFonts: false, inlineStylesheet: true, maskAllInputs: false,
       sampling: { mousemove: 50, mouseInteraction: true, scroll: 120, media: 800, input: "last" },
       blockSelector: window.__vyBlock || null,
