@@ -86,6 +86,14 @@
     });
   });
 
+  // now: the rows stamp in, then the empty checker on the last row is filled by this proposal
+  guard("now", () => {
+    const v = $("#vlog");
+    if (!v) return;
+    if (reduce) { v.classList.add("in", "done"); return; }
+    once(v, el => { el.classList.add("in"); setTimeout(() => el.classList.add("done"), 1900); }, { threshold: .3 });
+  });
+
   guard("reveals", () => {
     once($(".guess"), el => setTimeout(() => el.classList.add("seen"), 1400), { threshold: .8 });
     once($("#txViz"), el => el.classList.add("play"), { threshold: .45 });
