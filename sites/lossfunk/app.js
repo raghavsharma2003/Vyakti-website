@@ -17,6 +17,7 @@
   const once = (el, fn, opts) => io(el, (e, o) => { if (e.isIntersecting) { o.unobserve(e.target); fn(e.target); } }, opts || { threshold: .35 });
   const bus = new EventTarget();
   const emit = (t, d) => bus.dispatchEvent(new CustomEvent(t, { detail: d }));
+  const FIT_MQ = "(min-width: 1081px) and (min-height: 560px)"; // keep in step with the desktop block in style.css
 
   /* ======================= 3. theme, nav, buttons ======================= */
   guard("theme", () => {
@@ -97,6 +98,52 @@
       li.addEventListener("pointerenter", on); li.addEventListener("pointerleave", off);
       li.tabIndex = 0; li.addEventListener("focus", on); li.addEventListener("blur", off);
     });
+  });
+
+  // the eight claims: a card turns over to show what would prove it wrong
+  guard("claims", () => {
+    const cards = $$(".claim"), all = $("#flipAll");
+    if (!cards.length || !all) return;
+    const set = (c, on) => { c.classList.remove("peek"); c.classList.toggle("on", on); $(".flip", c).setAttribute("aria-pressed", String(on)); };
+    const sync = () => all.setAttribute("aria-pressed", String(cards.every(c => c.classList.contains("on"))));
+    cards.forEach(c => c.addEventListener("click", e => { if (e.target.closest("a")) return; set(c, !c.classList.contains("on")); sync(); }));
+    all.addEventListener("click", () => { const on = all.getAttribute("aria-pressed") !== "true"; cards.forEach(c => set(c, on)); sync(); });
+    // once, the first time the cards are seen: the first one turns over and back, so turning is discoverable
+    if (!reduce) once($("#stack"), () => {
+      const c = cards[0];
+      setTimeout(() => { if (c.classList.contains("on")) return; c.classList.add("peek"); setTimeout(() => c.classList.remove("peek"), 1500); }, 450);
+    }, { threshold: .55 });
+  });
+
+  // desktop: each section is one screen. CSS does the work; this only zooms a section down if it still overflows
+  guard("fit", () => {
+    const mq = matchMedia(FIT_MQ);
+    if (!(window.CSS && CSS.supports && CSS.supports("zoom", "0.9"))) return;
+    const boxes = $$(".deck > .slide:not(.hero):not(.demo):not(.who) > .wrap, .who-main > .wrap");
+    // zoom scales max-width too; dividing it back out keeps the section as wide as before, so text rewraps into fewer lines
+    const setZ = (box, z) => { box.style.zoom = z.toFixed(3); box.style.maxWidth = `calc(var(--max) / ${z.toFixed(3)})`; };
+    const fitOne = box => {
+      box.style.zoom = ""; box.style.maxWidth = "";
+      if (!mq.matches) return;
+      const cs = getComputedStyle(box.parentElement);
+      const avail = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const h = () => box.getBoundingClientRect().height;
+      if (h() <= avail) return;
+      let z = Math.max(.72, avail / h());
+      setZ(box, z);
+      // step back up while it still fits, then down until it does
+      for (let i = 0; i < 12 && z < 1; i++) { const nz = Math.min(1, z + .02); setZ(box, nz); if (h() > avail) { setZ(box, z); break; } z = nz; }
+      for (let i = 0; i < 12 && h() > avail && z > .72; i++) { z = Math.max(.72, z - .02); setZ(box, z); }
+    };
+    const fitAll = () => boxes.forEach(fitOne);
+    let t = 0;
+    const later = () => { clearTimeout(t); t = setTimeout(fitAll, 150); };
+    addEventListener("resize", later);
+    mq.addEventListener("change", fitAll);
+    $$(".r").forEach(d => d.addEventListener("toggle", () => fitOne(d.closest(".wrap"))));
+    fitAll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    addEventListener("load", fitAll);
   });
 
   /* ======================= 1. the hero web ======================= */
@@ -353,7 +400,9 @@
       });
       G.edges.forEach(e => { const [ax, ay] = pos(e.a), [bx, by] = pos(e.b); const mx = (ax + bx) / 2 + (by - ay) * .1, my = (ay + by) / 2 - (bx - ax) * .1; e.el.setAttribute("d", `M${ax} ${ay} Q${mx} ${my} ${bx} ${by}`); });
     }
-    const pickLayout = () => (wrap.clientWidth < 560 ? "tall" : "wide");
+    // on a desktop the stage is one screen high and the graph box keeps the wide shape; elsewhere narrow boxes go tall
+    const fitMQ = matchMedia(FIT_MQ);
+    const pickLayout = () => (fitMQ.matches ? "wide" : wrap.clientWidth < 560 ? "tall" : "wide");
 
     // ---- derived visibility ----
     const visibleNodes = () => {
@@ -391,7 +440,19 @@
     }
 
     // ---- ledger ----
-    const list = $("#ledgerList"), empty = $("#ledgerEmpty"), score = $("#score");
+    const list = $("#ledgerList"), empty = $("#ledgerEmpty"), score = $("#score"), ledgerBox = $("#ledger");
+    // on a desktop the step text and the ledger scroll inside their boxes: keep what just changed in sight,
+    // and fade the bottom edge while there is more below
+    function keepIn(b, el) {
+      if (!el || b.scrollHeight <= b.clientHeight + 1) return;
+      const r = el.getBoundingClientRect(), br = b.getBoundingClientRect();
+      let top = b.scrollTop;
+      if (r.bottom > br.bottom - 8) top += r.bottom - br.bottom + 8;
+      else if (r.top < br.top + 34) top -= br.top + 34 - r.top;
+      if (top !== b.scrollTop) b.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    }
+    const keepInView = li => keepIn(ledgerBox, li);
+    const moreFade = b => b.classList.toggle("more", b.scrollHeight - b.scrollTop - b.clientHeight > 6);
     function rowEl(r) {
       const li = document.createElement("li");
       li.className = "lrow"; li.dataset.id = r.id;
@@ -402,9 +463,13 @@
     }
     function paintLedger() {
       empty.hidden = S.rows.length > 0;
+      ledgerBox.classList.toggle("is-empty", !S.rows.length);
+      ledgerBox.parentElement.classList.toggle("ledger-empty", !S.rows.length);
+      if (!S.rows.length) ledgerBox.scrollTop = 0;
+      let added = null;
       S.rows.forEach(r => {
         let li = list.querySelector(`[data-id="${r.id}"]`);
-        if (!li) { li = rowEl(r); list.appendChild(li); }
+        if (!li) { li = rowEl(r); list.appendChild(li); added = li; }
         const isLocked = r.need > S.trust && r.status === "open";
         const st = isLocked ? "locked" : r.status;
         li.className = "lrow " + (st === "open" ? "" : st) + (li.classList.contains("hl") ? " hl" : "");
@@ -415,6 +480,8 @@
         li.setAttribute("aria-label", `${r.text} Probability ${r.p}. ${st}.`);
       });
       $$(".lrow", list).forEach(li => { if (!S.rows.find(r => r.id === li.dataset.id)) li.remove(); });
+      if (added) keepInView(added);
+      requestAnimationFrame(() => moreFade(ledgerBox));
       const done = S.rows.filter(r => (r.status === "hit" || r.status === "miss"));
       if (!done.length) { score.textContent = S.rows.length ? `${S.rows.length} written` : ""; return; }
       const hits = done.filter(r => r.status === "hit").length;
@@ -457,7 +524,8 @@
     function setTrust(v, silent) {
       S.trust = v; tSeg.style.setProperty("--t", v);
       $$("button", tSeg).forEach(b => b.setAttribute("aria-checked", String(+b.dataset.trust === v)));
-      paint(); if (S.step === 0) paintChat();
+      paint();
+      if (S.step === 0) { paintChat(); if (!silent && v === 2) keepIn(body, $(".bubble:last-child", body)); }
       if (!silent) emit("demo");
     }
     $$("button", tSeg).forEach(b => b.addEventListener("click", () => setTrust(+b.dataset.trust)));
@@ -507,7 +575,7 @@
         const go = () => {
           if (r.need > S.trust) { r.status = "open"; paint(); return; }
           r.status = r.out; r.checked = "Mar"; paint();
-          const li = list.querySelector(`[data-id="${r.id}"]`); if (li) li.classList.add("flash");
+          const li = list.querySelector(`[data-id="${r.id}"]`); if (li) { li.classList.add("flash"); if (!instant) keepInView(li); }
           ring(r.deps[0] === "f5" ? "b1" : r.deps[0], r.out === "hit");
         };
         if (instant) go(); else later(go, 450 + i * 650);
@@ -519,7 +587,7 @@
       S.changed = true;
       P2.forEach((r, i) => {
         const add = () => { S.rows.push({ ...r, status: "open", written: "Apr" }); paint(); pulse("b1"); };
-        const res = () => { const x = S.rows.find(y => y.id === r.id); if (x) { x.status = "miss"; x.checked = "May"; } paint(); const li = list.querySelector(`[data-id="${r.id}"]`); if (li) li.classList.add("flash"); ring("b1", false); };
+        const res = () => { const x = S.rows.find(y => y.id === r.id); if (x) { x.status = "miss"; x.checked = "May"; } paint(); const li = list.querySelector(`[data-id="${r.id}"]`); if (li) { li.classList.add("flash"); if (!instant) keepInView(li); } ring("b1", false); };
         if (instant) { add(); res(); } else { later(add, 300 + i * 500); later(res, 1900 + i * 600); }
       });
       if (!instant) later(renderBody, 1900 + P2.length * 600 + 200);
@@ -556,6 +624,8 @@
       const run = $("#runMarch"); if (run) run.addEventListener("click", () => { run.disabled = true; resolveAll(false); emit("demo"); });
       $$("[data-ans]", body).forEach(b => b.addEventListener("click", () => { S.answer = b.dataset.ans; paint(); renderBody(); if (S.answer === "yes") ring("b1", true); emit("demo"); }));
       $$("#steps button").forEach(b => { const i = +b.dataset.step; b.toggleAttribute("aria-current", i === S.step); if (i === S.step) b.setAttribute("aria-current", "step"); b.classList.toggle("done", i < S.step); });
+      if (body.dataset.step !== String(S.step)) { body.scrollTop = 0; body.dataset.step = S.step; }
+      requestAnimationFrame(() => { moreFade(body); keepIn(body, $(".ask", body)); });
       prev.disabled = S.step === 0;
       next.innerHTML = S.step === 5 ? `Start over <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>` : `Next <i class="ph ph-arrow-right" aria-hidden="true"></i>`;
     }
@@ -601,6 +671,7 @@
       if (reduce) return;
       ids.forEach((id, i) => { const g = G.nodes[id].g; g.style.opacity = 0; later(() => { g.style.opacity = ""; }, 120 + i * 160); });
     }
+    [body, ledgerBox].forEach(b => { b.addEventListener("scroll", () => moreFade(b), { passive: true }); new ResizeObserver(() => moreFade(b)).observe(b); });
     prev.addEventListener("click", () => go(Math.max(0, S.step - 1), true));
     next.addEventListener("click", () => go(S.step === 5 ? 0 : S.step + 1, true));
     $$("#steps button").forEach(b => b.addEventListener("click", () => go(+b.dataset.step, true)));

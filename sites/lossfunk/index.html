@@ -175,47 +175,66 @@
 <!-- CLAIMS -->
 <section class="slide claims" id="claims" data-name="Claims">
   <div class="wrap">
-    <h2 class="h2 claims-h">Eight things I expect to find. <span class="dim">Each one could be wrong.</span></h2>
-    <div class="stack" id="stack">
+    <div class="claims-top">
+      <h2 class="h2 claims-h">Eight things I expect to find. <span class="dim">Each one could be wrong.</span></h2>
+      <button type="button" class="pill ghost flip-all" id="flipAll" aria-pressed="false"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Turn all eight over</button>
+    </div>
+    <div class="cards" id="stack">
       <article class="claim" style="--i:0">
-        <span class="cn">1</span>
-        <div><h3>It knows your stereotype, not you.</h3><p>With memory on, models beat a demographic guess only where you're typical. Only the part of each prediction that's about you is scored.</p></div>
-        <p class="wrong"><b>Wrong if</b> memory beats the demographic guess on your atypical choices too.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">1</span><h3>It knows your stereotype, not you.</h3><p>With memory on, models beat a demographic guess only where you're typical.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">memory beats the demographic guess on your atypical choices too.</p><p class="note">Only the part of each prediction that's about you is scored.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 1: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:1">
-        <span class="cn">2</span>
-        <div><h3>Agreeing is a sign of not knowing.</h3><p>Models that can predict your disagreement agree with you less.</p></div>
-        <p class="wrong"><b>Wrong if</b> the models best at predicting disagreement agree just as often.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">2</span><h3>Agreeing is a sign of not knowing.</h3><p>Models that can predict your disagreement agree with you less.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the models best at predicting disagreement agree just as often.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 2: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:2">
-        <span class="cn">3</span>
-        <div><h3>Trust changes what can be known.</h3><p>Prediction improves later in a relationship by more than the extra data explains.</p></div>
-        <p class="wrong"><b>Wrong if</b> more data alone explains the gain.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">3</span><h3>Trust changes what can be known.</h3><p>Prediction improves later in a relationship by more than the extra data explains.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">more data alone explains the gain.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 3: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:3">
-        <span class="cn">4</span>
-        <div><h3>Misses reveal change.</h3><p>Older couples predict each other worse than younger ones (36.5% vs 42.2%). After a life change, an updating picture beats a frozen one. Only choices the system didn't suggest count, so it can't win by making you predictable.</p></div>
-        <p class="wrong"><b>Wrong if</b> a frozen picture does as well after the change.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">4</span><h3>Misses reveal change.</h3><p>After a life change, an updating picture beats a frozen one.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">a frozen picture does as well after the change.</p><p class="note">Older couples predict each other worse than younger ones (36.5% vs 42.2%). Choices the system suggested don't count, so it can't win by making you predictable.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 4: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:4">
-        <span class="cn">5</span>
-        <div><h3>One change moves many predictions.</h3><p>A connected picture predicts knock-on effects better than a flat list of facts.</p></div>
-        <p class="wrong"><b>Wrong if</b> the flat list predicts the knock-ons as well.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">5</span><h3>One change moves many predictions.</h3><p>A connected picture predicts knock-on effects better than a flat list of facts.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the flat list predicts the knock-ons as well.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 5: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:5">
-        <span class="cn">6</span>
-        <div><h3>Knowing carries across models. Style doesn't.</h3><p>A written picture keeps its skill on another model, even a small local one. Our companion's personality didn't survive a swap.</p></div>
-        <p class="wrong"><b>Wrong if</b> the same file predicts worse on another model.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">6</span><h3>Knowing carries across models. Style doesn't.</h3><p>A written picture keeps its skill on another model, even a small local one.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the same file predicts worse on another model.</p><p class="note">Our companion's personality didn't survive a model swap.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 6: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:6">
-        <span class="cn">7</span>
-        <div><h3>Size isn't the bottleneck.</h3><p>A small open model trained on one person's checked predictions matches a frontier model reading the same file.</p></div>
-        <p class="wrong"><b>Wrong if</b> the frontier model clearly wins.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">7</span><h3>Size isn't the bottleneck.</h3><p>A small open model trained on one person's checked predictions matches a frontier model reading the same file.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the frontier model clearly wins.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 7: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:7">
-        <span class="cn">8</span>
-        <div><h3>Nodding along can be caught.</h3><p>Against a fresh problem a day later, an AI's "this child understood" leans toward yes. A log of evidence doesn't.</p></div>
-        <p class="wrong"><b>Wrong if</b> the AI's verdicts hold up a day later as well as the log does.</p>
+        <div class="claim-in">
+          <div class="cf front"><span class="cn">8</span><h3>Nodding along can be caught.</h3><p>Checked against a fresh problem a day later, an AI's "this child understood" leans toward yes. A log of evidence doesn't.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the AI's verdicts hold up a day later as well as the log does.</p></div>
+        </div>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Claim 8: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
     </div>
   </div>
@@ -225,7 +244,7 @@
 <section class="slide rivals" id="rivals" data-name="Baselines">
   <div class="wrap">
     <h2 class="h2">Four rivals it has to beat.</h2>
-    <p class="body">A six-week, pre-registered study with about 40 adults. Every prediction is scored against what they actually do next. Negative results get published.</p>
+    <p class="body">Every prediction is written and dated before the event, then scored against what the person actually does, for accuracy and calibration. The file only counts as understanding if it beats all four. Negative results get published.</p>
     <div class="arena">
       <div class="arena-file"><i class="ph ph-file-text" aria-hidden="true"></i><b>The person file</b><span>picture + checked ledger</span></div>
       <div class="rival r1"><b>A demographic guess</b><span>What anyone your age, city and job would do.</span></div>
@@ -266,21 +285,20 @@
 <section class="slide evidence" id="evidence" data-name="Evidence">
   <div class="wrap">
     <p class="eyebrow">Since July 2026</p>
-    <h2 class="h2">Close to 8,000 measurements so far. <span class="dim">Each with its sample size and date.</span></h2>
-    <p class="body">Two research instruments: Maya, a Hinglish companion, and Taxila, the tutor. What they taught us.</p>
+    <h2 class="h2">Close to 8,000 measurements so far.</h2>
+    <p class="body">Each one logged with its sample size and date, from two research instruments: Maya, a Hinglish companion, and Taxila, the tutor. What they taught us.</p>
     <div class="bento">
-      <article class="b b-recall">
-        <p class="bn"><span data-count="73.9" data-dec="1">73.9</span><small>%</small> <i class="ph ph-arrow-right"></i> <span data-count="95.7" data-dec="1">95.7</span><small>%</small></p>
-        <h3>Memory recall, after a rebuild</h3><p>On a labelled test set. Remembering is the easy part.</p>
+      <article class="b b-judge">
+        <p class="bn"><span data-count="28">28</span><small> to </small><span data-count="54">54</span><small>% vs an 80% bar</small></p>
+        <h3>AI judges can't verify understanding</h3><p>Six frontier models failed a pre-registered bar as judges of our conversations. The reference model agreed with itself 77% of the time. 5,760 calls. <a class="link" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></p>
       </article>
       <article class="b b-grudge">
         <p class="bn"><span data-count="21">21</span><small> days or </small><span data-count="8">8</span><small> good talks</small></p>
-        <h3>The record stays. The grudge fades.</h3><p>An audit found Maya stayed guarded forever after an unmended fight. Now the fight stays on record, but she lets go of it. The same split a person who changes needs.</p>
+        <h3>The record stays. The grudge fades.</h3><p>An audit found Maya stayed guarded forever after an unmended fight. Now the fight stays on record, but she lets go of it.</p>
       </article>
-      <article class="b b-judge">
-        <p class="bn"><span data-count="28">28</span><small> to </small><span data-count="54">54</span><small>% vs an 80% bar</small></p>
-        <h3>AI judges can't verify understanding</h3><p>Six frontier models failed a pre-registered bar as judges of our conversations. The reference model agreed with itself 77% of the time. 5,760 calls.</p>
-        <a class="link" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <article class="b b-recall">
+        <p class="bn"><span data-count="73.9" data-dec="1">73.9</span><small>%</small> <i class="ph ph-arrow-right"></i> <span data-count="95.7" data-dec="1">95.7</span><small>%</small></p>
+        <h3>Memory recall, after a rebuild</h3><p>On a labelled test set. Remembering is the easy part.</p>
       </article>
       <article class="b b-swap">
         <p class="bn"><span data-count="38">38</span><small> to </small>2</p>
@@ -312,10 +330,11 @@
     <h2 class="h2">Six months, in Bangalore, full-time.</h2>
     <div class="track" id="track">
       <svg class="track-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 160 2, 330 38, 500 20 S 840 2, 1000 20" pathLength="1"/></svg>
-      <div class="mile" style="--m:0"><b>Month 1</b><h3>Harness, then a pilot</h3><p>Build the loop and run it with 10 people.</p></div>
-      <div class="mile" style="--m:1"><b>Months 2 to 4</b><h3>The pre-registered study</h3><p>Six weeks, about 40 adults, each paired with someone who knows them well.</p></div>
-      <div class="mile" style="--m:2"><b>Month 5</b><h3>Taxila, with families</h3><p>The same test with consenting families: did the tutor know the child understood?</p></div>
-      <div class="mile" style="--m:3"><b>Month 6</b><h3>Release everything</h3><p>The benchmark, the file format, the ledgers and a paper, including what failed.</p></div>
+      <div class="mile" style="--m:0"><b>Month 1</b><h3>The ledger engine</h3><p>Writes predictions before the event, locks them, resolves them against what happened, and scores accuracy and calibration with the demographic guess subtracted.</p></div>
+      <div class="mile" style="--m:1"><b>Months 2 to 3</b><h3>The living picture</h3><p>A graph of beliefs where every link has to keep predicting. Trust decides what it can see. A run of misses in one place triggers an update.</p></div>
+      <div class="mile" style="--m:2"><b>Month 4</b><h3>Portable and small</h3><p>The open file format, tested across frontier and local models. Then a small open model trained on one person's checked predictions.</p></div>
+      <div class="mile" style="--m:3"><b>Month 5</b><h3>Taxila, live</h3><p>The same ledger inside the tutor. "Understood" means a fresh success a day later, with consenting families.</p></div>
+      <div class="mile" style="--m:4"><b>Month 6</b><h3>Release everything</h3><p>The benchmark, the file format, the harness and a paper, including what failed.</p></div>
     </div>
   </div>
 </section>
@@ -325,21 +344,21 @@
   <div class="wrap">
     <h2 class="h2">What comes out of it.</h2>
     <div class="rel">
-      <details class="r" open>
+      <details class="r" name="rel" open>
         <summary><span class="rn">A</span><span class="rt">A test the labs don't run</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
         <p>"Does it know you, or just agree with you?" A benchmark scored against what real people do next: beyond the stereotype, predicting disagreement, honest about confidence, keeping up with change, compared with someone who knows you. Being pleasant can't raise the score, and neither can making people predictable. It is also a yardstick for personal agents that act for someone over months or years.</p>
       </details>
-      <details class="r">
+      <details class="r" name="rel">
         <summary><span class="rn">B</span><span class="rt">A digital twin you own</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
         <p>An open file format: the connected picture, its prediction log, and a record of what was shared and where, all readable and correctable by the person. Its test checks behaviour, not bytes: after moving to another model, including one on your phone, does it still predict you? Today moving memory means pasting one model's summary into another, and nobody measures what's lost.</p>
       </details>
-      <details class="r">
+      <details class="r" name="rel">
         <summary><span class="rn">C</span><span class="rt">A tutor that knows when a child understood</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
         <p>Taxila decides when to move on, re-explain or practise from evidence checked a day later. Lossfunk's METIS names validation with real students over a longer horizon as its next step. Taxila's delayed checks are built for exactly that.</p>
       </details>
-      <details class="r">
+      <details class="r" name="rel">
         <summary><span class="rn">D</span><span class="rt">Everything reruns</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>Every ledger, baseline and negative result is released with instructions an agent can follow to rerun the study on new people, so the result doesn't depend on trusting me.</p>
+        <p>Every ledger, baseline and negative result is released with instructions an agent can follow to rerun every result, so none of it depends on trusting me.</p>
       </details>
     </div>
   </div>
@@ -364,6 +383,7 @@
 
 <!-- WHO -->
 <section class="slide who" id="who" data-name="Who">
+  <div class="who-main">
   <div class="wrap who-grid">
     <div>
       <p class="hi" lang="hi">व्यक्ति</p>
@@ -380,6 +400,7 @@
         <a class="pill ghost" href="https://www.vyakti.ai" target="_blank" rel="noopener">vyakti.ai <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
+  </div>
   </div>
   <div class="wrap verdict" id="verdict" hidden>
     <p class="v-k">One more thing</p>
