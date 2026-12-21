@@ -158,6 +158,11 @@ for m in R["answers"]:
     y = again.loc[w].values.astype(float); told = np.ones((len(w), 10), bool)
     for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
     say("%s, %d people: %s" % (m, len(w), ", ".join(k.replace("_", " ") for k in got)), ", ".join("%.3f" % rr(np.array([v[str(i)] for i in w], float), y, told) for v in got.values()))
+for m in R["answers"]:      # the other seven guesses, whole numbers, same 60 people: does it matter whose three answers were read?
+    d = R["answers"][m]; w = [i for i in who[:60] if str(i) in d["three_answers"] and str(i) in d["strangers_three"]]; told = np.ones((len(w), 10), bool)
+    for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
+    o, s = (np.round(np.array([d[k][str(i)] for i in w], float)) for k in ("three_answers", "strangers_three"))
+    say("%s: points moved by swapping in a stranger's three" % m, "%.2f" % np.abs(o - s)[told].mean(), {"Claude Opus 5.6": ".63", "Claude Sonnet 5.6": ".56"}.get(m, "about .2"))
 for m in ("Claude Opus 5.6", "Claude Sonnet 5.6"):      # three answers against eighty, same 60 people, same untold questions
     w, x = arm(m, "eighty_answers"); y = again.loc[w].values.astype(float); told = np.ones((len(w), 10), bool); d = R["answers"][m]["three_answers"]; z = np.array([d[str(i)] for i in w], float)
     for a_, i in enumerate(w): told[a_, R["told"][str(i)]] = False
