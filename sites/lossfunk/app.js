@@ -555,9 +555,9 @@
     const STEPS = [
       { h: "Share", p: "Aarav talks to his assistant over a few weeks. Each thing he shares is filed with where it was said and how much he trusted it then. Move the dial to Trusted: the thing that matters most only comes out late at night." },
       { h: "Picture", p: "A flat memory files “dislikes salary talk”. A connected picture asks why, and finds the link: he measures himself against his cousin. One link explains the short reply, the skipped call and his mother’s question at once." },
-      { h: "Predict", p: "Before anything happens, the file writes dated predictions with probabilities and locks them. Each one names the parts of the picture it rests on, so a miss knows where to look." },
-      { h: "Check", p: "Real life arrives. Each prediction is scored against what he actually did, with no AI judge. Links that predicted well get stronger. Choices the assistant itself suggested don’t count, so it can’t win by steering him." },
-      { h: "Change", p: "Six weeks into a new job, predictions resting on Kabir start missing, three in a row. A run of misses in one place is a sign of change, not noise. The file doesn’t decide who he is now. It asks." },
+      { h: "Predict", p: "Before anything happens, the file writes dated predictions with probabilities, and a hash locks each one so it can't be edited later. Each names the parts of the picture it rests on, so a miss knows where to look." },
+      { h: "Check", p: "Real life arrives. Each prediction gets a Brier score against what he actually did, with no AI judge. Links whose predictions scored well get stronger. Choices the assistant itself suggested don’t count, so it can’t win by steering him." },
+      { h: "Change", p: "Six weeks into a new job, three predictions resting on Kabir miss in a row. If the picture were still right, that would happen about 1 time in 38 (.25 × .30 × .35). So the file doesn’t decide who he is now. It asks." },
       { h: "Carry", p: "The file is his. He can read it, correct it, and take it to any model, including a small one on his own phone. The test isn’t whether the bytes arrive. It’s whether it still predicts him." },
     ];
     const today = ["2 Feb", "2 Feb", "2 Feb", "2 Feb"];
@@ -686,7 +686,7 @@
 
   /* ======================= 5. the page predicting its reader ======================= */
   guard("reader", () => {
-    const pill = $("#readerPill"), bodyEl = $("#readerBody"), list = $("#readerList"), sum = $("#readerSum"), box = $("#reader");
+    const pill = $("#readerPill"), bodyEl = $("#readerBody"), list = $("#readerList"), sum = $("#readerSum"), short = $("#readerShort"), box = $("#reader");
     const at = new Date();
     $("#readerAt").textContent = at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     const R = [
@@ -699,12 +699,17 @@
     function render() {
       list.innerHTML = R.map(r => `<li class="${r.st === "open" ? "" : r.st}"><span class="st"><i class="ph ${r.st === "hit" ? "ph-check" : r.st === "miss" ? "ph-x" : "ph-lock-simple"}" aria-hidden="true"></i></span><span>${r.text}</span><span class="p">p ${r.p.toFixed(2).slice(1)}</span></li>`).join("");
       const done = R.filter(r => r.st !== "open").length;
-      sum.textContent = done ? `This page predicted you: ${R.filter(r => r.st === "hit").length} of ${done} right` : "This page is predicting you";
+      const hits = R.filter(r => r.st === "hit").length;
+      sum.textContent = done ? `This page predicted you: ${hits} of ${done} right` : "This page is predicting you";
+      short.textContent = done ? `${hits} of ${done}` : `${R.length} locked`;
     }
+    let wideT = 0;
+    const widen = ms => { box.classList.add("wide"); clearTimeout(wideT); wideT = setTimeout(() => box.classList.remove("wide"), ms); };
     function resolve(id, hit) {
       const r = R.find(x => x.id === id); if (!r || r.st !== "open") return;
       r.st = hit ? "hit" : "miss"; render();
       box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+      widen(3200);
     }
     pill.addEventListener("click", () => { const open = bodyEl.hidden; bodyEl.hidden = !open; pill.setAttribute("aria-expanded", String(open)); });
     document.addEventListener("click", e => { if (!box.contains(e.target) && !bodyEl.hidden) { bodyEl.hidden = true; pill.setAttribute("aria-expanded", "false"); } });
@@ -723,5 +728,6 @@
       v.hidden = false;
     }, { threshold: .1 });
     render();
+    widen(4500);
   });
 })();

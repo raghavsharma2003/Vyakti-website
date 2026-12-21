@@ -500,6 +500,17 @@ cite { display: block; margin-top: .5rem; font-family: var(--m); font-style: nor
 .reader { position: fixed; z-index: 60; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 8px; }
 .reader-pill { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line2); box-shadow: var(--shadow); font-family: var(--m); font-size: .76rem; color: var(--ink2); transition: transform .3s var(--ease), border-color .3s; }
 .reader-pill:hover { border-color: var(--ink3); }
+.rp-short { display: none; }
+.rp-long { display: inline-block; white-space: nowrap; }
+@media (min-width: 1081px) and (min-height: 560px) {
+  /* compact on desktop so it never sits on a one-screen section's text; opens on hover, focus, load and each new result */
+  .reader-pill { padding: 0 14px 0 13px; }
+  .rp-short { display: inline; }
+  .rp-long { max-width: 0; opacity: 0; overflow: hidden; transition: max-width .45s var(--ease), opacity .25s; }
+  .reader.wide .rp-short, .reader-pill:hover .rp-short, .reader-pill:focus-visible .rp-short, .reader-pill[aria-expanded="true"] .rp-short { display: none; }
+  .reader.wide .rp-long, .reader-pill:hover .rp-long, .reader-pill:focus-visible .rp-long, .reader-pill[aria-expanded="true"] .rp-long { max-width: 340px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .rp-long { transition: none; } }
 .reader-pill:active { transform: scale(.97); }
 .rp-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--acc); box-shadow: 0 0 0 0 var(--acc-soft); animation: live 2.2s ease-out infinite; }
 @keyframes live { 0% { box-shadow: 0 0 0 0 var(--acc); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }

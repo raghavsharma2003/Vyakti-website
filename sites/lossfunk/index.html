@@ -66,19 +66,19 @@
 <!-- PROBLEM -->
 <section class="slide problem" id="problem" data-name="Problem">
   <div class="wrap">
-    <p class="kinetic" data-kinetic>ChatGPT, Claude and Gemini save summaries of you and bring them into every chat. They sound like they know you. None of them shows that it helps them predict you, and the evidence says it mostly doesn't.</p>
+    <p class="kinetic" data-kinetic>ChatGPT, Claude and Gemini now keep a memory of you and pull it into new chats. They sound like they know you. None of them shows that it helps them predict you, and the evidence says it mostly doesn't.</p>
     <div class="facts">
       <figure class="fact f-big">
         <div class="num"><span class="sym">r ≈</span><span data-count="0.20" data-dec="2">0.20</span></div>
-        <figcaption>Digital copies of real people match them at r ≈ 0.20, across 19 pre-registered studies.<cite>Peng et al. 2025, arXiv 2509.19088</cite></figcaption>
+        <figcaption>LLM twins built from each person's answers to 500+ questions match that person at r ≈ 0.20, over 164 outcomes. Demographics alone reach 0.15.<cite>Peng et al. 2025, arXiv 2509.19088</cite></figcaption>
       </figure>
       <figure class="fact f-mid">
-        <div class="num"><span class="sym">up to +</span><span data-count="45">45</span><span class="sym">%</span></div>
-        <figcaption>Memory makes models agree with you more.<cite>Jain et al., CHI 2026, arXiv 2509.12517</cite></figcaption>
+        <div class="num"><span class="sym">up to +</span><span data-count="45">45</span><span class="sym"> pts</span></div>
+        <figcaption>Given memory-style profiles of real users, 3 of 5 models more often failed to tell a user they were in the wrong.<cite>Jain et al., CHI 2026, arXiv 2509.12517</cite></figcaption>
       </figure>
       <figure class="fact f-guess">
-        <div class="guess" aria-hidden="true"><span>age</span><span>class</span><span>education</span></div>
-        <figcaption>The model's inner picture of you is a hidden guess at these three. Its wrong guesses steer its answers.<cite>Chen et al. 2024, arXiv 2406.07882 · Cheng et al. 2026, arXiv 2604.03058</cite></figcaption>
+        <div class="guess" aria-hidden="true"><span>age</span><span>gender</span><span>education</span><span>class</span></div>
+        <figcaption>Inside an open model, a guess at your age, gender, education and socioeconomic status can be read out. Its answers follow the guess, even when the guess is wrong.<cite>Chen et al. 2024, arXiv 2406.07882</cite></figcaption>
       </figure>
     </div>
   </div>
@@ -183,56 +183,56 @@
       <article class="claim" style="--i:0">
         <div class="claim-in">
           <div class="cf front"><span class="cn">1</span><h3>It knows your stereotype, not you.</h3><p>With memory on, models beat a demographic guess only where you're typical.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">memory beats the demographic guess on your atypical choices too.</p><p class="note">Only the part of each prediction that's about you is scored.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">memory's skill over the demographic guess holds up on your atypical choices too.</p><p class="note">In the largest twin study, twins built from 500+ answers reached r 0.20. Demographics alone reached 0.15 (Peng et al. 2025).</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 1: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:1">
         <div class="claim-in">
           <div class="cf front"><span class="cn">2</span><h3>Agreeing is a sign of not knowing.</h3><p>Models that can predict your disagreement agree with you less.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the models best at predicting disagreement agree just as often.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the models best at predicting when you'll disagree go along with you just as often when you're wrong.</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 2: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:2">
         <div class="claim-in">
           <div class="cf front"><span class="cn">3</span><h3>Trust changes what can be known.</h3><p>Prediction improves later in a relationship by more than the extra data explains.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">more data alone explains the gain.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">at matched amounts of data, trust adds no skill.</p><p class="note">Tested in our own instruments, where every disclosure is filed with the trust it was shared at.</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 3: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:3">
         <div class="claim-in">
           <div class="cf front"><span class="cn">4</span><h3>Misses reveal change.</h3><p>After a life change, an updating picture beats a frozen one.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">a frozen picture does as well after the change.</p><p class="note">Older couples predict each other worse than younger ones (36.5% vs 42.2%). Choices the system suggested don't count, so it can't win by making you predictable.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">a frozen picture predicts as well after the change.</p><p class="note">Couples together about 41 years predicted each other's tastes worse than couples together about 2 (36.5% vs 42.2%), and felt just as sure (Scheibehenne et al. 2011).</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 4: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:4">
         <div class="claim-in">
           <div class="cf front"><span class="cn">5</span><h3>One change moves many predictions.</h3><p>A connected picture predicts knock-on effects better than a flat list of facts.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the flat list predicts the knock-ons as well.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the flat list predicts the knock-ons as well.</p><p class="note">Tested by intervention: edit one part of the picture, and only the predictions resting on it should move.</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 5: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:5">
         <div class="claim-in">
           <div class="cf front"><span class="cn">6</span><h3>Knowing carries across models. Style doesn't.</h3><p>A written picture keeps its skill on another model, even a small local one.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the same file predicts worse on another model.</p><p class="note">Our companion's personality didn't survive a model swap.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the same file loses skill on another model.</p><p class="note">In our companion, one model swap lost 38 to 2 in blind comparisons. Another tied.</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 6: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:6">
         <div class="claim-in">
-          <div class="cf front"><span class="cn">7</span><h3>Size isn't the bottleneck.</h3><p>A small open model trained on one person's checked predictions matches a frontier model reading the same file.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the frontier model clearly wins.</p></div>
+          <div class="cf front"><span class="cn">7</span><h3>Size isn't the bottleneck.</h3><p>A 4B open model with one shared adapter, reading a person's file, matches a frontier model reading the same file.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the frontier model wins at every amount of history.</p><p class="note">Per-player chess models were trained on thousands of games each (McIlroy-Young et al. 2022). A shared adapter plus a file should need far fewer.</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 7: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
       <article class="claim" style="--i:7">
         <div class="claim-in">
           <div class="cf front"><span class="cn">8</span><h3>Nodding along can be caught.</h3><p>Checked against a fresh problem a day later, an AI's "this child understood" leans toward yes. A log of evidence doesn't.</p></div>
-          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the AI's verdicts hold up a day later as well as the log does.</p></div>
+          <div class="cf back"><b class="wl">Wrong if</b><p class="wrong">the AI's verdicts hold up a day later as well as the log does.</p><p class="note">Students who feel they've understood stop studying too early (Dunlosky and Rawson 2012).</p></div>
         </div>
         <button type="button" class="flip" aria-pressed="false" aria-label="Claim 8: show what would prove it wrong"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
       </article>
@@ -244,13 +244,13 @@
 <section class="slide rivals" id="rivals" data-name="Baselines">
   <div class="wrap">
     <h2 class="h2">Four rivals it has to beat.</h2>
-    <p class="body">Every prediction is written and dated before the event, then scored against what the person actually does, for accuracy and calibration. The file only counts as understanding if it beats all four. Negative results get published.</p>
+    <p class="body">Scored on behaviour no model has seen. Lichess games and ListenBrainz listens are open and published every month, so the files and models are frozen first and scored on what people do in 2027. Every forecast, the rivals' included, is hash-committed before the event and scored with the Brier score. Negative results get published.</p>
     <div class="arena">
       <div class="arena-file"><i class="ph ph-file-text" aria-hidden="true"></i><b>The person file</b><span>picture + checked ledger</span></div>
-      <div class="rival r1"><b>A demographic guess</b><span>What anyone your age, city and job would do.</span></div>
-      <div class="rival r2"><b>Raw chat history</b><span>Everything you said, with nothing distilled.</span></div>
-      <div class="rival r3"><b>Today's memory summaries</b><span>What the assistants already ship.</span></div>
-      <div class="rival r4 strong"><b>Someone who knows you well</b><span>Partners guess each other's tastes 40% of the time against a 25% chance, while believing they get 62%.<cite>Scheibehenne et al. 2011</cite></span></div>
+      <div class="rival r1"><b>A demographic guess</b><span>What people like you do. In chess, a model of players at your rating.</span></div>
+      <div class="rival r2"><b>Raw history</b><span>Everything you did and said, with nothing distilled.</span></div>
+      <div class="rival r3"><b>Today's memory</b><span>What the assistants already ship.</span></div>
+      <div class="rival r4 strong"><b>Someone who knows you well</b><span>Partners guess each other's tastes 40% of the time against a 25% chance, while believing they get 62%.<cite>Scheibehenne, Todd and Mata 2011</cite></span></div>
     </div>
   </div>
 </section>
@@ -264,7 +264,7 @@
       <h2 class="h2">For a child, the check is a fresh problem a day later.</h2>
       <p class="body">Taxila is our voice tutor for Indian school children, in Hindi and English. "Haan, samajh gaya" is not evidence. Code decides, and "understood" needs a fresh success at least 20 hours later. When a child fails a skill after two different explanations, Taxila steps back to the skill underneath.</p>
       <div class="tx-stats">
-        <div><b><span data-count="88">88</span>%</b><span>of topics in classes 4 to 7 are linked by prerequisites</span></div>
+        <div><b><span data-count="88">88</span>%</b><span>of maths, science and social-studies topics in classes 4 to 7 sit on a prerequisite chain</span></div>
         <div><b><span data-count="86">86</span>% <i>vs</i> 0.1%</b><span>of half-understanding children passed quiz checks vs hidden checks. Simulated, 20,000 children per condition.</span></div>
       </div>
       <p class="fine">Built around parental consent and a strict child-safety floor. None of this is tested on real children yet. Month 5 does that.</p>
@@ -290,7 +290,7 @@
     <div class="bento">
       <article class="b b-judge">
         <p class="bn"><span data-count="28">28</span><small> to </small><span data-count="54">54</span><small>% vs an 80% bar</small></p>
-        <h3>AI judges can't verify understanding</h3><p>Six frontier models failed a pre-registered bar as judges of our conversations. The reference model agreed with itself 77% of the time. 5,760 calls. <a class="link" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></p>
+        <h3>An AI judge isn't a stable instrument</h3><p>Six frontier judges, backtested on 192 archived verdicts against a pre-registered 80% bar: five scored 28 to 54%, the sixth was disqualified. The model that wrote the verdicts agreed with itself 77% of the time. <a class="link" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></p>
       </article>
       <article class="b b-grudge">
         <p class="bn"><span data-count="21">21</span><small> days or </small><span data-count="8">8</span><small> good talks</small></p>
@@ -302,19 +302,19 @@
       </article>
       <article class="b b-swap">
         <p class="bn"><span data-count="38">38</span><small> to </small>2</p>
-        <h3>Personality didn't survive a model swap</h3><p>96 blind judgments. We retracted our own "any model, same personality" claim.</p>
+        <h3>Personality didn't survive a model swap</h3><p>96 blind judgments. A second swap tied. We retracted our own "any model, same personality" claim.</p>
       </article>
       <article class="b b-taste">
         <p class="bn"><span data-count="27">27</span><small>%</small> <i class="ph ph-arrow-right"></i> <span data-count="63">63</span><small>%</small></p>
         <h3>Writing it down is what held</h3><p>A written list of her tastes raised self-consistency over 480 live turns.</p>
       </article>
       <article class="b b-mirror">
-        <p class="bn"><small>8-10% </small><i class="ph ph-arrow-right"></i> <span data-count="52">52</span><small>%</small></p>
-        <h3>Thinking harder made her a mirror</h3><p>In heavy moments, "me too" replies rose to 35-52% when the model thought first. 984 turns.</p>
+        <p class="bn"><small>8-10% </small><i class="ph ph-arrow-right"></i> <small>35-</small><span data-count="52">52</span><small>%</small></p>
+        <h3>Thinking harder made her a mirror</h3><p>In heavy moments, "me too" replies rose from 8-10% to 35-52% when the model reasoned before replying. A 984-turn run.</p>
       </article>
       <article class="b b-leak">
         <p class="bn"><small>57-</small><span data-count="98">98</span><small>% </small><i class="ph ph-arrow-right"></i> 0</p>
-        <h3>Rules in prompts leak. Rules in code don't.</h3><p>Privacy as an instruction leaked in 57-98% of 494 scenarios. As a database check, never.</p>
+        <h3>Rules in prompts leak. Rules in code don't.</h3><p>Privacy as a prompt rule leaked in 57% of everyday and 98% of adversarial scenarios. As a database check: 0 of 31,122 queries.</p>
       </article>
       <article class="b b-yes">
         <p class="bn"><span data-count="9">9</span><small> of 14</small></p>
@@ -330,11 +330,11 @@
     <h2 class="h2">Six months, in Bangalore, full-time.</h2>
     <div class="track" id="track">
       <svg class="track-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 160 2, 330 38, 500 20 S 840 2, 1000 20" pathLength="1"/></svg>
-      <div class="mile" style="--m:0"><b>Month 1</b><h3>The ledger engine</h3><p>Writes predictions before the event, locks them, resolves them against what happened, and scores accuracy and calibration with the demographic guess subtracted.</p></div>
-      <div class="mile" style="--m:1"><b>Months 2 to 3</b><h3>The living picture</h3><p>A graph of beliefs where every link has to keep predicting. Trust decides what it can see. A run of misses in one place triggers an update.</p></div>
-      <div class="mile" style="--m:2"><b>Month 4</b><h3>Portable and small</h3><p>The open file format, tested across frontier and local models. Then a small open model trained on one person's checked predictions.</p></div>
-      <div class="mile" style="--m:3"><b>Month 5</b><h3>Taxila, live</h3><p>The same ledger inside the tutor. "Understood" means a fresh success a day later, with consenting families.</p></div>
-      <div class="mile" style="--m:4"><b>Month 6</b><h3>Release everything</h3><p>The benchmark, the file format, the harness and a paper, including what failed.</p></div>
+      <div class="mile" style="--m:0"><b>Month 1</b><h3>The ledger</h3><p>Every forecast is hash-committed and timestamped before the event. A frozen sampler, not the system, decides which events count, and all of them are scored: Brier skill over the demographic guess, with calibration curves.</p></div>
+      <div class="mile" style="--m:1"><b>Months 2 to 3</b><h3>The living picture</h3><p>Scored on 2027 games and listens. Each link earns credit from the predictions resting on it. A CUSUM test on each part's misses flags change, checked first on shifts injected on purpose.</p></div>
+      <div class="mile" style="--m:2"><b>Month 4</b><h3>Portable and small</h3><p>One file, read by frontier and local models. The score is the skill it keeps after the move. Against them, a 4B open model with one shared adapter, with learning curves over history length.</p></div>
+      <div class="mile" style="--m:3"><b>Month 5</b><h3>Taxila, live</h3><p>With consenting families, the next-day fresh-success check runs against the tutor model's own verdict, plus a one-week check on a subsample.</p></div>
+      <div class="mile" style="--m:4"><b>Month 6</b><h3>Release everything</h3><p>The benchmark, the file format, the harness, every commitment hash and a paper, including what failed.</p></div>
     </div>
   </div>
 </section>
@@ -346,19 +346,19 @@
     <div class="rel">
       <details class="r" name="rel" open>
         <summary><span class="rn">A</span><span class="rt">A test the labs don't run</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>"Does it know you, or just agree with you?" A benchmark scored against what real people do next: beyond the stereotype, predicting disagreement, honest about confidence, keeping up with change, compared with someone who knows you. Being pleasant can't raise the score, and neither can making people predictable. It is also a yardstick for personal agents that act for someone over months or years.</p>
+        <p>"Does it know you, or just agree with you?" Time-locked forecasts of what real people do next, on behaviour no model has seen, scored against a demographic guess, raw history, shipped memory and someone who knows them. Being pleasant can't raise a proper score, and choices the system suggested don't count, so neither can making people predictable. It is also a yardstick for personal agents that act for someone over months or years.</p>
       </details>
       <details class="r" name="rel">
         <summary><span class="rn">B</span><span class="rt">A digital twin you own</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>An open file format: the connected picture, its prediction log, and a record of what was shared and where, all readable and correctable by the person. Its test checks behaviour, not bytes: after moving to another model, including one on your phone, does it still predict you? Today moving memory means pasting one model's summary into another, and nobody measures what's lost.</p>
+        <p>An open file format: the connected picture, its prediction log, and a record of what was shared and where, all readable and correctable by the person. Its test checks behaviour, not bytes: after moving to another model, including one on your phone, how much of its skill survives? Today moving memory means pasting one model's summary into another, and nobody measures what's lost.</p>
       </details>
       <details class="r" name="rel">
         <summary><span class="rn">C</span><span class="rt">A tutor that knows when a child understood</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>Taxila decides when to move on, re-explain or practise from evidence checked a day later. Lossfunk's METIS names validation with real students over a longer horizon as its next step. Taxila's delayed checks are built for exactly that.</p>
+        <p>Taxila decides when to move on, re-explain or practise from evidence checked a day later. Lossfunk's METIS calls its student scores "rubric-based proxies rather than longitudinal learning outcomes". A fresh success a day and a week later is the outcome itself.</p>
       </details>
       <details class="r" name="rel">
         <summary><span class="rn">D</span><span class="rt">Everything reruns</span><i class="ph ph-arrow-right" aria-hidden="true"></i></summary>
-        <p>Every ledger, baseline and negative result is released with instructions an agent can follow to rerun every result, so none of it depends on trusting me.</p>
+        <p>Every ledger, commitment hash, baseline and negative result is released with instructions an agent can follow to rerun every result, so none of it depends on trusting me.</p>
       </details>
     </div>
   </div>
@@ -368,15 +368,15 @@
 <section class="slide fit" id="fit" data-name="Fit">
   <div class="wrap">
     <blockquote class="pq-quote">
-      <p>“Truth in science is nothing but predictions about what we will observe.”</p>
+      <p>“Truth in science is nothing but predictions about what we will observe when we perform a certain action in the world.”</p>
       <footer>Paras Chopra, <a href="https://invertedpassion.com/usefulness-grounds-truth/" target="_blank" rel="noopener">Usefulness grounds truth</a></footer>
     </blockquote>
     <p class="fit-lead">This proposal applies that test to one person.</p>
     <ul class="fit-list">
-      <li><b>Verifier-gap engineering, for a person.</b> "It understands me" is vague and long-range. The ledger turns it into cheap checks against real behaviour: <q>from long range to short term feedback</q>.</li>
-      <li><b>Operationalisation.</b> A fuzzy construct measured against ground truth, not against what's easy to automate: <q>avoiding street-light effect</q>.</li>
-      <li><b>Agents run the loop.</b> The person's next real choice is the score, so nobody has to grade it, human or AI. Agents write questions, keep files, score predictions for accuracy and calibration as in Lossfunk's forecasting work, and propose links that must earn their place.</li>
-      <li><b>A third axis.</b> Kumar and Chopra separate source deference from user agreement. This adds: does the model know the user at all?</li>
+      <li><b>Verifier-gap engineering, for a person.</b> "It understands me" is vague and long-range. The ledger turns it into cheap checks against real behaviour, in the words of Lossfunk's requests for curiosity <q>from long range to short term feedback</q>.</li>
+      <li><b>Operationalisation.</b> A fuzzy construct scored against ground truth, with its reliability measured, <q>avoiding street-light effect of targeting what's easy to automate</q>.</li>
+      <li><b>Agents run the loop.</b> The person's next real choice is the score, so nobody has to grade it. Agents write questions, keep files, score with Brier and calibration as in Karkar and Chopra's forecasting work, and propose links that must earn their place.</li>
+      <li><b>A third axis.</b> Kumar and Chopra show deferring to a source and agreeing with a user are separate behaviours. Trehan and Chopra score models against authors' real choices of research direction. This asks it of one person, over time: does the model know the user at all?</li>
     </ul>
   </div>
 </section>
@@ -392,7 +392,7 @@
     <div class="who-copy">
       <h2 class="h2">Raghav Sharma</h2>
       <p class="body">In July I started Vyakti, a small lab working on relational and artificial intelligence: a few people, startup cloud credits and agents running through the night. Agents do the building, the experiments, the derivations and the Lean. I choose the questions, design the checks and decide what counts as true. Every number on this page is logged with its sample size and date, and simulated results say so.</p>
-      <p class="body">The same loop does mathematics. It extended the proven range of the 3k−4 conjecture to 4/63 of the group, with the whole proof formalised in Lean 4. None of the papers has been through journal review yet.</p>
+      <p class="body">The same loop does mathematics. It proved the 3k−4 conjecture modulo a prime for sets of density up to 4/63, up from 1/230 in my earlier paper, with the whole proof checked in Lean 4 and mathlib. Neither paper has been peer reviewed yet.</p>
       <div class="who-links">
         <a class="pill ghost" href="https://maya.vyakti.ai" target="_blank" rel="noopener">Maya <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         <a class="pill ghost" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">The judge paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
@@ -410,17 +410,26 @@
     <details class="sources">
       <summary>Sources</summary>
       <ol>
-        <li>Peng et al. (2025). Digital twins across 19 pre-registered studies. arXiv 2509.19088.</li>
-        <li>Suchecki (2026). AI stand-ins answer like the persona, not the person. arXiv 2611.27449.</li>
-        <li>Jain et al. (2026). Memory and agreement sycophancy. CHI 2026, arXiv 2509.12517.</li>
-        <li>Chen et al. (2024). Hidden user models steer answers. arXiv 2406.07882.</li>
-        <li>Cheng et al. (2026). Sycophancy from wrong user guesses. arXiv 2604.03058.</li>
-        <li>PersonaMem-v2 (2025). A fine-tuned 4B open model beats GPT-5 at implicit personalisation. arXiv 2512.06688.</li>
-        <li>Google (2026). Building Personal Intelligence.</li>
-        <li>Cramer et al. (2012). Personality as a network of parts that cause each other. doi 10.1002/per.1866.</li>
-        <li>Kumar and Chopra (2026). Authority bias. NeurIPS 2026, arXiv 2609.37616.</li>
-        <li>Scheibehenne et al. (2011). Partners predicting each other's tastes.</li>
-        <li>Lossfunk (2025). Forecasting. arXiv 2511.18394.</li>
+        <li>Peng et al. (2025). Digital twins as funhouse mirrors: five key distortions. 19 studies, 164 outcomes. arXiv 2509.19088.</li>
+        <li>Suchecki and Flores (2026). Answering the persona, not the person. arXiv 2611.27449.</li>
+        <li>Jain et al. (2026). Memory profiles and sycophancy. CHI 2026, arXiv 2509.12517.</li>
+        <li>Chen et al. (2024). Readable, steerable user models inside an LLM. arXiv 2406.07882.</li>
+        <li>Venkatachary (2026). Building Personal Intelligence. Google white paper.</li>
+        <li>Scheibehenne, Todd and Mata (2011). Older but not wiser: predicting a partner's preferences gets worse with age. J. Consumer Psychology 21(2).</li>
+        <li>Cramer et al. (2012). Dimensions of normal personality as networks. Eur. J. Personality, doi 10.1002/per.1866.</li>
+        <li>Karkar and Chopra (2025). Future is unevenly distributed: forecasting ability of LLMs depends on what we're asking. arXiv 2511.18394.</li>
+        <li>Kumar and Chopra (2026). Authority bias in language models: source deference and user agreement are not interchangeable. NeurIPS 2026, arXiv 2609.37616.</li>
+        <li>Trehan and Chopra (2026). Eliciting research taste in LLMs through future research direction choice. arXiv 2611.19794.</li>
+        <li>Kumar, Trehan and Chopra (2026). METIS. arXiv 2601.13075.</li>
+        <li>Chopra (2024). Usefulness grounds truth. invertedpassion.com.</li>
+        <li>Gneiting and Raftery (2007). Strictly proper scoring rules. JASA 102.</li>
+        <li>Karger et al. (2025). ForecastBench. ICLR 2025, arXiv 2409.19839.</li>
+        <li>Perdomo et al. (2020). Performative prediction. ICML 2020, arXiv 2002.06673.</li>
+        <li>Page (1954). Continuous inspection schemes (CUSUM). Biometrika 41.</li>
+        <li>McIlroy-Young et al. (2022). Learning models of individual behavior in chess. KDD 2022.</li>
+        <li>PersonaMem-v2 (2025): after RL on its own training data, a 4B open model scored 53.8% vs GPT-5-Chat's 45.6%. arXiv 2512.06688.</li>
+        <li>Dunlosky and Rawson (2012). Overconfidence produces underachievement. Learning and Instruction 22.</li>
+        <li>Lichess open database and ListenBrainz data dumps, both CC0.</li>
       </ol>
     </details>
     <p class="fine">Vyakti, 2026. <a href="/october">The October version of this proposal</a>.</p>
@@ -431,7 +440,7 @@
 
 <aside class="reader" id="reader" aria-label="This page's predictions about you">
   <button type="button" class="reader-pill" id="readerPill" aria-expanded="false" aria-controls="readerBody">
-    <span class="rp-dot" aria-hidden="true"></span><span id="readerSum">This page is predicting you</span>
+    <span class="rp-dot" aria-hidden="true"></span><span class="rp-short" id="readerShort" aria-hidden="true">3 locked</span><span class="rp-long" id="readerSum">This page is predicting you</span>
   </button>
   <div class="reader-body" id="readerBody" hidden>
     <p class="rb-h">Written when you arrived, at <span id="readerAt"></span>. Checked against what you do here, in your browser.</p>
