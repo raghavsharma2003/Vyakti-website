@@ -113,6 +113,7 @@
   const slides = () => Array.from(document.querySelectorAll(".deck > .slide"));
   let maxSlide = 0, slideFrom = 0, slideAct0 = 0;
   const curIndex = () => { if (window.VyaktiDeck && VyaktiDeck.current) return VyaktiDeck.current(); const s = slides(); let c = 0; s.forEach((x, i) => { if (x.getBoundingClientRect().top <= innerHeight * 0.5) c = i; }); return c; };
+  document.addEventListener("vy:beat", safe(e => ev("beat", e.detail)));
   function openSlide() { const s = slides(), i = curIndex(); if (!s[i]) return; slideNow = { i, id: s[i].id, name: s[i].dataset.name || s[i].id }; slideFrom = perfNow(); slideAct0 = activeMs(); maxSlide = Math.max(maxSlide, i + 1); ev("slide_enter", { i: i + 1, name: slideNow.name }); }
   function closeSlide(why) { if (!slideNow) return; ev("slide_leave", { i: slideNow.i + 1, name: slideNow.name, ms: Math.round(perfNow() - slideFrom), activeMs: Math.round(activeMs() - slideAct0), why }); slideNow = null; }
   const checkSlide = safe(() => { if (document.hidden) return; const i = curIndex(); if (!slideNow || slideNow.i !== i) { closeSlide("moved"); openSlide(); } });

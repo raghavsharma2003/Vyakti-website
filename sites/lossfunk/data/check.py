@@ -78,7 +78,7 @@ LG, LF, LH = from_label(G), from_label(F), from_label(H2)
 print("\nThe label: 14 checkboxes, predictions for people not used in fitting")
 say("explained of what GPT-4.1 says", "%.0f%%" % (100 * r2(G, LG)), "80%"); say("explained of what Gemini says", "%.0f%%" % (100 * r2(F, LF)), "86%"); say("explained of what people say", "%.0f%%" % (100 * r2(H1, from_label(H1))), "24%")
 excess = cov(G, F) - (cov(G, H2) + cov(F, H2)) / 2; lab = cov(LG, LF) - (cov(LG, LH) + cov(LF, LH)) / 2
-say("of what the AIs share that is not the person, the part that is label", "%.0f%%" % (100 * lab / excess), "99%")
+say("of what the AIs share that is not the person, the part that is label", "%.0f%%" % (100 * lab / excess), "not shown")
 RG, RF, RH = G - LG, F - LF, H2 - LH
 say("the share again, once the label is taken out", "%.2f (%s)" % (share(RG, RF, RH), ci(boot(lambda i: share(RG[i], RF[i], RH[i]), n))), "about nine tenths")
 say("  how much of the AIs' agreement that leaves", "%.0f%%" % (100 * cov(RG, RF) / cov(G, F)), "4%")
@@ -145,7 +145,7 @@ una = (firm.sum(0) >= 6) & ((np.nansum(S, 0) == 0) | (np.nansum(S, 0) == firm.su
 p = np.nanmean(S, 1); ind = []
 for c in np.where(una)[0]: q = p[firm[:, c]]; ind.append(np.prod(q) / (np.prod(q) + np.prod(1 - q)))
 print("\nLossfunk's taste benchmark, 8 models, %d questions" % len(base))
-say("firm rivals match each other", "%.0f%%" % (100 * np.mean([(S[i] == S[j])[firm[i] & firm[j]].mean() for i, j in pairs])), "85%"); say("firm models match the authors", "%.0f%%" % (100 * p.mean()), "67%")
+say("firm rivals match each other", "%.0f%%" % (100 * np.mean([(S[i] == S[j])[firm[i] & firm[j]].mean() for i, j in pairs])), "not shown"); say("firm models match the authors", "%.0f%%" % (100 * p.mean()), "not shown")
 say("firm unanimous panels of six or more that match the authors", "%d of %d, %.0f%%" % (won[una].sum(), una.sum(), 100 * won[una].mean()), "30 of 39, 77%"); say("the same panels if mistakes were independent", "%.0f%%" % (100 * np.mean(ind)), "99%")
 
 # ---------------------------------------------------------------- December 2026 runs

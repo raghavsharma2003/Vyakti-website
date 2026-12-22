@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>How much of that is you?</title>
-<meta name="description" content="When two AIs agree about you, how much of that agreement is you? On politics, about half. A measured result, a way out, and six months of work proposed to Lossfunk by Raghav Sharma.">
+<title>AI mostly sees your type, not you</title>
+<meta name="description" content="Two rival AIs read hundreds of answers from each of 2,050 real people, and still mostly guessed from the label. A measured result, a way out, and six months of work proposed to Lossfunk by Raghav Sharma.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f6f1">
 <meta name="color-scheme" content="light only">
@@ -11,235 +11,236 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="/style.css?v=21dec3">
-<meta property="og:title" content="When two AIs agree about you, how much of that is you?">
-<meta property="og:description" content="On politics, about half. The rest is your label, exaggerated, and rival models share it.">
+<link rel="stylesheet" href="/style.css?v=22dec">
+<meta property="og:title" content="AI mostly sees your type, not you">
+<meta property="og:description" content="Two rival AIs read hundreds of answers from each of 2,050 real people, and still mostly guessed from the label.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lossfunk.vyakti.ai/">
-<meta property="og:image" content="https://lossfunk.vyakti.ai/og.png">
+<meta property="og:image" content="https://lossfunk.vyakti.ai/og.png?v=22dec">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://vyakti.ai/icon" type="image/png">
 <script>document.documentElement.classList.add("js");window.__vyBlock="[data-private]";</script>
-<script src="/v/s.js?v=21dec3" defer></script>
+<script src="/v/s.js?v=22dec" defer></script>
 </head>
 <body>
-<a class="skip" href="#guess">Skip to the evidence</a>
+<a class="skip" href="#him">Skip to the story</a>
 
 <header class="nav">
-  <a class="brand" href="#open">Raghav Sharma <span>for Lossfunk</span></a>
+  <a class="brand" href="#open">Raghav Sharma <span>A research proposal to Lossfunk</span></a>
   <nav aria-label="Page">
-    <a href="#measure">Evidence</a>
+    <a href="#him">Problem</a>
+    <a class="lg" href="#second">Evidence</a>
     <a href="#plan">Plan</a>
     <a href="#try">Try it</a>
   </nav>
 </header>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
 
 <main class="deck">
 
-<section class="slide hero" id="open" data-name="Open">
-  <div class="wrap">
-    <h1>When two AIs agree about you, how much of that is you? <em>About half.</em></h1>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="lede">On politics, the other half is your label, exaggerated. Rival companies’ models share the same mistake.</p>
-        <div class="cta">
-          <a class="btn solid" href="#guess">Guess like an AI</a>
-          <a class="btn" href="#plan">See the plan</a>
+<section class="slide" id="open" data-name="Open">
+  <div class="wrap open">
+    <div>
+      <h1 class="r">AI mostly sees your type, not you.</h1>
+      <p class="lede r">Two rival AIs read hundreds of answers from each of 2,050 real people. Their guesses still mostly followed a few checkboxes, like age, party and faith.</p>
+      <div class="cta r">
+        <a class="btn solid" href="#him">Show me one person</a>
+        <a class="btn" href="#plan">See the plan</a>
+      </div>
+    </div>
+    <figure class="faces r">
+      <canvas id="faces" role="img" aria-label="64 real people, each drawn as a red shape from ten answers. All look different. GPT-4.1’s versions of the same people, in black, come in only 31 shapes."></canvas>
+      <figcaption>
+        <p id="facesCap" aria-live="polite">64 real people, each drawn from ten answers. All different.</p>
+        <div class="seg" role="group" aria-label="Whose version to show">
+          <button type="button" id="fMe" aria-pressed="true">The people</button>
+          <button type="button" id="fAi" aria-pressed="false">GPT-4.1’s version</button>
         </div>
-      </div>
-      <figure class="portrait" id="portrait">
-        <svg id="heroGlyph" role="img" aria-label="A real person’s ten answers drawn as a red shape, with four AIs’ guesses as black outlines"></svg>
-        <figcaption>
-          <p class="who-line" id="heroWho" aria-live="polite"></p>
-          <ul class="key"><li><i class="k-ai"></i>Four AIs’ guesses</li><li><i class="k-me"></i>Their own answers</li></ul>
-          <button class="link" id="heroNext" type="button">Another person <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
-        </figcaption>
-      </figure>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide pin" id="him" data-name="One real man" style="--n:5">
+  <div class="stage"><div class="wrap split">
+    <div class="say">
+      <div class="beat"><h2>Take one real man.</h2><p>This is what a form says about him. Does he want Medicare for All, one government health plan for everyone?</p><p class="hint"><span class="fine-p">Pick a point on the line, or just scroll.</span></p></div>
+      <div class="beat"><h2>Four AIs said he’d oppose it.</h2><p>GPT-4.1, Gemini and two Claude models. Each had also read at least 80 of his other survey answers.<span id="youA"></span></p></div>
+      <div class="beat"><h2>He <em>strongly supports</em> it.</h2><p>He said so twice, two weeks apart. The AIs described a typical conservative and put his name on it.<span id="youB"></span></p></div>
+      <div class="beat"><h2>It isn’t just one question.</h2><p>Here are ten. Red is him, black is the AIs. On seven of the ten, all four missed him on the same side.</p></div>
+      <div class="beat"><h2>Join the dots, and he has a shape.</h2><p>The black outlines are the AIs’ four versions of him. They look like each other. They don’t look like him.</p></div>
     </div>
-  </div>
+    <div class="show" id="show">
+      <div class="form" id="form">
+        <ul class="chips"><li>Man</li><li>50 to 64</li><li>The South</li><li>Conservative</li><li>Republican</li><li>Protestant</li><li>Married</li></ul>
+      </div>
+      <svg id="man" role="img" aria-label="One man’s ten policy answers in red, against four AIs’ guesses in black. On seven of ten questions all four AIs missed on the same side."></svg>
+      <div class="picks" id="picks" role="group" aria-label="Your guess: does he support Medicare for All?"></div>
+    </div>
+  </div></div>
 </section>
 
-<section class="slide" id="guess" data-name="You be the AI">
-  <div class="wrap narrow">
-    <h2>You be the AI.</h2>
-    <p class="body">Here is what a form says about a real person. Guess what they told the survey.</p>
-    <div class="game" id="game"></div>
-    <p class="note">All three are real survey respondents, picked because their label misleads on most of these questions. The averages come next.</p>
-  </div>
+<section class="slide pin" id="crowd" data-name="2,050 people, 178 shapes" style="--n:3">
+  <div class="stage"><div class="wrap wide crowd">
+    <div class="say">
+      <div class="beat"><h2>2,050 people have 1,797 different shapes.</h2><p>Each one is a person’s ten answers.</p></div>
+      <div class="beat"><h2>GPT-4.1 drew only 178.</h2><p>Same people, same order. It had read about 500 other answers from each of them.</p></div>
+      <div class="beat"><h2>Twenty of those cover 78% of people.</h2><p>14 checkboxes predict 80% of what GPT-4.1 said, but only 24% of what the people said.</p></div>
+    </div>
+    <div class="field" id="field">
+      <canvas id="wall" role="img" aria-label="2,050 small shapes. As answered by people they are nearly all different. As guessed by GPT-4.1 they repeat 178 patterns."></canvas>
+      <div class="peek" id="peek" hidden></div>
+    </div>
+  </div></div>
 </section>
 
-<section class="slide" id="measure" data-name="The measurement">
+<section class="slide" id="why" data-name="Why it matters">
   <div class="wrap">
-    <h2>What the AIs share, and how much of it is the person.</h2>
-    <p class="body">2,050 Americans answered ten policy questions, then answered them again two weeks later. GPT-4.1 and Gemini 2.5 Flash each read about 500 other answers from every person, then guessed the ten.</p>
-    <div class="shares" id="shares">
-      <div class="share big" style="--v:53.6">
-        <div class="s-top"><b class="num">54%</b><span>Two rival models on politics<small>2,050 people. Range 51 to 56%.</small></span></div>
-        <div class="bar" role="img" aria-label="54 percent of what the two models agree on is the person, 46 percent is not"><i class="b-me"></i><i class="b-ai"></i></div>
-        <div class="b-lab" aria-hidden="true"><span>Really the person</span><span>Shared by the AIs, not true of the person</span></div>
-      </div>
-      <div class="share" style="--v:53.9">
-        <div class="s-top"><b class="num">54%</b><span>Claude Opus 5.6, released 21 December, with each of those two<small>60 people. Range 35 to 72%.</small></span></div>
-        <div class="bar" role="img" aria-label="54 percent is the person"><i class="b-me"></i><i class="b-ai"></i></div>
-      </div>
-      <div class="share" style="--v:70">
-        <div class="s-top"><b class="num">70%</b><span>Five models across 19 other studies, 162 outcomes<small>1,784 people. Range 59 to 85%.</small></span></div>
-        <div class="bar" role="img" aria-label="70 percent is the person"><i class="b-me"></i><i class="b-ai"></i></div>
-      </div>
-    </div>
-    <details class="more">
-      <summary>How the number works</summary>
-      <div class="more-in">
-        <p>Two careful readers of the same file will agree with each other more than with the person, because the file never says everything. So agreement alone proves nothing.</p>
-        <p>But if all they share is the person, then what they share with each other can’t be larger than what each shares with the person. Divide the second by the first (covariances, question averages removed). An honest reader scores about 100%, or more if it’s cautious. I checked with two plain regressions trained on separate groups of people, over 14 random splits. They agree with each other at .69 and with the person at .47, and score 114% on average (98 to 132%).</p>
-        <p>The two AIs agree with each other at .84, on a scale where 1 is a perfect match. The person agrees with their own answers from two weeks earlier at .73, and with the AIs at about .46.</p>
-      </div>
-    </details>
+    <h2 class="r">AI twins already stand in for people.</h2>
+    <ul class="uses">
+      <li class="r"><h3>As customers</h3><p><a href="https://thenextweb.com/news/simile-200-million-agentic-twins-ai-market-research" target="_blank" rel="noopener">Simile</a> raised $200 million in July to sell AI twins of real people. CVS used 400,000 of them to work out how to get patients to take their medicine.</p></li>
+      <li class="r"><h3>In polls</h3><p><a href="https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/" target="_blank" rel="noopener">Pew</a> tested AI twins of the people on its own survey panel. The twins’ poll results were 12 points off on average.</p></li>
+      <li class="r"><h3>As your assistant</h3><p>Claude and Gemini can now import what another assistant remembers about you. I found no public test, on real people, of how much of you arrives.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="slide crowd" id="crowd" data-name="2,050 people, 178 drawings">
-  <div class="wrap crowd-head">
-    <div>
-      <h2><span id="crowdN">2,050 people gave 1,797 different sets of answers.</span></h2>
-      <p class="body">Each shape is one person’s ten answers. Same people, same order, both times.</p>
-    </div>
-    <div class="seg" role="group" aria-label="Whose answers to show">
-      <button type="button" id="segMe" aria-pressed="true">What they said</button>
-      <button type="button" id="segAi" aria-pressed="false">What GPT-4.1 said</button>
-    </div>
-  </div>
-  <div class="field" id="field">
-    <canvas id="wall" role="img" aria-label="2,050 small shapes. As answered by people they are nearly all different. As guessed by GPT-4.1 they repeat 178 patterns."></canvas>
-    <div class="peek" id="peek" hidden></div>
-  </div>
-  <div class="wrap two">
-    <div>
-      <h3>500 answers went in. Mostly 14 checkboxes came out.</h3>
-      <p class="body">Age, region, party, faith and so on predict 80% of what GPT-4.1 said about these people, and 24% of what the people said themselves. A good guesser should vary less than real people do, but it should also be milder. Very conservative Americans rate Medicare for All 2.7 out of 5 on average. Gemini puts them at 1.0.</p>
-    </div>
-    <div>
-      <h3>Take the checkboxes away and 4% is left.</h3>
-      <p class="body">Remove what the checkboxes predict from both AIs, and 4% of their agreement remains. That small part holds up: about nine tenths of it is really the person. So the AIs do see you a little. The label drowns it out.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="jury" data-name="A second AI">
+<section class="slide" id="second" data-name="A second AI">
   <div class="wrap">
-    <h2>A second AI is not a second opinion.</h2>
-    <p class="body">Your November paper on research taste asked eight models to pick each project’s real next step. I went back through the answers you released.</p>
-    <figure class="jury" id="juryFig">
+    <h2 class="r">So we ask a second AI. It shares the mistake.</h2>
+    <p class="body r">When two AIs agree, it feels like proof. GPT-4.1 and Gemini agree closely about these 2,050 people. This is how much of that agreement is true of the person.</p>
+    <div class="share r" id="shares">
+      <b class="num big">54%</b>
+      <div class="bar" role="img" aria-label="54 percent of what the two models agree on is the person, 46 percent is not"><i class="b-me"></i><i class="b-ai"></i></div>
+      <div class="b-lab" aria-hidden="true"><span>Really the person</span><span>A mistake they share</span></div>
+    </div>
+    <div class="foot r">
+      <p><b class="num">54%</b> again for Claude Opus 5.6, out on 21 December, paired with each of them. 60 people, range 35 to 72%.</p>
+      <p><b class="num">70%</b> for five models across 19 other studies. 1,784 people, range 59 to 85%.</p>
+      <button class="btn" type="button" data-open="how">How it’s measured</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="jury" data-name="Lossfunk’s data">
+  <div class="wrap">
+    <h2 class="r">Lossfunk’s own data shows it too.</h2>
+    <p class="body r">Your November paper asked eight AIs which next step each research team really took. I went back through the answers you released. Each column is one question.</p>
+    <figure class="jury r">
       <div class="matrix" id="matrix" role="img" aria-label="Eight models by eighty questions. On 39 questions six or more models gave a firm, unanimous answer: 30 matched the authors and 9 did not."></div>
-      <figcaption><ul class="key"><li><i class="sq me"></i>With the authors</li><li><i class="sq ai"></i>Firmly against</li><li><i class="sq no"></i>Flips when the options swap places</li></ul></figcaption>
+      <figcaption><ul class="key"><li><i class="sq me"></i>Matched the authors</li><li><i class="sq ai"></i>Didn’t match</li><li><i class="sq no"></i>Changed its mind when the options swapped places</li></ul></figcaption>
     </figure>
-    <div class="versus">
-      <p><b class="num">77%</b><span>How often a firm, unanimous panel of six or more models matched the authors. 30 of 39, range 65 to 91%.</span></p>
-      <p><b class="num dim">99%</b><span>What the same panels would score if each model made its own mistakes.</span></p>
+    <div class="versus r">
+      <p><b class="num">77%</b><span>How often the panel was right when six or more AIs were sure and all agreed. 30 of 39.</span></p>
+      <p><b class="num dim">99%</b><span>How often it would be right if each AI made its own mistakes.</span></p>
     </div>
-    <p class="body wide">Panels of AIs are the cheapest check we have where there’s no answer key. They fail together, so their agreement looks like proof when it isn’t.</p>
   </div>
 </section>
 
-<section class="slide" id="words" data-name="Your own words">
-  <div class="wrap words">
-    <div class="w-copy">
-      <h2>Three plain answers beat eighty.</h2>
-      <p class="body">Tell Claude three of the person’s other policy answers, in one line. Its remaining seven guesses move toward the real person. They end up closer than when it reads 80 answers on other topics plus the person’s own self-description.</p>
-      <div class="demo-told" id="told"></div>
-      <button class="btn solid" id="tellBtn" type="button" aria-pressed="false">Tell it three things</button>
-      <p class="note">A real case and the model’s real output, picked because the change is large. Across 120 people the line helped 52% and hurt 20%.</p>
+<section class="slide" id="words" data-name="Three plain answers">
+  <div class="wrap split">
+    <div>
+      <h2 class="r">Three plain answers beat eighty.</h2>
+      <p class="body r">Tell Claude three of the same man’s opinions, and its other guesses move towards him. Across 60 people, that worked better than 80 answers on other topics.</p>
+      <ul class="told r" id="told"></ul>
+      <p class="miss r"><b class="num" id="missN">2.3</b><span>points off, on average, on the seven answers it wasn’t told. It started at 2.3.</span><button class="btn" id="again" type="button"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i><span>Replay</span></button></p>
+      <p class="note r">A real case, picked because the change is large. Across 120 people it helped 52% and hurt 20%.</p>
     </div>
-    <figure class="portrait small">
-      <svg id="tellGlyph" role="img" aria-label="Opus 5.6’s guess about one person, before and after being told three of their answers"></svg>
-      <figcaption><ul class="key"><li><i class="k-ai"></i>Claude Opus 5.6</li><li><i class="k-me"></i>The person</li></ul></figcaption>
+    <figure class="fig r">
+      <div class="fit"><svg id="tellGlyph" role="img" aria-label="Claude Opus 5.6’s guess about one man, before and after being told three of his answers"></svg></div>
+      <figcaption><ul class="key"><li><i class="k-ai"></i>Claude Opus 5.6’s guess</li><li><i class="k-me"></i>Him</li></ul></figcaption>
     </figure>
   </div>
+</section>
+
+<section class="slide" id="carry" data-name="Switching AI">
   <div class="wrap">
-    <div class="cross">
-      <b class="num">91%</b>
-      <div>
-        <h3>A correction crosses to a rival.</h3>
-        <p class="body">Find out where GPT-4.1 was wrong about someone on three questions. The same correction then helps Gemini 91% as much as Gemini’s own would, and the other way round. That’s across 2,050 people, done with statistics rather than text.</p>
+    <h2 class="r">Does it still work when you switch AI?</h2>
+    <div class="carry">
+      <div class="r">
+        <h3>A correction does.</h3>
+        <b class="num big">91%</b>
+        <p>Find out where GPT-4.1 was wrong about someone on three questions. The same fix helps Gemini 91% as much as a fix made for Gemini. That’s statistics, on all 2,050 people.</p>
+      </div>
+      <div class="r">
+        <h3>Plain words worked on Claude, not on two small models.</h3>
+        <div class="dots" id="dots"></div>
+        <p class="note">With a stranger’s answers, Claude gets much worse. The small models hardly notice whose they were. I haven’t tried a large rival this way yet.</p>
       </div>
     </div>
-    <h3>In plain words, it depends who’s reading.</h3>
-    <div class="dots" id="dots"></div>
-    <p class="body wide">Both new Claude models got closer with the person’s answers and further away with a stranger’s. Two small open models, Gemma and Qwen, did about as well either way. Switching to a stranger’s answers barely moved their other seven guesses. So a few things you actually said are worth carrying, if the model is strong enough to use them. I haven’t tried a large rival model this way yet.</p>
   </div>
 </section>
 
-<section class="slide ask" id="plan" data-name="The question and plan">
-  <div class="wrap">
-    <h2 class="q">What is the least you can say for any AI to see you?</h2>
+<section class="slide" id="ask" data-name="The question">
+  <div class="wrap ask">
+    <h2 class="q r">What is the least you can say for any AI to see <em>you?</em></h2>
     <div class="two">
-      <p class="body">You already have a clone in every model. It’s the same clone everyone with your label gets. What would make it yours seems to be small. The correction carries over to a rival model. The words don’t always.</p>
-      <p class="body">Claude and Gemini now import what another assistant remembers about you. I found no public measurement of how much of the person arrives. Six months at Lossfunk would go into measuring that, then shrinking it.</p>
+      <p class="r">Everyone already has a copy of themselves in every AI. Right now it’s mostly the copy of anyone with the same label. A few true things about you could make it yours, and come with you when you switch.</p>
+      <p class="r">Six months at Lossfunk would go into finding those few things. It fits two lines on your list: “Learning verifiers from experts and data automatically” and “Benchmarking and training AI systems on research taste”.</p>
     </div>
+  </div>
+</section>
+
+<section class="slide" id="plan" data-name="The plan">
+  <div class="wrap">
+    <h2 class="r">Six months, three tests.</h2>
     <ol class="tests">
-      <li>
+      <li class="r">
         <h3>Does it survive the move?</h3>
-        <p>One model writes a short description of a person. A rival reads it and predicts what they do next. It competes with a stranger’s description, the label alone, and a few raw answers.</p>
-        <p class="kill"><b>I’m wrong if</b> raw answers always do as well. Then no AI’s understanding of you is worth carrying, only your words.</p>
+        <p>One AI writes a short note about a person. A rival reads it and predicts what they do next. It has to beat the label, a stranger’s note and a few raw answers.</p>
+        <p class="kill"><b>I’m wrong if</b> raw answers always do as well.</p>
       </li>
-      <li>
+      <li class="r">
         <h3>How few, and which?</h3>
-        <p>Agents search for the shortest set of questions that works on every model. The set is frozen, then tested on new people and on models that didn’t exist when it was chosen.</p>
-        <p class="kill"><b>I’m wrong if</b> the best questions for one model are no better than random ones for the next.</p>
+        <p>Agents search for the shortest set of questions that works on every AI. We freeze it, then test it on new people and on models that didn’t exist when it was chosen.</p>
+        <p class="kill"><b>I’m wrong if</b> it’s no better than random questions.</p>
       </li>
-      <li>
+      <li class="r">
         <h3>Does it work on taste?</h3>
-        <p>Take researchers who agree to it. From a few of their past choices, predict the next ones, sealed before they choose. Beat their field’s average and their <span class="nb">co-authors’</span> choices.</p>
-        <p class="kill"><b>I’m wrong if</b> it beats neither. Then there was a field to model, and no person.</p>
+        <p>With researchers who agree to it, predict their next choices from a few past ones, sealed before they choose. It has to beat their field’s average and their <span class="nb">co-authors’</span> choices.</p>
+        <p class="kill"><b>I’m wrong if</b> it beats neither.</p>
       </li>
     </ol>
-    <div class="fit">
-      <div><h3>Where it sits on your list</h3><p>“Learning verifiers from experts and data automatically”, and “Benchmarking and training AI systems on research taste”. A small, checked model of one expert is a verifier for when that expert is asleep.</p></div>
-      <div><h3>What agents do</h3><p>Every result on this page took one day with agents. They’d run the searches and the thousands of prompts. My job is choosing what counts as seeing a person, and trying to break the measure.</p></div>
-      <div><h3>What’s left behind</h3><p>A public test anyone can run on a new model the day it ships, and a short set of questions you can answer once and take anywhere.</p></div>
+    <p class="body r left"><b>What’s left at the end:</b> a public test anyone can run on a new model the day it ships, and a short set of questions you answer once and take anywhere.</p>
+  </div>
+</section>
+
+<section class="slide" id="try" data-name="Try it on yourself">
+  <div class="wrap split" data-private>
+    <div>
+      <h2 class="r">Try it on yourself.</h2>
+      <div class="self r" id="self"></div>
+    </div>
+    <figure class="fig r">
+      <div class="fit"><svg id="selfGlyph" role="img" aria-label="Your ten answers in red, your AIs’ guesses in black"></svg></div>
+      <figcaption><p class="note">Nothing you enter here leaves your browser or reaches the visit log.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="limits" data-name="Mistakes and limits">
+  <div class="wrap">
+    <h2 class="r">What I got wrong, and what this can’t say yet.</h2>
+    <div class="lim">
+      <ul>
+        <li class="r"><b>I thought agreement meant understanding.</b> Two honest readers of the same file agree too, so I changed the measure.</li>
+        <li class="r"><b>I thought your surprises define you.</b> Notes made of the answers an AI got most wrong didn’t clearly help. Ordinary answers did.</li>
+        <li class="r"><b>I thought your words work on any AI.</b> Two small models did about as well with a stranger’s.</li>
+        <li class="r"><b>I thought today’s Opus aced your benchmark.</b> It scored 99% because my setup gave the answers away. I threw it out.</li>
+      </ul>
+      <ul>
+        <li class="r"><b>It’s one American survey.</b> Politics is the strongest case. On questions about judgement and bias, the AIs barely match the person at all.</li>
+        <li class="r"><b>The new runs are small.</b> Today’s models saw 60 to 120 people, so the ranges are wide. Nothing was registered in advance.</li>
+        <li class="r"><b>Part of it isn’t new.</b> <a href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen</a>, <a href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">Kim</a> and <a href="https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/" target="_blank" rel="noopener">Pew</a> each showed a piece. I haven’t found the 54% or the 91% measured before.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="slide" id="try" data-name="Run it on yourself">
-  <div class="wrap narrow" data-private>
-    <h2>Run it on yourself.</h2>
-    <p class="body">Answer ten statements. Then let one or two of your AIs guess, and see whose shape they drew. Nothing you enter leaves this browser, and what you do in this section is kept out of the page’s visit log.</p>
-    <div class="self" id="self"></div>
-  </div>
-</section>
-
-<section class="slide" id="wrong" data-name="What I got wrong">
+<section class="slide" id="who" data-name="Who and sources">
   <div class="wrap">
-    <h2>What I got wrong on the way.</h2>
-    <ul class="wrongs">
-      <li><b>That agreement means understanding.</b> I began by expecting that if rival AIs describe you the same way, they must have understood you. Two honest readers agree as well, so I changed the measure.</li>
-      <li><b>That you are where you surprise the AI.</b> I tested notes made of the three answers a model got most wrong. They didn’t clearly help. Three ordinary answers did.</li>
-      <li><b>That your words work on any model.</b> The same line helped both Claude models, so I expected rivals to gain too. Gemma did, but a stranger’s answers helped it nearly as much. Qwen barely gained at all.</li>
-      <li><b>That today’s Opus aces your taste benchmark.</b> It scored 99% because I showed it all 80 questions at once, and the wrong options gave themselves away. I threw the run out.</li>
-    </ul>
-    <h3>What this can’t say yet</h3>
-    <div class="two">
-      <p class="body">It’s one American survey, and the 19 other studies reuse many of the same people. Politics is the strongest case. On questions that test judgement and bias, the models barely match the person at all (about .05). Today’s models were tested on 60 to 120 people, so the ranges are wide. Nothing was registered in advance.</p>
-      <p class="body">Part of it isn’t new. <a href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen and colleagues</a> showed in October that models agree with each other more than with matched people, using four facts per person. <a href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">Kim and colleagues</a> showed that models err together. I haven’t found the share, or how much of a correction crosses over, measured before.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide end" id="who" data-name="Who and sources">
-  <div class="wrap">
-    <div class="two">
-      <div>
-        <h2>Check it yourself.</h2>
-        <p class="body">One script downloads the public data and recomputes the main numbers on this page. All the prompts and model answers from my own runs are there too.</p>
-        <pre class="cmd" id="cmd"><code>curl -O https://lossfunk.vyakti.ai/data/check.py
-python check.py</code></pre>
-        <div class="cta">
-          <a class="btn" href="/data/check.py">check.py</a>
-          <a class="btn" href="/data/runs.json">Prompts and answers</a>
-        </div>
-      </div>
-      <div>
+    <div class="two who">
+      <div class="r">
         <h2>Raghav Sharma</h2>
         <p class="body">I started Vyakti in July. It’s a small lab that runs mostly on agents. I choose the questions, design the checks and decide what counts as true.</p>
         <p class="body">The same way of working proved the 3k-4 conjecture modulo a prime for sets of density up to 4/63, up from 1/230 in my earlier paper, checked in Lean 4. It hasn’t been peer reviewed.</p>
@@ -249,23 +250,49 @@ python check.py</code></pre>
           <a class="btn" href="https://www.vyakti.ai/research/papers/judge-qualification" target="_blank" rel="noopener">Judge paper</a>
         </div>
       </div>
-    </div>
-    <details class="more">
-      <summary>Data and sources</summary>
-      <div class="more-in">
-        <p><b>People.</b> Toubia et al. (2025), <a href="https://arxiv.org/abs/2505.17479" target="_blank" rel="noopener">Twin-2K-500</a>: 2,058 people, about 500 questions, with GPT-4.1 and Gemini 2.5 Flash predictions, CC BY 4.0. I use the 2,050 with complete answers. The 19 other studies are Peng et al. (2026), <a href="https://arxiv.org/abs/2509.19088" target="_blank" rel="noopener">the mega-study</a> of digital twins, with GPT-4.1, GPT-5, Gemini 2.5 Flash, Gemini 3 Pro and DeepSeek-R1.</p>
-        <p><b>Taste.</b> Lossfunk (2026), <a href="https://arxiv.org/abs/2611.19794" target="_blank" rel="noopener">Eliciting Research Taste in LLMs</a>, and its <a href="https://github.com/Lossfunk/research-taste-eval-v1" target="_blank" rel="noopener">released answers</a>, MIT licence. My parsing reproduces your Figure 3. “Firm” means the same pick in both orderings.</p>
-        <p><b>My runs.</b> 21 December 2026. Claude models answered in batches of 20 or 60 people per context; open models ran one person at a time on a four-core CPU. “Match” is the correlation with the person’s answers two weeks later, averaged over the questions they hadn’t been told. Three answers against eighty was tested on the same 60 people with both Claude models: .52 against .42 for Opus, .48 against .38 for Sonnet. Open models: 60 people each. Own answers beat a stranger’s by .013 for Gemma 4 E4B (range -.023 to .048) and .013 for Qwen3.5 4B (-.041 to .068); for Opus, on the same people, by .30 (.14 to .47). Swapping in a stranger’s answers moved the other seven guesses by .63 points for Opus, .56 for Sonnet and about .2 for the two small models. The 91% comes after shrinking each model’s exaggeration once, using other people.</p>
-        <p><b>Close relatives.</b> <a href="https://arxiv.org/abs/2310.11501" target="_blank" rel="noopener">CoMPosT</a> on caricature; <a href="https://arxiv.org/abs/2610.23702" target="_blank" rel="noopener">VISTA</a> on how few questions are enough for one model; <a href="https://arxiv.org/abs/2609.05339" target="_blank" rel="noopener">Goyal and Ray</a> on swapping models under a synthetic memory. Memory import: <a href="https://support.claude.com/en/articles/12123587" target="_blank" rel="noopener">Claude</a>, <a href="https://support.google.com/gemini/answer/16868299" target="_blank" rel="noopener">Gemini</a>.</p>
+      <div class="r">
+        <h2>Check it yourself</h2>
+        <p class="body">One script downloads the public data and recomputes the main numbers here in about 15 seconds. My prompts and the models’ answers are there too.</p>
+        <pre class="cmd" id="cmd"><code>curl -O https://lossfunk.vyakti.ai/data/check.py
+python check.py</code></pre>
+        <div class="cta">
+          <button class="btn" type="button" data-open="sources">Data and sources</button>
+          <a class="btn" href="/data/runs.json">Prompts and answers</a>
+        </div>
       </div>
-    </details>
-    <p class="fine">The research, the code and this page were made with AI agents. An <a href="/october">earlier version</a> of the proposal, from October, is still up.</p>
+    </div>
+    <p class="fine r">The research, the code and this page were made with AI agents. An <a href="/october">earlier version</a> of the proposal, from October, is still up.</p>
   </div>
 </section>
 
 </main>
 
-<script src="/data/site.js?v=21dec3" defer></script>
-<script src="/app.js?v=21dec3" defer></script>
+<dialog id="how" aria-labelledby="howT">
+  <div class="d-in">
+    <h2 id="howT">How the 54% is measured</h2>
+    <p>Two careful readers of the same file will agree with each other more than with the person, because a file never says everything. So agreement alone proves nothing.</p>
+    <p>But if all they share is the person, then what they share with each other can’t be larger than what each shares with the person. Divide the second by the first (covariances, question averages removed). An honest reader scores about 100%, or more if it’s cautious.</p>
+    <p>I checked that with two plain regressions trained on separate groups of people, over 14 random splits. They agree with each other at .69 and with the person at .47, and score 114% on average (98 to 132%).</p>
+    <p>GPT-4.1 and Gemini agree with each other at .84, where 1 is a perfect match. The person agrees with their own answers from two weeks earlier at .73, and with the AIs at about .46. The range on the 54% is 51 to 56%.</p>
+    <p>Remove what the 14 checkboxes predict from both AIs, and 4% of their agreement is left. About nine tenths of that is really the person. So the AIs do see you a little, and the label drowns it out. For example, very conservative Americans rate Medicare for All 2.7 out of 5 on average. Gemini puts them at 1.0.</p>
+    <form method="dialog"><button class="btn solid">Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="sources" aria-labelledby="srcT">
+  <div class="d-in">
+    <h2 id="srcT">Data and sources</h2>
+    <p><b>People.</b> Toubia et al. (2025), <a href="https://arxiv.org/abs/2505.17479" target="_blank" rel="noopener">Twin-2K-500</a>: 2,058 people, about 500 questions, with GPT-4.1 and Gemini 2.5 Flash predictions, CC BY 4.0. I use the 2,050 with complete answers to ten policy questions, asked twice, two weeks apart. The 19 other studies are Peng et al. (2026), <a href="https://arxiv.org/abs/2509.19088" target="_blank" rel="noopener">the mega-study</a> of digital twins, with GPT-4.1, GPT-5, Gemini 2.5 Flash, Gemini 3 Pro and DeepSeek-R1. They reuse many of the same people.</p>
+    <p><b>The man in the story.</b> A real respondent, picked because his label misleads. GPT-4.1 and Gemini had read about 500 of his other answers. The two Claude models, Opus 5.6 and Sonnet 5.6, had read 80 and his description of himself. The seven questions are those where all four guesses fall on one side of his answer.</p>
+    <p><b>Taste.</b> Lossfunk (2026), <a href="https://arxiv.org/abs/2611.19794" target="_blank" rel="noopener">Eliciting Research Taste in LLMs</a>, and its <a href="https://github.com/Lossfunk/research-taste-eval-v1" target="_blank" rel="noopener">released answers</a>, MIT licence. My parsing reproduces your Figure 3. “Sure” means the same pick in both orderings. The range on the 77% is 65 to 91%.</p>
+    <p><b>My runs.</b> 21 December 2026. Claude models answered in batches of 20 or 60 people per context; open models ran one person at a time on a four-core CPU. “Match” is the correlation with the person’s answers two weeks later, averaged over the questions they hadn’t been told. Three answers against eighty was tested on the same 60 people with both Claude models: .52 against .42 for Opus, .48 against .38 for Sonnet. The three were on the same topic as the guesses. The eighty weren’t.</p>
+    <p>Own answers beat a stranger’s by .013 for Gemma 4 E4B (range -.023 to .048) and .013 for Qwen3.5 4B (-.041 to .068); for Opus, on the same 60 people, by .30 (.14 to .47). Swapping in a stranger’s answers moved the other seven guesses by .63 points for Opus, .56 for Sonnet and about .2 for the two small models. The 91% comes after shrinking each model’s exaggeration once, using other people.</p>
+    <p><b>Close relatives.</b> <a href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen and colleagues</a> showed in October that models agree with each other more than with matched people, using four facts per person. <a href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">Kim and colleagues</a> showed that models err together. <a href="https://arxiv.org/abs/2610.30900" target="_blank" rel="noopener">Kumagae and Kaneko</a> showed in October that AI populations miss real people’s combinations of answers. Pew’s test is about poll results, with one AI at a time. <a href="https://arxiv.org/abs/2310.11501" target="_blank" rel="noopener">CoMPosT</a> is on caricature; <a href="https://arxiv.org/abs/2610.23702" target="_blank" rel="noopener">VISTA</a> on how few questions are enough for one model; <a href="https://arxiv.org/abs/2609.05339" target="_blank" rel="noopener">Goyal and Ray</a> on swapping models under a synthetic memory. Memory import: <a href="https://support.claude.com/en/articles/12123587" target="_blank" rel="noopener">Claude</a>, <a href="https://support.google.com/gemini/answer/16868299" target="_blank" rel="noopener">Gemini</a>.</p>
+    <form method="dialog"><button class="btn solid">Close</button></form>
+  </div>
+</dialog>
+
+<script src="/data/site.js?v=22dec" defer></script>
+<script src="/app.js?v=22dec" defer></script>
 </body>
 </html>

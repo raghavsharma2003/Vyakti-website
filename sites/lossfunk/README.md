@@ -1,26 +1,31 @@
 # lossfunk.vyakti.ai
 
-"When two AIs agree about you, how much of that is you?": a measured result and a six-month proposal to
-Lossfunk, as one page (rebuilt from scratch 21 Dec 2026). The October 2026 deck lives at `/october`
-(noindex) and is linked from the footer. The 18 December version is in git history (a66b7d3).
+"AI mostly sees your type, not you": a measured result and a six-month proposal to Lossfunk, as one page.
+Rebuilt 22 December 2026 so that someone with no background can follow it: one idea per screen, and every
+screen fits the window. The October 2026 deck lives at `/october` (noindex) and is linked from the last
+section. The 18 December version is in git history (a66b7d3), the 21 December one at 5fd6381.
 
 - Deployed by the Vercel project `vyakti-lossfunk` with this folder as its root directory. No build step:
   the files here are served as they are. Fonts from Google Fonts, icons from Phosphor 2.1.1 on unpkg.
 - `index.html` + `style.css` + `app.js`, no libraries. Sections are `main.deck > section.slide` with an id and
   `data-name`, which is what the visit recorder (`v/s.js`) reads to log which section was being read.
+- Two sections are pinned stories (`.pin`, with `--n` steps): the picture stays, the words (`.beat`) change.
+  `app.js` adds one snap point per step and fires `vy:beat`, which the recorder logs as `beat`.
+- Type and figures scale with the window's height as well as its width. The owner's laptop window is only
+  633 px tall, so test 1360x633 first. Long explanations go in a `<dialog>`, never on the screen itself.
 - One rule for colour: red is the person, black is the machine. Light only, whatever the system theme.
-- Every shape is ten answers on a 1 to 5 scale, one per spoke. `app.js` draws them (SVG for the portraits, one
-  canvas for the 2,050). Each part is wrapped so a fault in one never stops the others.
-- `data/site.js` holds the numbers and answers the page draws: the 2,050 people and GPT-4.1's guesses, seven
-  example people, the eight-model taste matrix, and the results by model.
+- Every shape is ten answers on a 1 to 5 scale, one per spoke. The moves in "One real man" are damped springs
+  that start from wherever they are, so scrolling back half way just turns them round.
+- `data/site.js` holds the numbers and answers the page draws: the 2,050 people and GPT-4.1's guesses (sorted
+  by GPT-4.1's answers), example people, the eight-model taste matrix, and the results by model.
 - `data/check.py` downloads the public data and recomputes the page's numbers in about 15 seconds. If a number
   on the page changes, change the "page:" note there too. The 19-study number needs a 1.6 GB download and is
   not in the script; it was computed separately with the same formula.
 - `data/runs.json` holds the prompts and model answers from our own runs, including the discarded ones.
 - `og.png` is the share image, rendered from the opening section.
-- "Run it on yourself" sits inside `[data-private]`. The recorder never logs clicks, keys, text or replay from it.
-- Verify with headless screenshots at 1440x900, 1280x720, 820x1180, 390x844 and 360x740, plus reduced motion
-  and a dark-theme browser (the page must stay light), before shipping.
+- "Try it on yourself" sits inside `[data-private]`. The recorder never logs clicks, keys, text or replay from it.
+- Before shipping: every stop must fit at 1360x633, 1280x610, 1366x657, 1440x900, 1920x1080, 392x776 and
+  390x844, with arrow keys, reduced motion and a dark-theme browser (the page must stay light) checked too.
 
 ## Visit recording (added 2026-10-14)
 
